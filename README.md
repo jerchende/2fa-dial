@@ -3,9 +3,11 @@
 TOTP-Authenticator (2FA-Hardware-Token) auf dem M5Stack Dial: Codes auf dem
 runden Display anzeigen, Account-Auswahl über den Drehring.
 
-**Status: Design freigegeben** — Spec siehe
+**Status: Firmware Stufe 1 fertig** — HMAC-SHA1-TOTP, Karussell-UI, LittleFS-Store,
+RTC+NTP-Zeit und SoftAP-Setup-Portal mit otpauth- und Aegis-Import. Spec siehe
 [docs/superpowers/specs/2026-07-08-2fa-dial-design.md](docs/superpowers/specs/2026-07-08-2fa-dial-design.md),
-Implementierungsplan folgt.
+Implementierungsplan unter
+[docs/superpowers/plans/2026-07-08-2fa-dial.md](docs/superpowers/plans/2026-07-08-2fa-dial.md).
 
 ## Hardware
 
@@ -17,12 +19,76 @@ M5Stack Dial (K132):
 - RTC BM8563, Buzzer, RFID-Reader (WS1850S)
 - USB-C, 2× Grove-Port
 
+## Bauen & Flashen
+
+PlatformIO. Zwei Umgebungen:
+
+- `pio run -e m5dial -t upload` — Firmware bauen und aufs Gerät flashen.
+- `pio test -e native` — hardwarefreie Unit-Tests (Base32, SHA1/HMAC, TOTP,
+  otpauth-/Aegis-Parser) auf dem Rechner, ohne Gerät.
+
+Die Kernlogik liegt Arduino-frei in `lib/` (nativ testbar), der Geräte-Code in
+`src/`.
+
+## Bedienung
+
+- **Drehen** wechselt den Account (Karussell, ein Account fullscreen, Restzeit
+  als farbiger Rand-Bogen — grün/gelb/rot). Beim Wechsel gleitet der Screen
+  seitlich.
+- **Klick** öffnet das Menü. Im Menü bewegt Drehen die Auswahl, Klick bestätigt:
+  - *Setup starten* — öffnet das WLAN-Setup-Portal (siehe unten).
+  - *Buzzer: an/aus* — kurzer Tick am Ende jeder 30-s-Periode (bleibt über
+    Reboots erhalten).
+  - *Info* — Version, Anzahl Accounts, Zeitstatus.
+  - *Zurueck* — zurück zum Karussell.
+
+## Setup / Provisioning
+
+Menü → *Setup starten*. Das Gerät öffnet einen WLAN-Access-Point und zeigt die
+Zugangsdaten:
+
+- **WLAN (AP-SSID):** `2fa-dial`
+- **Passwort:** `dial-setup`
+- **Adresse:** `http://192.168.4.1`
+
+Mit dem AP verbinden, die Seite öffnen und dort:
+
+1. **WLAN-Zugangsdaten** für die NTP-Zeit hinterlegen (Heim-WLAN).
+2. **otpauth-URIs** einfügen (eine pro Zeile). Ein Fehler in einer Zeile bricht
+   den Import atomar ab — es wird dann nichts übernommen.
+3. **Aegis-Export** hochladen — **unverschlüsselt**, Format JSON (Aegis:
+   Einstellungen → Import & Export → Export, Verschlüsselung aus). Nur `totp`-
+   Einträge mit SHA1 werden übernommen; Steam/HOTP/andere Algorithmen werden
+   übersprungen.
+
+Klick am Gerät beendet das Setup; neue WLAN-Daten werden dabei übernommen.
+Accounts liegen persistent in `/accounts.json` (LittleFS) und überstehen Reboots.
+
+Stufe 1 kann nur HMAC-SHA1-TOTP: otpauth-URIs mit `algorithm` ≠ SHA1 werden
+abgelehnt.
+
+## Zeit / RTC-Verhalten
+
+Alle Zeiten laufen in UTC (TOTP braucht keine Lokalzeit). Beim Start liest die
+Firmware die RTC; ist die gepufferte Zeit plausibel, gilt sie sofort, sonst wird
+per NTP synchronisiert und die RTC nachgezogen (danach täglich).
+
+Verhalten nach Stromtrennung hängt davon ab, ob die BM8563-RTC eine
+Batterie-/Kondensator-Pufferung hat:
+
+- **mit Puffer:** Zeit ist nach dem Wiedereinstecken sofort gültig.
+- **ohne Puffer:** Display zeigt erst „Uhr nicht gestellt", bis WLAN steht und
+  NTP geliefert hat.
+
+> Beim Hardware-Test (Plan-Task 10) beobachten, welchen Fall das eigene Gerät
+> zeigt, und hier festhalten.
+
 ## Bisherige Entscheidungen
 
 | Thema | Entscheidung |
 |---|---|
 | Zielbild | Lernprojekt, ausbaufähig zum Alltagsgerät (Security-Härtung als spätere Ausbaustufe) |
-| Dev-Stack | PlatformIO + Arduino-Framework + M5Unified/M5GFX (LVGL noch offen) |
+| Dev-Stack | PlatformIO + Arduino-Framework + M5Unified/M5GFX (kein LVGL für Stufe 1) |
 | Zeitquelle | WLAN + NTP beim Start, RTC BM8563 hält die Zeit dazwischen |
 | Provisioning | Web-UI über WLAN-Access-Point; Import von Aegis-Export-Dateien (JSON) |
 | Secrets-Migration | Wechsel von Authy zu Aegis; bei jedem Dienst 2FA neu einrichten und den Secret in Aegis eintragen (Authy hat keinen Export) |

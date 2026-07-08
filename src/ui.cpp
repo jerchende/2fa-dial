@@ -13,6 +13,8 @@ int accountIndex = 0;
 int menuIndex = 0;
 std::string lastDrawn;   // Schluessel des zuletzt gezeichneten Zustands
 bool buzzerOn = true;
+uint64_t lastCounter = 0;
+int lastBuzzIdx = -1;
 Preferences uiPrefs;
 
 uint32_t grey() { return canvas.color888(0x9a, 0x9a, 0x9a); }
@@ -61,6 +63,26 @@ void drawAccountScreen(const Account& a, const std::string& code, int secondsLef
     canvas.drawString(posStr, cx, 180);
 }
 
+void slideTo(const std::vector<Account>& accounts, int from, int to, int dir) {
+    time_t now = time(nullptr);
+    auto rf = totpGenerate(accounts[from].secret, (uint64_t)now,
+                           accounts[from].period, accounts[from].digits);
+    auto rt = totpGenerate(accounts[to].secret, (uint64_t)now,
+                           accounts[to].period, accounts[to].digits);
+    int secsF = totpSecondsRemaining((uint64_t)now, accounts[from].period);
+    int secsT = totpSecondsRemaining((uint64_t)now, accounts[to].period);
+    for (int step = 1; step <= 6; step++) {
+        int off = dir * 240 * step / 6;
+        canvas.fillSprite(TFT_BLACK);
+        drawAccountScreen(accounts[from], rf.ok ? rf.code : "FEHLER", secsF,
+                          from, (int)accounts.size(), off);
+        drawAccountScreen(accounts[to], rt.ok ? rt.code : "FEHLER", secsT,
+                          to, (int)accounts.size(), off - dir * 240);
+        canvas.pushSprite(0, 0);
+    }
+    lastDrawn.clear();
+}
+
 long lastEncoder = 0;
 constexpr int ENCODER_STEP = 4;  // Zaehlschritte pro Rastung; am Geraet pruefen,
                                  // ggf. auf 1 oder 2 anpassen
@@ -89,7 +111,9 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     int d = encoderDelta();
     if (d != 0) {
         int n = (int)accounts.size();
-        accountIndex = ((accountIndex + d) % n + n) % n;
+        int next = ((accountIndex + d) % n + n) % n;
+        if (next != accountIndex) slideTo(accounts, accountIndex, next, d > 0 ? -1 : 1);
+        accountIndex = next;
     }
     if (accountIndex >= (int)accounts.size()) accountIndex = 0;
     const Account& a = accounts[accountIndex];
@@ -97,6 +121,12 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     auto r = totpGenerate(a.secret, (uint64_t)now, a.period, a.digits);
     std::string code = r.ok ? r.code : "FEHLER";
     int secs = totpSecondsRemaining((uint64_t)now, a.period);
+    uint64_t counter = (uint64_t)now / a.period;
+    if (lastBuzzIdx == accountIndex && counter != lastCounter && buzzerOn) {
+        M5Dial.Speaker.tone(3000, 30);
+    }
+    lastCounter = counter;
+    lastBuzzIdx = accountIndex;
     char key[80];
     snprintf(key, sizeof(key), "c:%d:%s:%d", accountIndex, code.c_str(), secs);
     if (lastDrawn != key) {
