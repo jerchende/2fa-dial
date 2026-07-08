@@ -60,6 +60,18 @@ void drawAccountScreen(const Account& a, const std::string& code, int secondsLef
     canvas.drawString(posStr, cx, 180);
 }
 
+long lastEncoder = 0;
+constexpr int ENCODER_STEP = 4;  // Zaehlschritte pro Rastung; am Geraet pruefen,
+                                 // ggf. auf 1 oder 2 anpassen
+
+int encoderDelta() {
+    long pos = M5Dial.Encoder.read();
+    int d = 0;
+    while (pos - lastEncoder >= ENCODER_STEP) { d++; lastEncoder += ENCODER_STEP; }
+    while (pos - lastEncoder <= -ENCODER_STEP) { d--; lastEncoder -= ENCODER_STEP; }
+    return d;
+}
+
 UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     if (!timeValid) {
         drawMessage("Uhr nicht gestellt", "Setup: WLAN einrichten");
@@ -68,6 +80,11 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     if (accounts.empty()) {
         drawMessage("Keine Accounts", "Klick fuer Setup");
         return UiAction::None;
+    }
+    int d = encoderDelta();
+    if (d != 0) {
+        int n = (int)accounts.size();
+        accountIndex = ((accountIndex + d) % n + n) % n;
     }
     if (accountIndex >= (int)accounts.size()) accountIndex = 0;
     const Account& a = accounts[accountIndex];
