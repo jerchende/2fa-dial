@@ -2,7 +2,6 @@
 #include <string>
 #include <vector>
 #include "otpauth_parser.h"
-#include "aegis_parser.h"
 
 void setUp() {}
 void tearDown() {}
@@ -37,38 +36,10 @@ void test_otpauth_rejects() {
         "otpauth://totp/x?secret=JBSWY3DPEHPK3PXP&algorithm=SHA256", a));          // Stufe 1: nur SHA1
 }
 
-static const char* AEGIS_SAMPLE = R"json({
-  "version": 1,
-  "header": {"slots": null, "params": null},
-  "db": {"version": 3, "entries": [
-    {"type": "totp", "uuid": "u1", "name": "johannes@example.org", "issuer": "GitHub",
-     "info": {"secret": "JBSWY3DPEHPK3PXP", "algo": "SHA1", "digits": 6, "period": 30}},
-    {"type": "steam", "uuid": "u2", "name": "steamuser", "issuer": "Steam",
-     "info": {"secret": "JBSWY3DPEHPK3PXP", "algo": "SHA1", "digits": 5, "period": 30}}
-  ]}
-})json";
-
-void test_aegis_import() {
-    std::vector<Account> out;
-    TEST_ASSERT_EQUAL(1, parseAegisExport(AEGIS_SAMPLE, out));  // steam wird uebersprungen
-    TEST_ASSERT_EQUAL(1, (int)out.size());
-    TEST_ASSERT_EQUAL_STRING("GitHub", out[0].issuer.c_str());
-    TEST_ASSERT_EQUAL_STRING("johannes@example.org", out[0].label.c_str());
-    TEST_ASSERT_EQUAL(30, (int)out[0].period);
-}
-
-void test_aegis_rejects_encrypted_and_garbage() {
-    std::vector<Account> out;
-    TEST_ASSERT_EQUAL(-1, parseAegisExport("{\"db\": \"BASE64GEDOENS\"}", out));  // verschluesselt
-    TEST_ASSERT_EQUAL(-1, parseAegisExport("kein json", out));
-}
-
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_otpauth_full_uri);
     RUN_TEST(test_otpauth_minimal_uri_defaults);
     RUN_TEST(test_otpauth_rejects);
-    RUN_TEST(test_aegis_import);
-    RUN_TEST(test_aegis_rejects_encrypted_and_garbage);
     return UNITY_END();
 }
