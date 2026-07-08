@@ -80,7 +80,7 @@ void handleDelete() {
 void portalStart(std::vector<Account>& accounts) {
     accs = &accounts;
     WiFi.mode(WIFI_AP);
-    uint8_t rnd[8];
+    uint8_t rnd[8];  // 8 Bytes -> 8 Zeichen: WPA2-PSK-Minimum, nicht kleiner waehlen
     esp_fill_random(rnd, sizeof(rnd));
     apPass = apPasswordFromBytes(rnd, sizeof(rnd));
     WiFi.softAP("2fa-dial", apPass.c_str());

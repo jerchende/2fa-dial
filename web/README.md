@@ -14,5 +14,5 @@ node web/build-portal.mjs
 
 ## Tests
 ```
-node --test web/test/
+node --test web/test/*.test.js
 ```

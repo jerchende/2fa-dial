@@ -86,7 +86,7 @@ bestätigt). NTP dient danach nur noch dem täglichen Nachziehen gegen RTC-Drift
 | Zielbild | Lernprojekt, ausbaufähig zum Alltagsgerät (Security-Härtung als spätere Ausbaustufe) |
 | Dev-Stack | PlatformIO + Arduino-Framework + M5Unified/M5GFX (kein LVGL für Stufe 1) |
 | Zeitquelle | WLAN + NTP beim Start, RTC BM8563 hält die Zeit dazwischen |
-| Provisioning | Web-UI über WLAN-Access-Point; Import von Aegis-Export-Dateien (JSON) |
+| Provisioning | Web-UI über WLAN-AP (zufälliges Passwort); Aegis-Export verschlüsselt, Entschlüsselung im Browser |
 | Secrets-Migration | Wechsel von Authy zu Aegis; bei jedem Dienst 2FA neu einrichten und den Secret in Aegis eintragen (Authy hat keinen Export) |
 
 Hintergrund zur Migration: TOTP-Seeds dürfen auf beliebig vielen Geräten
