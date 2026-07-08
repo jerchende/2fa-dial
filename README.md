@@ -73,15 +73,9 @@ Alle Zeiten laufen in UTC (TOTP braucht keine Lokalzeit). Beim Start liest die
 Firmware die RTC; ist die gepufferte Zeit plausibel, gilt sie sofort, sonst wird
 per NTP synchronisiert und die RTC nachgezogen (danach täglich).
 
-Verhalten nach Stromtrennung hängt davon ab, ob die BM8563-RTC eine
-Batterie-/Kondensator-Pufferung hat:
-
-- **mit Puffer:** Zeit ist nach dem Wiedereinstecken sofort gültig.
-- **ohne Puffer:** Display zeigt erst „Uhr nicht gestellt", bis WLAN steht und
-  NTP geliefert hat.
-
-> Beim Hardware-Test (Plan-Task 10) beobachten, welchen Fall das eigene Gerät
-> zeigt, und hier festhalten.
+Die BM8563-RTC des Dial ist gepuffert: Nach Stromtrennung zeigt das Gerät die
+Codes sofort wieder an — die Zeit ist auch ohne WLAN/NTP direkt gültig (am Gerät
+bestätigt). NTP dient danach nur noch dem täglichen Nachziehen gegen RTC-Drift.
 
 ## Bisherige Entscheidungen
 
