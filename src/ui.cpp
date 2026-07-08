@@ -1,0 +1,119 @@
+#include "ui.h"
+#include <M5Dial.h>
+#include <Preferences.h>
+#include <ctime>
+#include "totp.h"
+
+namespace {
+
+M5Canvas canvas(&M5Dial.Display);
+enum class Mode { Carousel, Menu, Info, Setup };
+Mode mode = Mode::Carousel;
+int accountIndex = 0;
+std::string lastDrawn;   // Schluessel des zuletzt gezeichneten Zustands
+bool buzzerOn = true;
+Preferences uiPrefs;
+
+uint32_t grey() { return canvas.color888(0x9a, 0x9a, 0x9a); }
+
+void drawMessage(const char* line1, const char* line2) {
+    std::string key = std::string("msg:") + line1 + "|" + line2;
+    if (key == lastDrawn) return;
+    lastDrawn = key;
+    canvas.fillSprite(TFT_BLACK);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString(line1, 120, 105);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.setTextColor(grey());
+    canvas.drawString(line2, 120, 140);
+    canvas.pushSprite(0, 0);
+}
+
+// Zeichnet einen Account-Screen; xOff verschiebt horizontal (Slide-Animation).
+// Fuellt NICHT den Hintergrund — das macht der Aufrufer.
+void drawAccountScreen(const Account& a, const std::string& code, int secondsLeft,
+                       int index, int total, int xOff) {
+    int cx = 120 + xOff;
+    int sweep = (int)(360L * secondsLeft / (int)a.period);
+    uint32_t col = secondsLeft > 10 ? canvas.color888(0x2e, 0xcc, 0x71)
+                 : secondsLeft > 5  ? canvas.color888(0xf3, 0x9c, 0x12)
+                                    : canvas.color888(0xe7, 0x4c, 0x3c);
+    if (sweep >= 360) canvas.fillArc(cx, 120, 119, 112, 0, 360, col);
+    else if (sweep > 0) canvas.fillArc(cx, 120, 119, 112, 270, (270 + sweep) % 360, col);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString(a.issuer.empty() ? "(ohne Issuer)" : a.issuer.c_str(), cx, 62);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.setTextColor(grey());
+    canvas.drawString(a.label.substr(0, 22).c_str(), cx, 90);
+    std::string pretty = code.size() == 6 ? code.substr(0, 3) + " " + code.substr(3) : code;
+    canvas.setFont(&fonts::FreeMonoBold18pt7b);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString(pretty.c_str(), cx, 132);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.setTextColor(grey());
+    char posStr[16];
+    snprintf(posStr, sizeof(posStr), "%d / %d", index + 1, total);
+    canvas.drawString(posStr, cx, 180);
+}
+
+UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
+    if (!timeValid) {
+        drawMessage("Uhr nicht gestellt", "Setup: WLAN einrichten");
+        return UiAction::None;
+    }
+    if (accounts.empty()) {
+        drawMessage("Keine Accounts", "Klick fuer Setup");
+        return UiAction::None;
+    }
+    if (accountIndex >= (int)accounts.size()) accountIndex = 0;
+    const Account& a = accounts[accountIndex];
+    time_t now = time(nullptr);
+    auto r = totpGenerate(a.secret, (uint64_t)now, a.period, a.digits);
+    std::string code = r.ok ? r.code : "FEHLER";
+    int secs = totpSecondsRemaining((uint64_t)now, a.period);
+    char key[80];
+    snprintf(key, sizeof(key), "c:%d:%s:%d", accountIndex, code.c_str(), secs);
+    if (lastDrawn != key) {
+        lastDrawn = key;
+        canvas.fillSprite(TFT_BLACK);
+        drawAccountScreen(a, code, secs, accountIndex, (int)accounts.size(), 0);
+        canvas.pushSprite(0, 0);
+    }
+    return UiAction::None;
+}
+
+}  // namespace
+
+void uiInit() {
+    canvas.setColorDepth(16);
+    canvas.createSprite(240, 240);
+    uiPrefs.begin("2fadial", false);
+    buzzerOn = uiPrefs.getBool("buzzer", true);
+}
+
+UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
+    switch (mode) {
+        case Mode::Carousel: return carouselTick(accounts, timeValid);
+        default: return UiAction::None;  // Menu/Info/Setup folgen in Task 11/12
+    }
+}
+
+void uiShowSetupScreen(const char* ssid, const char* pass, const char* ip) {
+    canvas.fillSprite(TFT_BLACK);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString("Setup-Modus", 120, 60);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.drawString((std::string("WLAN: ") + ssid).c_str(), 120, 100);
+    canvas.drawString((std::string("Passwort: ") + pass).c_str(), 120, 125);
+    canvas.drawString((std::string("http://") + ip).c_str(), 120, 150);
+    canvas.setTextColor(grey());
+    canvas.drawString("Klick zum Beenden", 120, 185);
+    canvas.pushSprite(0, 0);
+    lastDrawn = "setup";
+}
