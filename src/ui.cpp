@@ -10,6 +10,7 @@ M5Canvas canvas(&M5Dial.Display);
 enum class Mode { Carousel, Menu, Info, Setup };
 Mode mode = Mode::Carousel;
 int accountIndex = 0;
+int menuIndex = 0;
 std::string lastDrawn;   // Schluessel des zuletzt gezeichneten Zustands
 bool buzzerOn = true;
 Preferences uiPrefs;
@@ -73,6 +74,10 @@ int encoderDelta() {
 }
 
 UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
+    if (M5Dial.BtnA.wasPressed()) {
+        mode = Mode::Menu; menuIndex = 0; lastDrawn.clear();
+        return UiAction::None;
+    }
     if (!timeValid) {
         drawMessage("Uhr nicht gestellt", "Setup: WLAN einrichten");
         return UiAction::None;
@@ -103,6 +108,55 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     return UiAction::None;
 }
 
+UiAction menuTick() {
+    int d = encoderDelta();
+    if (d != 0) menuIndex = ((menuIndex + d) % 4 + 4) % 4;
+    char buzzerItem[20];
+    snprintf(buzzerItem, sizeof(buzzerItem), "Buzzer: %s", buzzerOn ? "an" : "aus");
+    const char* items[4] = {"Setup starten", buzzerItem, "Info", "Zurueck"};
+    std::string key = std::string("m:") + std::to_string(menuIndex) + ":" + buzzerItem;
+    if (key != lastDrawn) {
+        lastDrawn = key;
+        canvas.fillSprite(TFT_BLACK);
+        canvas.setTextDatum(textdatum_t::middle_center);
+        canvas.setFont(&fonts::FreeSansBold12pt7b);
+        for (int i = 0; i < 4; i++) {
+            canvas.setTextColor(i == menuIndex ? TFT_WHITE
+                                               : canvas.color888(0x77, 0x77, 0x77));
+            canvas.drawString(items[i], 120, 72 + i * 34);
+        }
+        canvas.pushSprite(0, 0);
+    }
+    if (M5Dial.BtnA.wasPressed()) {
+        lastDrawn.clear();
+        switch (menuIndex) {
+            case 0: mode = Mode::Setup; return UiAction::EnterSetup;
+            case 1: buzzerOn = !buzzerOn; uiPrefs.putBool("buzzer", buzzerOn); break;
+            case 2: mode = Mode::Info; break;
+            case 3: mode = Mode::Carousel; break;
+        }
+    }
+    return UiAction::None;
+}
+
+UiAction infoTick(const std::vector<Account>& accounts, bool valid) {
+    char l2[48];
+    snprintf(l2, sizeof(l2), "%d Accounts, Zeit %s", (int)accounts.size(),
+             valid ? "ok" : "fehlt");
+    drawMessage("2fa-dial v0.1", l2);
+    if (M5Dial.BtnA.wasPressed()) { mode = Mode::Carousel; lastDrawn.clear(); }
+    return UiAction::None;
+}
+
+UiAction setupTick() {
+    if (M5Dial.BtnA.wasPressed()) {
+        mode = Mode::Carousel;
+        lastDrawn.clear();
+        return UiAction::LeaveSetup;
+    }
+    return UiAction::None;
+}
+
 }  // namespace
 
 void uiInit() {
@@ -115,8 +169,11 @@ void uiInit() {
 UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
     switch (mode) {
         case Mode::Carousel: return carouselTick(accounts, timeValid);
-        default: return UiAction::None;  // Menu/Info/Setup folgen in Task 11/12
+        case Mode::Menu:     return menuTick();
+        case Mode::Info:     return infoTick(accounts, timeValid);
+        case Mode::Setup:    return setupTick();
     }
+    return UiAction::None;
 }
 
 void uiShowSetupScreen(const char* ssid, const char* pass, const char* ip) {
