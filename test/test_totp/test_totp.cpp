@@ -5,6 +5,7 @@
 #include <vector>
 #include "base32.h"
 #include "sha1.h"
+#include "totp.h"
 
 void setUp() {}
 void tearDown() {}
@@ -51,11 +52,36 @@ void test_hmac_sha1_rfc2202() {
     TEST_ASSERT_EQUAL_STRING("effcdf6ae5eb2fa2d27416d5f184df9c259a7c79", hex(d, 20).c_str());
 }
 
+// Base32 von "12345678901234567890" (RFC-6238-Testsecret)
+static const char* RFC_SECRET = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+
+void test_totp_rfc6238_vectors() {
+    struct { uint64_t t; const char* code; } v[] = {
+        {59, "94287082"}, {1111111109, "07081804"}, {1111111111, "14050471"},
+        {1234567890, "89005924"}, {2000000000, "69279037"},
+    };
+    for (auto& x : v) {
+        auto r = totpGenerate(RFC_SECRET, x.t, 30, 8);
+        TEST_ASSERT_TRUE(r.ok);
+        TEST_ASSERT_EQUAL_STRING(x.code, r.code.c_str());
+    }
+}
+
+void test_totp_six_digits_remaining_and_errors() {
+    TEST_ASSERT_EQUAL_STRING("287082", totpGenerate(RFC_SECRET, 59, 30, 6).code.c_str());
+    TEST_ASSERT_EQUAL(1, totpSecondsRemaining(59, 30));
+    TEST_ASSERT_EQUAL(30, totpSecondsRemaining(60, 30));
+    TEST_ASSERT_FALSE(totpGenerate("Not!Base32", 59, 30, 6).ok);
+    TEST_ASSERT_FALSE(totpGenerate("", 59, 30, 6).ok);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_base32_rfc4648_vectors);
     RUN_TEST(test_base32_lowercase_and_invalid);
     RUN_TEST(test_sha1_abc);
     RUN_TEST(test_hmac_sha1_rfc2202);
+    RUN_TEST(test_totp_rfc6238_vectors);
+    RUN_TEST(test_totp_six_digits_remaining_and_errors);
     return UNITY_END();
 }
