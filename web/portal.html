@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>2fa-dial Setup</title>
+<style>
+body{font-family:sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}
+textarea,input{width:100%;box-sizing:border-box;margin:.3rem 0}
+button{margin:.3rem 0}
+#vmsg{color:#b00}
+</style>
+<h1>2fa-dial</h1>
+<h2>Accounts</h2>
+%LIST%
+<h3>otpauth-URIs hinzuf&uuml;gen (eine pro Zeile)</h3>
+<form method=post action=/add>
+<textarea name=uris rows=4 placeholder="otpauth://totp/..."></textarea>
+<button>Importieren</button>
+</form>
+<h3>Aegis-Export importieren (verschl&uuml;sselt, .json)</h3>
+<form method=post action=/add id=vf>
+<input type=file id=vfile accept=.json>
+<input type=password id=vpass placeholder="Aegis-Passwort">
+<textarea name=uris id=vuris hidden></textarea>
+<button>Entschl&uuml;sseln &amp; importieren</button>
+<p id=vmsg></p>
+</form>
+<!--SCRYPT-->
+<!--AEGIS-->
+<script>
+vf.onsubmit = async e => {
+  if (vuris.value) return;            // schon befuellt -> echter POST an /add
+  e.preventDefault();
+  vmsg.textContent = 'Entschluessele…';
+  try {
+    if (!vfile.files[0]) throw new Error('keine Datei gewaehlt');
+    const text = await vfile.files[0].text();
+    const s = window.scrypt;
+    const scryptFn = (pw, salt, N, r, p, dk) =>
+      (typeof s === 'function' ? s : s.scrypt)(new Uint8Array(pw), new Uint8Array(salt), N, r, p, dk);
+    const uris = await decryptAegisVault(text, vpass.value, scryptFn);
+    if (!uris.length) throw new Error('keine TOTP-SHA1-Eintraege gefunden');
+    vuris.value = uris.join('\n');
+    vf.submit();
+  } catch (err) { vmsg.textContent = 'Fehler: ' + err.message; }
+};
+</script>
+<h2>WLAN (f&uuml;r die Uhrzeit per NTP)</h2>
+<form method=post action=/wifi>
+<input name=ssid placeholder=SSID>
+<input name=pass type=password placeholder=Passwort>
+<button>Speichern</button>
+</form>
