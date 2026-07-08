@@ -3,6 +3,7 @@
 #include <WebServer.h>
 #include <Preferences.h>
 #include "otpauth_parser.h"
+#include "aegis_parser.h"
 #include "account_store.h"
 #include "portal_html.h"
 
@@ -55,7 +56,15 @@ void handleAdd() {
 }
 
 void handleAegis() {
-    sendRoot("Aegis-Import folgt in Task 13");
+    std::vector<Account> parsed;
+    int n = parseAegisExport(server.arg("json").c_str(), parsed);
+    if (n < 0) {
+        sendRoot("Keine gueltige unverschluesselte Aegis-Datei");
+        return;
+    }
+    for (const auto& a : parsed) accs->push_back(a);
+    storeSave(*accs);
+    sendRoot(String(n) + " Account(s) aus Aegis importiert");
 }
 
 void handleWifi() {
