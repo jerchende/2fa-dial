@@ -36,10 +36,27 @@ void test_otpauth_rejects() {
         "otpauth://totp/x?secret=JBSWY3DPEHPK3PXP&algorithm=SHA256", a));          // Stufe 1: nur SHA1
 }
 
+// Kontraktvergleich Browser<->Geraet: exakte otpauth-URI, wie sie
+// web/aegis-decrypt.js aus einem entschluesselten Aegis-Eintrag erzeugt
+// (siehe web/test/aegis-decrypt.test.js), muss vom Geraeteparser identisch
+// verstanden werden.
+void test_otpauth_matches_browser_generated_uri() {
+    Account a;
+    TEST_ASSERT_TRUE(parseOtpauthUri(
+        "otpauth://totp/ACME:alice%40example.com"
+        "?secret=JBSWY3DPEHPK3PXP&algorithm=SHA1&digits=6&period=30&issuer=ACME", a));
+    TEST_ASSERT_EQUAL_STRING("ACME", a.issuer.c_str());
+    TEST_ASSERT_EQUAL_STRING("alice@example.com", a.label.c_str());
+    TEST_ASSERT_EQUAL_STRING("JBSWY3DPEHPK3PXP", a.secret.c_str());
+    TEST_ASSERT_EQUAL(30, (int)a.period);
+    TEST_ASSERT_EQUAL(6, (int)a.digits);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_otpauth_full_uri);
     RUN_TEST(test_otpauth_minimal_uri_defaults);
     RUN_TEST(test_otpauth_rejects);
+    RUN_TEST(test_otpauth_matches_browser_generated_uri);
     return UNITY_END();
 }
