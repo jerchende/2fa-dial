@@ -27,9 +27,14 @@ button{margin:.3rem 0}
 <!--SCRYPT-->
 <!--AEGIS-->
 <script>
+let vbusy = false;
 vf.onsubmit = async e => {
   if (vuris.value) return;            // schon befuellt -> echter POST an /add
   e.preventDefault();
+  if (vbusy) return;                  // laufende Entschluesselung -> zweiten Klick ignorieren
+  vbusy = true;
+  const btn = vf.querySelector('button');
+  btn.disabled = true;
   vmsg.textContent = 'Entschluessele…';
   try {
     if (!vfile.files[0]) throw new Error('keine Datei gewaehlt');
@@ -41,7 +46,12 @@ vf.onsubmit = async e => {
     if (!uris.length) throw new Error('keine TOTP-SHA1-Eintraege gefunden');
     vuris.value = uris.join('\n');
     vf.submit();
-  } catch (err) { vmsg.textContent = 'Fehler: ' + err.message; }
+  } catch (err) {
+    vmsg.textContent = 'Fehler: ' + err.message;
+  } finally {
+    vbusy = false;
+    btn.disabled = false;
+  }
 };
 </script>
 <h2>WLAN (f&uuml;r die Uhrzeit per NTP)</h2>
