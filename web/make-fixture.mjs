@@ -49,5 +49,5 @@ const vault = {
   },
   db: db.toString('base64'),
 };
-writeFileSync(new URL('./dummy-vault.json', import.meta.url), JSON.stringify(vault, null, 2) + '\n');
+writeFileSync(new URL('./test/dummy-vault.json', import.meta.url), JSON.stringify(vault, null, 2) + '\n');
 console.log('web/test/dummy-vault.json geschrieben');
