@@ -2,16 +2,17 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
+#include <esp_random.h>
 #include "otpauth_parser.h"
-#include "aegis_parser.h"
 #include "account_store.h"
+#include "ap_password.h"
 #include "portal_html.h"
 
 namespace {
 
 WebServer server(80);
 std::vector<Account>* accs = nullptr;
-const char* AP_PASS = "dial-setup";
+std::string apPass;  // je Setup-Sitzung neu erzeugt
 
 String accountListHtml() {
     String h = "<ul>";
@@ -55,18 +56,6 @@ void handleAdd() {
     sendRoot(String((int)parsed.size()) + " Account(s) importiert");
 }
 
-void handleAegis() {
-    std::vector<Account> parsed;
-    int n = parseAegisExport(server.arg("json").c_str(), parsed);
-    if (n < 0) {
-        sendRoot("Keine gueltige unverschluesselte Aegis-Datei");
-        return;
-    }
-    for (const auto& a : parsed) accs->push_back(a);
-    storeSave(*accs);
-    sendRoot(String(n) + " Account(s) aus Aegis importiert");
-}
-
 void handleWifi() {
     Preferences p;
     p.begin("2fadial", false);
@@ -91,10 +80,12 @@ void handleDelete() {
 void portalStart(std::vector<Account>& accounts) {
     accs = &accounts;
     WiFi.mode(WIFI_AP);
-    WiFi.softAP("2fa-dial", AP_PASS);
+    uint8_t rnd[8];
+    esp_fill_random(rnd, sizeof(rnd));
+    apPass = apPasswordFromBytes(rnd, sizeof(rnd));
+    WiFi.softAP("2fa-dial", apPass.c_str());
     server.on("/", HTTP_GET, []() { sendRoot(); });
     server.on("/add", HTTP_POST, handleAdd);
-    server.on("/aegis", HTTP_POST, handleAegis);
     server.on("/wifi", HTTP_POST, handleWifi);
     server.on("/delete", HTTP_GET, handleDelete);
     server.begin();
@@ -107,4 +98,4 @@ void portalStop() {
     WiFi.softAPdisconnect(true);
 }
 
-const char* portalApPassword() { return AP_PASS; }
+const char* portalApPassword() { return apPass.c_str(); }

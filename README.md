@@ -48,7 +48,7 @@ Menü → *Setup starten*. Das Gerät öffnet einen WLAN-Access-Point und zeigt 
 Zugangsdaten:
 
 - **WLAN (AP-SSID):** `2fa-dial`
-- **Passwort:** `dial-setup`
+- **Passwort:** wird **auf dem Display angezeigt** (je Setup-Sitzung zufällig neu)
 - **Adresse:** `http://192.168.4.1`
 
 Mit dem AP verbinden, die Seite öffnen und dort:
@@ -56,10 +56,12 @@ Mit dem AP verbinden, die Seite öffnen und dort:
 1. **WLAN-Zugangsdaten** für die NTP-Zeit hinterlegen (Heim-WLAN).
 2. **otpauth-URIs** einfügen (eine pro Zeile). Ein Fehler in einer Zeile bricht
    den Import atomar ab — es wird dann nichts übernommen.
-3. **Aegis-Export** hochladen — **unverschlüsselt**, Format JSON (Aegis:
-   Einstellungen → Import & Export → Export, Verschlüsselung aus). Nur `totp`-
-   Einträge mit SHA1 werden übernommen; Steam/HOTP/andere Algorithmen werden
-   übersprungen.
+3. **Aegis-Export** importieren — **verschlüsselt** (normaler Aegis-Export mit
+   Passwort). Die Entschlüsselung läuft **im Browser deines Handys**; du gibst
+   dein Aegis-Passwort auf der Setup-Seite ein, es verlässt das Handy nie. Nur
+   die fertigen Codes gehen ans Dial. Nur `totp`-Einträge mit SHA1 werden
+   übernommen; Steam/HOTP/andere Algorithmen werden übersprungen. (Die Setup-
+   Seite ist self-contained — kein Internet nötig.)
 
 Klick am Gerät beendet das Setup; neue WLAN-Daten werden dabei übernommen.
 Accounts liegen persistent in `/accounts.json` (LittleFS) und überstehen Reboots.
