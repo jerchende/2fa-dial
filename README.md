@@ -3,8 +3,9 @@
 TOTP-Authenticator (2FA-Hardware-Token) auf dem M5Stack Dial: Codes auf dem
 runden Display anzeigen, Account-Auswahl über den Drehring.
 
-**Status: Planung** — das Design entsteht gerade per Brainstorming, die Spec
-landet unter `docs/superpowers/specs/`.
+**Status: Design freigegeben** — Spec siehe
+[docs/superpowers/specs/2026-07-08-2fa-dial-design.md](docs/superpowers/specs/2026-07-08-2fa-dial-design.md),
+Implementierungsplan folgt.
 
 ## Hardware
 
@@ -32,10 +33,10 @@ Authy nicht — daher der Wechsel.
 
 ## Offene Punkte
 
-- [ ] UI-Konzept: Ring-Karussell vs. Liste vs. Watchface-Stil
-- [ ] LVGL ja/nein
-- [ ] Security-Ausbaustufen (verschlüsselter Secret-Speicher, PIN/RFID-Entsperrung)
-- [ ] Verhalten ohne WLAN / bei RTC-Drift
+- [x] UI-Konzept: **Ring-Karussell** (ein Account fullscreen, Restzeit als Rand-Bogen, Drehen wechselt)
+- [x] LVGL: **nein** — M5GFX reicht für Stufe 1
+- [x] Verhalten ohne WLAN / RTC-Drift: RTC puffert, täglicher NTP-Re-Sync
+- [ ] Security-Ausbaustufen (verschlüsselter Secret-Speicher, PIN/RFID-Entsperrung) — bewusst verschoben, siehe Spec
 
 ## Verweise
 
