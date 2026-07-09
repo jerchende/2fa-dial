@@ -8,6 +8,7 @@
 #include "account_store.h"
 #include "ap_password.h"
 #include "portal_html.h"
+#include "portal_hint.h"
 
 namespace {
 
@@ -101,12 +102,11 @@ void portalStart(std::vector<Account>& accounts) {
     server.on("/add", HTTP_POST, handleAdd);
     server.on("/wifi", HTTP_POST, handleWifi);
     server.on("/delete", HTTP_GET, handleDelete);
-    // Unbekannte Pfade (Captive-Checks wie /generate_204, /hotspot-detect.html)
-    // per Redirect auf die Startseite -> Setup-Seite oeffnet sich automatisch.
-    server.onNotFound([]() {
-        server.sendHeader("Location", "http://" + WiFi.softAPIP().toString() + "/", true);
-        server.send(302, "text/plain", "");
-    });
+    // Unbekannte Pfade (Captive-Checks wie /generate_204, /hotspot-detect.html):
+    // schlanke Hinweisseite ausliefern -> im Captive-Sheet erscheint der Hinweis,
+    // die IP im richtigen Browser zu oeffnen (das Sheet kann z. B. keine
+    // Datei-Uploads). Das volle Setup-Formular liegt an "/".
+    server.onNotFound([]() { server.send(200, "text/html", SETUP_HINT_HTML); });
     server.begin();
 }
 

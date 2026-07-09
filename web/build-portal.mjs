@@ -23,3 +23,11 @@ const header =
 
 writeFileSync(new URL('../src/portal_html.h', base), header);
 console.log('src/portal_html.h regeneriert');
+
+// Schlanke Captive-Hinweisseite (statisch, keine Marker) -> eigener Header.
+const hint = readFileSync(new URL('portal-hint.html', base), 'utf8');
+writeFileSync(new URL('../src/portal_hint.h', base),
+  '#pragma once\n\n' +
+  '// GENERIERT aus web/portal-hint.html via web/build-portal.mjs - nicht von Hand editieren.\n' +
+  'static const char SETUP_HINT_HTML[] = R"html(\n' + hint + ')html";\n');
+console.log('src/portal_hint.h regeneriert');

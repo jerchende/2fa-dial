@@ -80,7 +80,6 @@ footer{text-align:center;font-size:12px;color:var(--mut2);padding-top:4px}
   <div class=divider></div>
   <form class=field method=post action=/add id=vf>
     <label>Aegis-Export <span class=opt>(verschl&uuml;sselt, .json)</span></label>
-    <p class=hint>Die Datei-Auswahl funktioniert nur im normalen Browser. Reagiert das Feld nicht (z.&nbsp;B. im automatischen Setup-Popup), diese Seite in Safari/Chrome unter <b>http://192.168.4.1</b> &ouml;ffnen.</p>
     <div class=filerow>
       <input id=vfile type=file accept=.json style="display:none" onchange="if(this.files[0])vfname.textContent=this.files[0].name">
       <label class=filelbl for=vfile>Datei ausw&auml;hlen</label>
