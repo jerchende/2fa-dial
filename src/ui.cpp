@@ -216,14 +216,15 @@ void uiShowSetupScreen(const char* ssid, const char* pass, const char* ip) {
     // Passwort enthalten keine Sonderzeichen (feste SSID + Zufallsalphabet ohne
     // \ ; , : "), daher ist kein WIFI-Format-Escaping noetig.
     std::string wifi = std::string("WIFI:T:WPA;S:") + ssid + ";P:" + pass + ";;";
-    // w=144, margin=false -> 4 px/Modul + ~14 px Ruhezone; zentriert und komplett
-    // im runden Sichtfeld (Ecken bei Radius ~117 < 120). Version waehlt qrcode()
-    // selbst passend (auto-inkrement, ECC-Level L) -> hier Version 3, 29x29.
-    canvas.qrcode(wifi.c_str(), 48, 28, 144, 1, false);
+    // w=124 -> 4 px/Modul mit nur 1 Modul (4 px) Ruhezone: schmaler weisser Rand,
+    // dadurch mehr Platz fuer Text. Version waehlt qrcode() selbst (auto,
+    // ECC-Level L) -> Version 3, 29x29; QR-Block 124 px, zentriert (Ecken ~114 < 120).
+    canvas.qrcode(wifi.c_str(), 58, 26, 124, 1, false);
     // Fallback fuer Geraete ohne WLAN-QR-Scan: SSID + Passwort im Klartext.
-    canvas.drawString((std::string(ssid) + " / " + pass).c_str(), 120, 188);
+    canvas.drawString((std::string(ssid) + " / " + pass).c_str(), 120, 166);
     canvas.setTextColor(grey());
-    canvas.drawString((std::string("http://") + ip).c_str(), 120, 210);
+    canvas.drawString((std::string("http://") + ip).c_str(), 120, 188);
+    canvas.drawString("Klick zum Beenden", 120, 210);
     canvas.pushSprite(0, 0);
     lastDrawn = "setup";
 }
