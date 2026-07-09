@@ -7,6 +7,7 @@ body{font-family:sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}
 textarea,input{width:100%;box-sizing:border-box;margin:.3rem 0}
 button{margin:.3rem 0}
 #vmsg{color:#b00}
+.hint{font-size:.85rem;color:#666;margin:.2rem 0 .4rem}
 </style>
 <h1>2fa-dial</h1>
 <h2>Accounts</h2>
@@ -17,6 +18,7 @@ button{margin:.3rem 0}
 <button>Importieren</button>
 </form>
 <h3>Aegis-Export importieren (verschl&uuml;sselt, .json)</h3>
+<p class=hint>Die Datei-Auswahl funktioniert nur im normalen Browser. Reagiert das Feld unten nicht (z.&nbsp;B. im automatischen Setup-Popup), diese Seite in Safari/Chrome unter <b>http://192.168.4.1</b> &ouml;ffnen.</p>
 <form method=post action=/add id=vf>
 <input type=file id=vfile accept=.json>
 <input type=password id=vpass placeholder="Aegis-Passwort">
