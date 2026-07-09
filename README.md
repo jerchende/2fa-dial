@@ -25,7 +25,8 @@ PlatformIO. Zwei Umgebungen:
 
 - `pio run -e m5dial -t upload` — Firmware bauen und aufs Gerät flashen.
 - `pio test -e native` — hardwarefreie Unit-Tests (Base32, SHA1/HMAC, TOTP,
-  otpauth-/Aegis-Parser) auf dem Rechner, ohne Gerät.
+  otpauth-/Aegis-Parser, Idle-Dimmer-Zustandsautomat) auf dem Rechner, ohne
+  Gerät.
 
 Die Kernlogik liegt Arduino-frei in `lib/` (nativ testbar), der Geräte-Code in
 `src/`.
@@ -39,8 +40,21 @@ Die Kernlogik liegt Arduino-frei in `lib/` (nativ testbar), der Geräte-Code in
   - *Setup starten* — öffnet das WLAN-Setup-Portal (siehe unten).
   - *Buzzer: an/aus* — kurzer Tick am Ende jeder 30-s-Periode (bleibt über
     Reboots erhalten).
+  - *Dimmen: 15s/30s/1min/5min/nie* — Zeit bis zum Abdunkeln des Displays
+    (Default 30 s).
+  - *Aus: 5min/30min/1h/nie* — Zeit bis das Display ganz ausgeht (Default
+    30 min).
   - *Info* — Version, Anzahl Accounts, Zeitstatus.
   - *Zurueck* — zurück zum Karussell.
+
+### Display-Timeout
+
+Nach Inaktivität dimmt das Display (Default 30 s), danach geht es ganz aus
+(Default 30 min). Aufwecken per Drehen/Klick/Touch. Die weckende Eingabe —
+die ganze Geste, ca. 0,4 s — wird verschluckt und wechselt weder den Account
+noch öffnet sie das Menü. Während das Display aus ist, bleibt der Piepton beim
+Codewechsel stumm. Die Einstellungen überstehen Reboots. Setup-/QR-Screen
+dimmt nie.
 
 ## Setup / Provisioning
 
