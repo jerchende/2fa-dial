@@ -17,20 +17,28 @@ std::vector<Account>* accs = nullptr;
 std::string apPass;  // je Setup-Sitzung neu erzeugt
 
 String accountListHtml() {
-    String h = "<ul>";
+    if (accs->empty())
+        return "<div class=empty>Noch keine Konten &ndash; unten otpauth-URIs "
+               "einf&uuml;gen oder einen Aegis-Export importieren.</div>";
+    String h;
     for (size_t i = 0; i < accs->size(); i++) {
-        h += "<li>" + String((*accs)[i].issuer.c_str()) + " (" +
-             String((*accs)[i].label.c_str()) + ") <a href='/delete?i=" +
-             String((int)i) + "'>loeschen</a></li>";
+        String issuer = String((*accs)[i].issuer.c_str());
+        String initial = issuer.length() ? issuer.substring(0, 1) : String("?");
+        initial.toUpperCase();
+        h += "<div class=row><div class=av>" + initial +
+             "</div><div class=meta><div class=iss>" + issuer +
+             "</div><div class=acc>" + String((*accs)[i].label.c_str()) +
+             "</div></div><a class=del href='/delete?i=" + String((int)i) +
+             "'>L&ouml;schen</a></div>";
     }
-    h += "</ul>";
     return h;
 }
 
 void sendRoot(const String& msg = "") {
     String page(PORTAL_HTML);
-    String list = (msg.length() ? "<p><b>" + msg + "</b></p>" : String("")) + accountListHtml();
-    page.replace("%LIST%", list);
+    page.replace("%MSG%", msg.length() ? "<div class=flash>" + msg + "</div>" : String(""));
+    page.replace("%COUNT%", String((int)accs->size()) + " auf dem Ger&auml;t");
+    page.replace("%LIST%", accountListHtml());
     server.send(200, "text/html", page);
 }
 

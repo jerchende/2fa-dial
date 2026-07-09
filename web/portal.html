@@ -3,29 +3,101 @@
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>2fa-dial Setup</title>
 <style>
-body{font-family:sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}
-textarea,input{width:100%;box-sizing:border-box;margin:.3rem 0}
-button{margin:.3rem 0}
-#vmsg{color:#b00}
-.hint{font-size:.85rem;color:#666;margin:.2rem 0 .4rem}
+:root{--bg:#0c0e13;--bg2:#0b0e15;--card:#141824;--line:#232a3a;--line2:#2b3346;
+--txt:#e7eaf2;--txt2:#b7bfd1;--mut:#8b93a7;--mut2:#5c657c;--acc:#3ddc97;--accd:#06281a;--danger:#f0716f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{min-height:100vh;color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;justify-content:center;padding:4px 4px 8px}
+.dial{position:relative;width:96px;height:96px}
+.dial svg{display:block;transform:rotate(-90deg)}
+.dial .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.dial .sub{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--acc);line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:17px;font-weight:650}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.count{font-size:12px;color:var(--mut)}
+.flash{background:var(--bg2);border:1px solid var(--acc);color:var(--acc);border-radius:12px;padding:10px 12px;font-size:13px}
+.empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--mut);background:var(--bg2);border:1px dashed var(--line2);border-radius:12px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.av{width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.iss{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del{flex:0 0 auto;background:transparent;color:var(--mut);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
+.del:hover{color:var(--danger);border-color:var(--danger)}
+label{font-size:13px;font-weight:600;color:var(--txt2)}
+label .opt{font-weight:400;color:var(--mut)}
+.field{display:flex;flex-direction:column;gap:8px;margin:0}
+textarea,input[type=text],input[type=password]{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;font-size:14px;outline:none;font-family:inherit}
+textarea{resize:vertical;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
+textarea:focus,input:focus{border-color:var(--acc)}
+::placeholder{color:var(--mut2)}
+.btn{background:var(--acc);color:var(--accd);border:none;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:650;cursor:pointer}
+.btn:hover{background:#5fe6ab}
+.btn:disabled{opacity:.55;cursor:default}
+.filelbl{display:inline-block;background:transparent;color:var(--txt);border:1px solid var(--line2);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.filelbl:hover{border-color:var(--acc)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fname{font-size:12.5px;color:var(--mut)}
+.divider{height:1px;background:var(--line)}
+.hint{font-size:12.5px;color:var(--mut);margin:0}
+#vmsg{font-size:12.5px;color:var(--danger)}
+a{color:var(--acc)}
+footer{text-align:center;font-size:12px;color:var(--mut2);padding-top:4px}
 </style>
-<h1>2fa-dial</h1>
-<h2>Accounts</h2>
-%LIST%
-<h3>otpauth-URIs hinzuf&uuml;gen (eine pro Zeile)</h3>
-<form method=post action=/add>
-<textarea name=uris rows=4 placeholder="otpauth://totp/..."></textarea>
-<button>Importieren</button>
-</form>
-<h3>Aegis-Export importieren (verschl&uuml;sselt, .json)</h3>
-<p class=hint>Die Datei-Auswahl funktioniert nur im normalen Browser. Reagiert das Feld unten nicht (z.&nbsp;B. im automatischen Setup-Popup), diese Seite in Safari/Chrome unter <b>http://192.168.4.1</b> &ouml;ffnen.</p>
-<form method=post action=/add id=vf>
-<input type=file id=vfile accept=.json>
-<input type=password id=vpass placeholder="Aegis-Passwort">
-<textarea name=uris id=vuris hidden></textarea>
-<button>Entschl&uuml;sseln &amp; importieren</button>
-<p id=vmsg></p>
-</form>
+<div class=wrap>
+<header>
+  <div class=dial>
+    <svg width=96 height=96 viewBox="0 0 108 108">
+      <circle cx=54 cy=54 r=48 fill="#0b0e15" stroke="#232a3a" stroke-width=5></circle>
+      <circle cx=54 cy=54 r=48 fill=none stroke="#3ddc97" stroke-width=5 stroke-linecap=round stroke-dasharray=301.6 stroke-dashoffset=75></circle>
+    </svg>
+    <div class=lbl><h1>2fa</h1><div class=sub>dial</div></div>
+  </div>
+</header>
+%MSG%
+<section class=card>
+  <div class=head><h2>Konten</h2><div class=count>%COUNT%</div></div>
+  %LIST%
+</section>
+<section class=card>
+  <h2>Konten hinzuf&uuml;gen</h2>
+  <form class=field method=post action=/add>
+    <label>otpauth-URIs <span class=opt>(eine pro Zeile)</span></label>
+    <textarea name=uris rows=4 placeholder="otpauth://totp/..." spellcheck=false></textarea>
+    <div class=actions><button class=btn>Importieren</button></div>
+  </form>
+  <div class=divider></div>
+  <form class=field method=post action=/add id=vf>
+    <label>Aegis-Export <span class=opt>(verschl&uuml;sselt, .json)</span></label>
+    <p class=hint>Die Datei-Auswahl funktioniert nur im normalen Browser. Reagiert das Feld nicht (z.&nbsp;B. im automatischen Setup-Popup), diese Seite in Safari/Chrome unter <b>http://192.168.4.1</b> &ouml;ffnen.</p>
+    <div class=filerow>
+      <input id=vfile type=file accept=.json style="display:none" onchange="if(this.files[0])vfname.textContent=this.files[0].name">
+      <label class=filelbl for=vfile>Datei ausw&auml;hlen</label>
+      <span class=fname id=vfname>Keine Datei ausgew&auml;hlt</span>
+    </div>
+    <input id=vpass type=password placeholder="Aegis-Passwort">
+    <textarea name=uris id=vuris hidden></textarea>
+    <div class=actions><button class=btn>Entschl&uuml;sseln &amp; importieren</button><span id=vmsg></span></div>
+  </form>
+</section>
+<section class=card>
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <h2>WLAN</h2>
+    <p class=hint>Wird nur genutzt, um die Uhrzeit per NTP zu synchronisieren.</p>
+  </div>
+  <form class=field method=post action=/wifi>
+    <input name=ssid type=text placeholder=SSID>
+    <input name=pass type=password placeholder=Passwort>
+    <div class=actions><button class=btn>Speichern</button></div>
+  </form>
+</section>
+<footer>2fa-dial &middot; lokale Einrichtung, Daten bleiben auf dem Ger&auml;t</footer>
+</div>
 <!--SCRYPT-->
 <!--SJCL-->
 <!--AEGIS-->
@@ -38,6 +110,7 @@ vf.onsubmit = async e => {
   vbusy = true;
   const btn = vf.querySelector('button');
   btn.disabled = true;
+  vmsg.style.color = '#8b93a7';
   vmsg.textContent = 'Entschluessele…';
   try {
     if (!vfile.files[0]) throw new Error('keine Datei gewaehlt');
@@ -50,6 +123,7 @@ vf.onsubmit = async e => {
     vuris.value = uris.join('\n');
     vf.submit();
   } catch (err) {
+    vmsg.style.color = '#f0716f';
     vmsg.textContent = 'Fehler: ' + err.message;
   } finally {
     vbusy = false;
@@ -57,9 +131,3 @@ vf.onsubmit = async e => {
   }
 };
 </script>
-<h2>WLAN (f&uuml;r die Uhrzeit per NTP)</h2>
-<form method=post action=/wifi>
-<input name=ssid placeholder=SSID>
-<input name=pass type=password placeholder=Passwort>
-<button>Speichern</button>
-</form>
