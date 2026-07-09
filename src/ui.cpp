@@ -24,6 +24,9 @@ long lastEncoderRaw = 0;               // Roh-Zaehlerstand fuer Aktivitaetserken
 uint32_t dimSecs = 30;                 // 0 = nie
 uint32_t offSecs = 1800;               // 0 = nie
 constexpr uint8_t DIM_BRIGHTNESS = 20;
+bool wakeGrace = false;      // Weckgeste laeuft noch: Eingaben verschlucken
+uint32_t wakeAtMs = 0;
+constexpr uint32_t WAKE_GRACE_MS = 400;
 
 uint32_t grey() { return canvas.color888(0x9a, 0x9a, 0x9a); }
 
@@ -291,7 +294,16 @@ UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
     if (shownDim == DimState::Off) return UiAction::None;  // dunkel: nichts tun
     if (wasOff && activity) {
         lastEncoder = encRaw;      // weckende Drehung verschlucken
+        wakeGrace = true;          // Rest der Weckgeste ebenfalls verschlucken
+        wakeAtMs = now;
         return UiAction::None;     // weckenden Klick verschlucken
+    }
+    if (wakeGrace) {
+        if (now - wakeAtMs < WAKE_GRACE_MS) {
+            lastEncoder = encRaw;
+            return UiAction::None;
+        }
+        wakeGrace = false;
     }
 
     switch (mode) {
