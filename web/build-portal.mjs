@@ -3,11 +3,16 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const base = new URL('./', import.meta.url);
 const html = readFileSync(new URL('portal.html', base), 'utf8');
 const scrypt = readFileSync(new URL('vendor/scrypt.js', base), 'utf8');
+const sjcl = readFileSync(new URL('vendor/sjcl.js', base), 'utf8');
 const aegis = readFileSync(new URL('aegis-decrypt.js', base), 'utf8');
 
+// Function-Replacer: die eingebetteten JS-Bundles duerfen $-Sequenzen enthalten
+// (z. B. minifiziertes sjcl) -> als String-Argument wuerde String.replace $&/$$ deuten.
+const inject = code => () => '<script>\n' + code + '\n</script>';
 const page = html
-  .replace('<!--SCRYPT-->', '<script>\n' + scrypt + '\n</script>')
-  .replace('<!--AEGIS-->', '<script>\n' + aegis + '\n</script>');
+  .replace('<!--SCRYPT-->', inject(scrypt))
+  .replace('<!--SJCL-->', inject(sjcl))
+  .replace('<!--AEGIS-->', inject(aegis));
 
 const header =
   '#pragma once\n\n' +

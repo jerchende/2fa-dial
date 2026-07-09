@@ -2,9 +2,10 @@
 
 `src/portal_html.h` wird **generiert**, nicht von Hand editiert.
 
-- `portal.html` — HTML-Vorlage (Marker `<!--SCRYPT-->`, `<!--AEGIS-->`, Server-`%LIST%`).
-- `aegis-decrypt.js` — Aegis-Vault-Entschlüsselung (Browser + Node), per `web/test/` getestet.
-- `vendor/scrypt.js` — vendored scrypt-js (nur Browser).
+- `portal.html` — HTML-Vorlage (Marker `<!--SCRYPT-->`, `<!--SJCL-->`, `<!--AEGIS-->`, Server-`%LIST%`).
+- `aegis-decrypt.js` — Aegis-Vault-Entschlüsselung (Browser + Node), per `web/test/` getestet. Nutzt injiziertes scrypt + **SJCL** statt WebCrypto: `crypto.subtle` gibt es im Browser nur im Secure Context (HTTPS/localhost), das Portal läuft aber über `http://192.168.4.1`.
+- `vendor/scrypt.js` — vendored scrypt-js (Browser-scrypt).
+- `vendor/sjcl.js` — vendored SJCL (Browser-AES-GCM, reines JS, kein Secure Context nötig).
 - `build-portal.mjs` — bettet JS in die Vorlage ein → `../src/portal_html.h`.
 
 ## Regenerieren

@@ -16,11 +16,23 @@ function concat(a, b) {
   out.set(a, 0); out.set(b, a.length);
   return out;
 }
+function bytesToHex(bytes) {
+  let h = '';
+  for (let i = 0; i < bytes.length; i++) h += bytes[i].toString(16).padStart(2, '0');
+  return h;
+}
 
-async function aesGcmDecrypt(keyBytes, nonce, ciphertext, tag) {
-  const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
-  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, concat(ciphertext, tag));
-  return new Uint8Array(pt);
+// AES-256-GCM via SJCL (reines JS) statt WebCrypto: crypto.subtle gibt es im
+// Browser nur im Secure Context (HTTPS/localhost), das Setup-Portal laeuft aber
+// ueber http://192.168.4.1 -> dort waere crypto.subtle undefined. SJCL braucht
+// keinen Secure Context. tag ist separat; SJCL erwartet ciphertext||tag und
+// wirft sjcl.exception.corrupt bei falschem Tag/Passwort.
+function aesGcmDecrypt(sjcl, keyBytes, nonce, ciphertext, tag) {
+  const prf = new sjcl.cipher.aes(sjcl.codec.hex.toBits(bytesToHex(keyBytes)));
+  const iv = sjcl.codec.hex.toBits(bytesToHex(nonce));
+  const ct = sjcl.codec.hex.toBits(bytesToHex(concat(ciphertext, tag)));
+  const ptBits = sjcl.mode.gcm.decrypt(prf, ct, iv, [], 128);
+  return hexToBytes(sjcl.codec.hex.fromBits(ptBits));
 }
 
 function buildOtpauthUris(entries) {
@@ -48,7 +60,7 @@ function buildOtpauthUris(entries) {
   return uris;
 }
 
-async function decryptAegisVault(vaultText, password, scryptFn) {
+async function decryptAegisVault(vaultText, password, scryptFn, sjcl) {
   const vault = JSON.parse(vaultText);
   if (typeof vault.db !== 'string') {
     throw new Error('Vault ist nicht verschluesselt (db ist kein String)');
@@ -60,11 +72,11 @@ async function decryptAegisVault(vaultText, password, scryptFn) {
   const pw = new TextEncoder().encode(password);
   const slotKey = await scryptFn(pw, hexToBytes(slot.salt), slot.n, slot.r, slot.p, 32);
 
-  const masterKey = await aesGcmDecrypt(
+  const masterKey = aesGcmDecrypt(sjcl,
     slotKey, hexToBytes(slot.key_params.nonce),
     hexToBytes(slot.key), hexToBytes(slot.key_params.tag));
 
-  const contentBytes = await aesGcmDecrypt(
+  const contentBytes = aesGcmDecrypt(sjcl,
     masterKey, hexToBytes(vault.header.params.nonce),
     base64ToBytes(vault.db), hexToBytes(vault.header.params.tag));
 

@@ -27,6 +27,7 @@ button{margin:.3rem 0}
 <p id=vmsg></p>
 </form>
 <!--SCRYPT-->
+<!--SJCL-->
 <!--AEGIS-->
 <script>
 let vbusy = false;
@@ -44,7 +45,7 @@ vf.onsubmit = async e => {
     const s = window.scrypt;
     const scryptFn = (pw, salt, N, r, p, dk) =>
       (typeof s === 'function' ? s : s.scrypt)(new Uint8Array(pw), new Uint8Array(salt), N, r, p, dk);
-    const uris = await decryptAegisVault(text, vpass.value, scryptFn);
+    const uris = await decryptAegisVault(text, vpass.value, scryptFn, window.sjcl);
     if (!uris.length) throw new Error('keine TOTP-SHA1-Eintraege gefunden');
     vuris.value = uris.join('\n');
     vf.submit();
