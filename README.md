@@ -51,7 +51,11 @@ Zugangsdaten:
 - **Passwort:** wird **auf dem Display angezeigt** (je Setup-Sitzung zufällig neu)
 - **Adresse:** `http://192.168.4.1`
 
-Mit dem AP verbinden, die Seite öffnen und dort:
+Am einfachsten den **WLAN-QR-Code auf dem Display** mit der Handy-Kamera scannen
+(verbindet ohne Tippen); alternativ SSID + Passwort manuell eingeben. Nach dem
+Beitritt öffnet sich die Setup-Seite meist **automatisch** (Captive-Portal).
+Falls nicht, im Browser `http://192.168.4.1` öffnen — mit `http://` davor, sonst
+versucht der Browser ggf. HTTPS (Port 443), wo nichts lauscht. Dort:
 
 1. **WLAN-Zugangsdaten** für die NTP-Zeit hinterlegen (Heim-WLAN).
 2. **otpauth-URIs** einfügen (eine pro Zeile). Ein Fehler in einer Zeile bricht

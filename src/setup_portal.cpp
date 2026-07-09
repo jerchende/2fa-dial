@@ -1,6 +1,7 @@
 #include "setup_portal.h"
 #include <WiFi.h>
 #include <WebServer.h>
+#include <DNSServer.h>
 #include <Preferences.h>
 #include <esp_random.h>
 #include "otpauth_parser.h"
@@ -11,6 +12,7 @@
 namespace {
 
 WebServer server(80);
+DNSServer dnsServer;
 std::vector<Account>* accs = nullptr;
 std::string apPass;  // je Setup-Sitzung neu erzeugt
 
@@ -84,16 +86,29 @@ void portalStart(std::vector<Account>& accounts) {
     esp_fill_random(rnd, sizeof(rnd));
     apPass = apPasswordFromBytes(rnd, sizeof(rnd));
     WiFi.softAP("2fa-dial", apPass.c_str());
+    // Captive Portal: alle DNS-Anfragen auf die AP-IP biegen, damit die
+    // Captive-Erkennung des Handys (laeuft immer ueber HTTP) beim Beitritt greift.
+    dnsServer.start(53, "*", WiFi.softAPIP());
     server.on("/", HTTP_GET, []() { sendRoot(); });
     server.on("/add", HTTP_POST, handleAdd);
     server.on("/wifi", HTTP_POST, handleWifi);
     server.on("/delete", HTTP_GET, handleDelete);
+    // Unbekannte Pfade (Captive-Checks wie /generate_204, /hotspot-detect.html)
+    // per Redirect auf die Startseite -> Setup-Seite oeffnet sich automatisch.
+    server.onNotFound([]() {
+        server.sendHeader("Location", "http://" + WiFi.softAPIP().toString() + "/", true);
+        server.send(302, "text/plain", "");
+    });
     server.begin();
 }
 
-void portalLoop() { server.handleClient(); }
+void portalLoop() {
+    dnsServer.processNextRequest();
+    server.handleClient();
+}
 
 void portalStop() {
+    dnsServer.stop();
     server.stop();
     WiFi.softAPdisconnect(true);
 }
