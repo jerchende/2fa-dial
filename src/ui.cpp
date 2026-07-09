@@ -209,15 +209,21 @@ UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
 void uiShowSetupScreen(const char* ssid, const char* pass, const char* ip) {
     canvas.fillSprite(TFT_BLACK);
     canvas.setTextDatum(textdatum_t::middle_center);
-    canvas.setFont(&fonts::FreeSansBold12pt7b);
-    canvas.setTextColor(TFT_WHITE);
-    canvas.drawString("Setup-Modus", 120, 60);
     canvas.setFont(&fonts::FreeSans9pt7b);
-    canvas.drawString((std::string("WLAN: ") + ssid).c_str(), 120, 100);
-    canvas.drawString((std::string("Passwort: ") + pass).c_str(), 120, 125);
-    canvas.drawString((std::string("http://") + ip).c_str(), 120, 150);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString("WLAN scannen", 120, 14);
+    // WLAN-QR zum Verbinden (Handy-Kamera scannt WPA-QRs nativ). SSID und
+    // Passwort enthalten keine Sonderzeichen (feste SSID + Zufallsalphabet ohne
+    // \ ; , : "), daher ist kein WIFI-Format-Escaping noetig.
+    std::string wifi = std::string("WIFI:T:WPA;S:") + ssid + ";P:" + pass + ";;";
+    // w=144, margin=false -> 4 px/Modul + ~14 px Ruhezone; zentriert und komplett
+    // im runden Sichtfeld (Ecken bei Radius ~117 < 120). Version waehlt qrcode()
+    // selbst passend (auto-inkrement, ECC-Level L) -> hier Version 3, 29x29.
+    canvas.qrcode(wifi.c_str(), 48, 28, 144, 1, false);
+    // Fallback fuer Geraete ohne WLAN-QR-Scan: SSID + Passwort im Klartext.
+    canvas.drawString((std::string(ssid) + " / " + pass).c_str(), 120, 188);
     canvas.setTextColor(grey());
-    canvas.drawString("Klick zum Beenden", 120, 185);
+    canvas.drawString((std::string("http://") + ip).c_str(), 120, 210);
     canvas.pushSprite(0, 0);
     lastDrawn = "setup";
 }
