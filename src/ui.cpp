@@ -3,6 +3,7 @@
 #include <Preferences.h>
 #include <ctime>
 #include "totp.h"
+#include "idle_dimmer.h"
 
 namespace {
 
@@ -16,6 +17,13 @@ bool buzzerOn = true;
 uint64_t lastCounter = 0;
 int lastBuzzIdx = -1;
 Preferences uiPrefs;
+IdleDimmer dimmer;
+DimState shownDim = DimState::Bright;  // aktuell angewendeter Anzeigezustand
+uint8_t normalBrightness = 127;        // beim Boot gemerkte Helligkeit
+long lastEncoderRaw = 0;               // Roh-Zaehlerstand fuer Aktivitaetserkennung
+uint32_t dimSecs = 30;                 // 0 = nie
+uint32_t offSecs = 1800;               // 0 = nie
+constexpr uint8_t DIM_BRIGHTNESS = 20;
 
 uint32_t grey() { return canvas.color888(0x9a, 0x9a, 0x9a); }
 
@@ -93,6 +101,35 @@ int encoderDelta() {
     while (pos - lastEncoder >= ENCODER_STEP) { d++; lastEncoder += ENCODER_STEP; }
     while (pos - lastEncoder <= -ENCODER_STEP) { d--; lastEncoder -= ENCODER_STEP; }
     return d;
+}
+
+// Wendet einen Zustandswechsel auf das Display an. Aus "Off" heraus muss neu
+// gezeichnet und der Buzzer-Zaehler entschaerft werden (sonst piept es sofort
+// beim Aufwachen, weil der Codewechsel waehrend "Off" nicht mitgezaehlt wurde).
+void applyDimState(DimState target) {
+    if (target == shownDim) return;
+    switch (target) {
+        case DimState::Bright:
+            if (shownDim == DimState::Off) {
+                M5Dial.Display.wakeup();
+                lastDrawn.clear();
+                lastBuzzIdx = -1;
+            }
+            M5Dial.Display.setBrightness(normalBrightness);
+            break;
+        case DimState::Dim:
+            if (shownDim == DimState::Off) {
+                M5Dial.Display.wakeup();
+                lastDrawn.clear();
+                lastBuzzIdx = -1;
+            }
+            M5Dial.Display.setBrightness(DIM_BRIGHTNESS);
+            break;
+        case DimState::Off:
+            M5Dial.Display.sleep();
+            break;
+    }
+    shownDim = target;
 }
 
 UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
@@ -194,9 +231,35 @@ void uiInit() {
     canvas.createSprite(240, 240);
     uiPrefs.begin("2fadial", false);
     buzzerOn = uiPrefs.getBool("buzzer", true);
+    dimSecs = uiPrefs.getUInt("dimSecs", 30);
+    offSecs = uiPrefs.getUInt("offSecs", 1800);
+    dimmer.configure(dimSecs * 1000u, offSecs * 1000u);
+    normalBrightness = M5Dial.Display.getBrightness();
+    if (normalBrightness == 0) normalBrightness = 127;  // Sicherheitsnetz
+    lastEncoderRaw = M5Dial.Encoder.read();
+    lastEncoder = lastEncoderRaw;
+    dimmer.onActivity(millis());
 }
 
 UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
+    uint32_t now = millis();
+    if (mode == Mode::Setup) dimmer.onActivity(now);  // QR-Screen bleibt an
+
+    long encRaw = M5Dial.Encoder.read();
+    bool activity = encRaw != lastEncoderRaw || M5Dial.BtnA.wasPressed() ||
+                    M5Dial.Touch.getCount() > 0;
+    lastEncoderRaw = encRaw;
+
+    bool wasOff = shownDim == DimState::Off;
+    if (activity) dimmer.onActivity(now);
+    applyDimState(dimmer.state(now));
+
+    if (shownDim == DimState::Off) return UiAction::None;  // dunkel: nichts tun
+    if (wasOff && activity) {
+        lastEncoder = encRaw;      // weckende Drehung verschlucken
+        return UiAction::None;     // weckenden Klick verschlucken
+    }
+
     switch (mode) {
         case Mode::Carousel: return carouselTick(accounts, timeValid);
         case Mode::Menu:     return menuTick();
