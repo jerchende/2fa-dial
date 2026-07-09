@@ -175,22 +175,46 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     return UiAction::None;
 }
 
+constexpr uint32_t DIM_PRESETS[] = {15, 30, 60, 300, 0};    // Sekunden, 0 = nie
+constexpr uint32_t OFF_PRESETS[] = {300, 1800, 3600, 0};
+
+uint32_t nextPreset(const uint32_t* presets, size_t n, uint32_t current) {
+    for (size_t i = 0; i < n; i++)
+        if (presets[i] == current) return presets[(i + 1) % n];
+    return presets[0];  // unbekannter Wert (z. B. alte Prefs) -> erster Preset
+}
+
+std::string secsLabel(uint32_t s) {
+    if (s == 0) return "nie";
+    char buf[12];
+    if (s < 60) snprintf(buf, sizeof(buf), "%us", (unsigned)s);
+    else if (s < 3600) snprintf(buf, sizeof(buf), "%umin", (unsigned)(s / 60));
+    else snprintf(buf, sizeof(buf), "%uh", (unsigned)(s / 3600));
+    return buf;
+}
+
 UiAction menuTick() {
+    constexpr int N = 6;
     int d = encoderDelta();
-    if (d != 0) menuIndex = ((menuIndex + d) % 4 + 4) % 4;
+    if (d != 0) menuIndex = ((menuIndex + d) % N + N) % N;
     char buzzerItem[20];
     snprintf(buzzerItem, sizeof(buzzerItem), "Buzzer: %s", buzzerOn ? "an" : "aus");
-    const char* items[4] = {"Setup starten", buzzerItem, "Info", "Zurueck"};
-    std::string key = std::string("m:") + std::to_string(menuIndex) + ":" + buzzerItem;
+    std::string dimItem = "Dimmen: " + secsLabel(dimSecs);
+    std::string offItem = "Aus: " + secsLabel(offSecs);
+    const char* items[N] = {"Setup starten", buzzerItem, dimItem.c_str(),
+                            offItem.c_str(), "Info", "Zurueck"};
+    std::string key = std::string("m:") + std::to_string(menuIndex) + ":" +
+                      buzzerItem + ":" + dimItem + ":" + offItem;
     if (key != lastDrawn) {
         lastDrawn = key;
         canvas.fillSprite(TFT_BLACK);
         canvas.setTextDatum(textdatum_t::middle_center);
         canvas.setFont(&fonts::FreeSansBold12pt7b);
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < N; i++) {
             canvas.setTextColor(i == menuIndex ? TFT_WHITE
                                                : canvas.color888(0x77, 0x77, 0x77));
-            canvas.drawString(items[i], 120, 72 + i * 34);
+            // 6 Zeilen im runden Display: y 50..190, Zeilenabstand 28
+            canvas.drawString(items[i], 120, 50 + i * 28);
         }
         canvas.pushSprite(0, 0);
     }
@@ -199,8 +223,18 @@ UiAction menuTick() {
         switch (menuIndex) {
             case 0: mode = Mode::Setup; return UiAction::EnterSetup;
             case 1: buzzerOn = !buzzerOn; uiPrefs.putBool("buzzer", buzzerOn); break;
-            case 2: mode = Mode::Info; break;
-            case 3: mode = Mode::Carousel; break;
+            case 2:
+                dimSecs = nextPreset(DIM_PRESETS, std::size(DIM_PRESETS), dimSecs);
+                uiPrefs.putUInt("dimSecs", dimSecs);
+                dimmer.configure(dimSecs * 1000u, offSecs * 1000u);
+                break;
+            case 3:
+                offSecs = nextPreset(OFF_PRESETS, std::size(OFF_PRESETS), offSecs);
+                uiPrefs.putUInt("offSecs", offSecs);
+                dimmer.configure(dimSecs * 1000u, offSecs * 1000u);
+                break;
+            case 4: mode = Mode::Info; break;
+            case 5: mode = Mode::Carousel; break;
         }
     }
     return UiAction::None;
