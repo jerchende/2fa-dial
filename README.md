@@ -38,11 +38,11 @@ Die Kernlogik liegt Arduino-frei in `lib/` (nativ testbar), der Geräte-Code in
   seitlich.
 - **Klick** öffnet das Menü. Im Menü bewegt Drehen die Auswahl, Klick bestätigt:
   - *Setup starten* — öffnet das WLAN-Setup-Portal (siehe unten).
-  - *Buzzer: an/aus* — kurzer Tick am Ende jeder 30-s-Periode (bleibt über
+  - *Buzzer* (an/aus) — kurzer Tick am Ende jeder 30-s-Periode (bleibt über
     Reboots erhalten).
-  - *Dimmen: 15s/30s/1min/5min/nie* — Zeit bis zum Abdunkeln des Displays
+  - *Dimmen* (15s/30s/1min/5min/nie) — Zeit bis zum Abdunkeln des Displays
     (Default 30 s).
-  - *Aus: 5min/30min/1h/nie* — Zeit bis das Display ganz ausgeht (Default
+  - *Aus* (5min/30min/1h/nie) — Zeit bis das Display ganz ausgeht (Default
     30 min).
   - *Info* — Version, Anzahl Accounts, Zeitstatus.
   - *Zurueck* — zurück zum Karussell.
