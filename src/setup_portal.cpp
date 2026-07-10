@@ -5,6 +5,7 @@
 #include <Preferences.h>
 #include <esp_random.h>
 #include "otpauth_parser.h"
+#include "account_merge.h"
 #include "account_store.h"
 #include "ap_password.h"
 #include "portal_html.h"
@@ -62,9 +63,10 @@ void handleAdd() {
         }
         parsed.push_back(a);
     }
-    for (const auto& a : parsed) accs->push_back(a);
-    storeSave(*accs);
-    sendRoot(String((int)parsed.size()) + " Account(s) importiert");
+    MergeStats st = mergeAccounts(*accs, parsed);
+    if (st.added + st.updated > 0) storeSave(*accs);  // unveraendert: Flash schonen
+    sendRoot(String(st.added) + " neu, " + String(st.updated) +
+             " aktualisiert, " + String(st.unchanged) + " unveraendert");
 }
 
 void handleWifi() {
