@@ -208,24 +208,41 @@ UiAction menuTick() {
     constexpr int N = 6;
     int d = encoderDelta();
     if (d != 0) menuIndex = ((menuIndex + d) % N + N) % N;
-    char buzzerItem[20];
-    snprintf(buzzerItem, sizeof(buzzerItem), "Buzzer: %s", buzzerOn ? "an" : "aus");
-    std::string dimItem = "Dimmen: " + secsLabel(dimSecs);
-    std::string offItem = "Aus: " + secsLabel(offSecs);
-    const char* items[N] = {"Setup starten", buzzerItem, dimItem.c_str(),
-                            offItem.c_str(), "Info", "Zurueck"};
-    std::string key = std::string("m:") + std::to_string(menuIndex) + ":" +
-                      buzzerItem + ":" + dimItem + ":" + offItem;
+    // Label und Wert getrennt (ohne Doppelpunkt — der klebt in FreeSansBold
+    // am vorigen Buchstaben); Wert in Orange passend zum Gehaeuse.
+    const char* labels[N] = {"Setup starten", "Buzzer", "Dimmen", "Aus",
+                             "Info", "Zurueck"};
+    std::string values[N] = {"", buzzerOn ? "an" : "aus", secsLabel(dimSecs),
+                             secsLabel(offSecs), "", ""};
+    std::string key = "m:" + std::to_string(menuIndex) + ":" + values[1] +
+                      ":" + values[2] + ":" + values[3];
     if (key != lastDrawn) {
         lastDrawn = key;
         canvas.fillSprite(TFT_BLACK);
-        canvas.setTextDatum(textdatum_t::middle_center);
         canvas.setFont(&fonts::FreeSansBold12pt7b);
+        canvas.setTextDatum(textdatum_t::middle_left);
+        constexpr int GAP = 10;       // Luecke zwischen Label und Wert
+        constexpr int PILL_PAD = 14;  // horizontales Pill-Padding je Seite
+        constexpr int PILL_H = 26;
         for (int i = 0; i < N; i++) {
-            canvas.setTextColor(i == menuIndex ? TFT_WHITE
-                                               : canvas.color888(0x77, 0x77, 0x77));
             // 6 Zeilen im runden Display: y 50..190, Zeilenabstand 28
-            canvas.drawString(items[i], 120, 50 + i * 28);
+            int y = 50 + i * 28;
+            int wLabel = canvas.textWidth(labels[i]);
+            int wValue = values[i].empty() ? 0 : canvas.textWidth(values[i].c_str());
+            int wTotal = wValue ? wLabel + GAP + wValue : wLabel;
+            int x = 120 - wTotal / 2;
+            bool sel = i == menuIndex;
+            if (sel)
+                canvas.fillRoundRect(x - PILL_PAD, y - PILL_H / 2,
+                                     wTotal + 2 * PILL_PAD, PILL_H, PILL_H / 2,
+                                     canvas.color888(0x2a, 0x2a, 0x2a));
+            canvas.setTextColor(sel ? TFT_WHITE : canvas.color888(0x77, 0x77, 0x77));
+            canvas.drawString(labels[i], x, y);
+            if (wValue) {
+                canvas.setTextColor(sel ? canvas.color888(0xf3, 0x9c, 0x12)
+                                        : canvas.color888(0x7a, 0x4e, 0x09));
+                canvas.drawString(values[i].c_str(), x + wLabel + GAP, y);
+            }
         }
         canvas.pushSprite(0, 0);
     }
