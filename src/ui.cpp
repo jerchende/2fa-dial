@@ -98,13 +98,18 @@ void slideTo(const std::vector<Account>& accounts, int from, int to, int dir) {
         drawAccountScreen(accounts[to], rt.ok ? rt.code : "FEHLER", secsT,
                           to, (int)accounts.size(), off - dir * 240);
         canvas.pushSprite(0, 0);
+        // Encoder waehrend der Animation abtasten: die Lib zaehlt nur beim
+        // read() (Pins 40/41 bekommen keinen Interrupt, Polling-Fallback).
+        // Ohne Abtastung geht eine Rastung im Slide-Fenster komplett
+        // verloren -- ein voller Quadratur-Zyklus sieht danach identisch aus.
+        M5Dial.Encoder.read();
     }
     lastDrawn.clear();
 }
 
 long lastEncoder = 0;
-constexpr int ENCODER_STEP = 4;  // Zaehlschritte pro Rastung; am Geraet pruefen,
-                                 // ggf. auf 1 oder 2 anpassen
+constexpr int ENCODER_STEP = 4;  // Zaehlschritte pro Rastung (am Geraet gemessen:
+                                 // 4 Flanken pro Klack)
 
 int encoderDelta() {
     long pos = M5Dial.Encoder.read();
