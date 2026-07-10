@@ -92,6 +92,12 @@ can:
    sent to the device. Entries other than SHA1 TOTP (Steam, HOTP, SHA256…)
    are skipped. The page is fully self-contained — no internet required.
 
+Re-importing is safe: incoming entries are matched against what is already
+on the device (first by decoded secret, then by issuer + label) and updated
+in place instead of duplicated. The import summary shows how many entries
+were new, updated or unchanged. Duplicates that already exist on the device
+are not removed automatically — delete them via the portal.
+
 Clicking the button on the device ends setup mode and applies new Wi-Fi
 credentials. Accounts are stored in LittleFS and survive reboots.
 
