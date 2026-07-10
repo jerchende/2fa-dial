@@ -4,6 +4,7 @@
 #include <ctime>
 #include "totp.h"
 #include "idle_dimmer.h"
+#include "easing.h"
 
 namespace {
 
@@ -82,8 +83,15 @@ void slideTo(const std::vector<Account>& accounts, int from, int to, int dir) {
                            accounts[to].period, accounts[to].digits);
     int secsF = totpSecondsRemaining((uint64_t)now, accounts[from].period);
     int secsT = totpSecondsRemaining((uint64_t)now, accounts[to].period);
-    for (int step = 1; step <= 6; step++) {
-        int off = dir * 240 * step / 6;
+    // Zeitbasiert statt fixer Schritte: framerate-unabhaengig, letzter Frame
+    // landet exakt auf der Endposition (p wird auf 1 geklemmt).
+    constexpr uint32_t SLIDE_MS = 300;
+    uint32_t start = millis();
+    for (bool last = false; !last;) {
+        uint32_t elapsed = millis() - start;
+        last = elapsed >= SLIDE_MS;
+        float p = easeOutCubic((float)elapsed / SLIDE_MS);
+        int off = dir * (int)(240.0f * p + 0.5f);
         canvas.fillSprite(TFT_BLACK);
         drawAccountScreen(accounts[from], rf.ok ? rf.code : "FEHLER", secsF,
                           from, (int)accounts.size(), off);
