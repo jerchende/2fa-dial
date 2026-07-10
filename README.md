@@ -1,123 +1,155 @@
 # 2fa-dial
 
-TOTP-Authenticator (2FA-Hardware-Token) auf dem M5Stack Dial: Codes auf dem
-runden Display anzeigen, Account-Auswahl über den Drehring.
+A hardware TOTP authenticator (2FA token) built on the **M5Stack Dial**:
+your codes on a round always-visible display, account selection with the
+rotary ring — no phone needed once provisioned.
 
-**Status: Firmware Stufe 1 fertig** — HMAC-SHA1-TOTP, Karussell-UI, LittleFS-Store,
-RTC+NTP-Zeit und SoftAP-Setup-Portal mit otpauth- und Aegis-Import. Spec siehe
-[docs/superpowers/specs/2026-07-08-2fa-dial-design.md](docs/superpowers/specs/2026-07-08-2fa-dial-design.md),
-Implementierungsplan unter
-[docs/superpowers/plans/2026-07-08-2fa-dial.md](docs/superpowers/plans/2026-07-08-2fa-dial.md).
+<!-- TODO: add a photo, e.g. docs/images/2fa-dial.jpg -->
+
+## Features
+
+- **TOTP (RFC 6238, HMAC-SHA1)** for any number of accounts
+- **Carousel UI** — one account fullscreen, remaining period as a colored
+  arc around the display edge (green → yellow → red), smooth ease-out slide
+  animation when switching accounts
+- **On-device settings menu** — buzzer tick on code rotation, display
+  dim/off timeouts; all settings survive reboots
+- **Display auto-dim & sleep** after inactivity; wake by rotating, clicking
+  or touching (the wake gesture itself is swallowed, so waking never
+  switches accounts or triggers menu actions)
+- **Phone-friendly provisioning** over a temporary Wi-Fi access point with
+  a self-contained web portal: paste `otpauth://` URIs, or import an
+  **encrypted Aegis vault export** — decryption runs client-side in your
+  phone's browser, the vault password never leaves the phone
+- **Battery-backed RTC** — codes are valid immediately after power-up even
+  without Wi-Fi; NTP is only used to set the clock initially and re-sync
+  once a day against drift
+- **Natively tested core** — all crypto/parsing/state-machine logic is
+  Arduino-free and covered by host-side unit tests
 
 ## Hardware
 
-M5Stack Dial (K132):
+[M5Stack Dial](https://docs.m5stack.com/en/core/M5Dial) (K132):
 
-- ESP32-S3 (StampS3), WLAN
-- 1,28" rundes Touch-Display, 240×240 (GC9A01)
-- Drehring mit Rasterung (Rotary Encoder) + Button
-- RTC BM8563, Buzzer, RFID-Reader (WS1850S)
-- USB-C, 2× Grove-Port
+- ESP32-S3 (StampS3) with Wi-Fi
+- 1.28" round touch display, 240×240 (GC9A01)
+- Detented rotary ring (encoder) + push button
+- RTC BM8563, buzzer, RFID reader (WS1850S, unused so far)
+- USB-C, 2× Grove port
 
-## Bauen & Flashen
+No soldering, no extra parts — the stock device is all you need.
 
-PlatformIO. Zwei Umgebungen:
+## Getting started
 
-- `pio run -e m5dial -t upload` — Firmware bauen und aufs Gerät flashen.
-- `pio test -e native` — hardwarefreie Unit-Tests (Base32, SHA1/HMAC, TOTP,
-  otpauth-/Aegis-Parser, Idle-Dimmer-Zustandsautomat) auf dem Rechner, ohne
-  Gerät.
+Requires [PlatformIO](https://platformio.org/).
 
-Die Kernlogik liegt Arduino-frei in `lib/` (nativ testbar), der Geräte-Code in
-`src/`.
+```bash
+# build and flash the firmware
+pio run -e m5dial -t upload
 
-## Bedienung
+# run the hardware-free unit tests on your computer
+pio test -e native
+```
 
-- **Drehen** wechselt den Account (Karussell, ein Account fullscreen, Restzeit
-  als farbiger Rand-Bogen — grün/gelb/rot). Beim Wechsel gleitet der Screen
-  seitlich.
-- **Klick** öffnet das Menü. Im Menü bewegt Drehen die Auswahl, Klick bestätigt:
-  - *Setup starten* — öffnet das WLAN-Setup-Portal (siehe unten).
-  - *Buzzer* (an/aus) — kurzer Tick am Ende jeder 30-s-Periode (bleibt über
-    Reboots erhalten).
-  - *Dimmen* (15s/30s/1min/5min/nie) — Zeit bis zum Abdunkeln des Displays
-    (Default 30 s).
-  - *Aus* (5min/30min/1h/nie) — Zeit bis das Display ganz ausgeht (Default
-    30 min).
-  - *Info* — Version, Anzahl Accounts, Zeitstatus.
-  - *Zurueck* — zurück zum Karussell.
+The setup web page is generated: edit the sources under `web/` and run
+`node web/build-portal.mjs` to regenerate `src/portal_html.h`
+(JS tests: `node --test web/test/*.test.js`). See [web/README.md](web/README.md).
 
-### Display-Timeout
+## Usage
 
-Nach Inaktivität dimmt das Display (Default 30 s), danach geht es ganz aus
-(Default 30 min). Aufwecken per Drehen/Klick/Touch. Die weckende Eingabe —
-die ganze Geste, ca. 0,4 s — wird verschluckt und wechselt weder den Account
-noch öffnet sie das Menü. Während das Display aus ist, bleibt der Piepton beim
-Codewechsel stumm. Die Einstellungen überstehen Reboots. Setup-/QR-Screen
-dimmt nie.
+- **Rotate** to switch accounts.
+- **Click** to open the menu; rotate to move the selection, click to confirm:
+  - *Setup starten* — start the Wi-Fi provisioning portal (see below)
+  - *Buzzer* (on/off) — short tick at the end of each TOTP period
+  - *Dimmen* (15s/30s/1min/5min/never) — idle time until the display dims
+  - *Aus* (5min/30min/1h/never) — idle time until the display turns off
+  - *Info* — firmware version, account count, clock status
+  - *Zurueck* — back to the carousel
 
-## Setup / Provisioning
+The on-device UI is currently German-only.
 
-Menü → *Setup starten*. Das Gerät öffnet einen WLAN-Access-Point und zeigt die
-Zugangsdaten:
+## Provisioning
 
-- **WLAN (AP-SSID):** `2fa-dial`
-- **Passwort:** wird **auf dem Display angezeigt** (je Setup-Sitzung zufällig neu)
-- **Adresse:** `http://192.168.4.1`
+Menu → *Setup starten*. The device opens a Wi-Fi access point and shows the
+credentials on its display:
 
-Am einfachsten den **WLAN-QR-Code auf dem Display** mit der Handy-Kamera scannen
-(verbindet ohne Tippen); alternativ SSID + Passwort manuell eingeben. Nach dem
-Beitritt öffnet sich die Setup-Seite meist **automatisch** (Captive-Portal).
-Falls nicht, im Browser `http://192.168.4.1` öffnen — mit `http://` davor, sonst
-versucht der Browser ggf. HTTPS (Port 443), wo nichts lauscht. Dort:
+- **SSID:** `2fa-dial`
+- **Password:** shown on the display, randomly generated per setup session
+- **Portal:** `http://192.168.4.1`
 
-1. **WLAN-Zugangsdaten** für die NTP-Zeit hinterlegen (Heim-WLAN).
-2. **otpauth-URIs** einfügen (eine pro Zeile). Ein Fehler in einer Zeile bricht
-   den Import atomar ab — es wird dann nichts übernommen.
-3. **Aegis-Export** importieren — **verschlüsselt** (normaler Aegis-Export mit
-   Passwort). Die Entschlüsselung läuft **im Browser deines Handys**; du gibst
-   dein Aegis-Passwort auf der Setup-Seite ein, es verlässt das Handy nie. Nur
-   die fertigen Codes gehen ans Dial. Nur `totp`-Einträge mit SHA1 werden
-   übernommen; Steam/HOTP/andere Algorithmen werden übersprungen. (Die Setup-
-   Seite ist self-contained — kein Internet nötig.)
+Easiest path: scan the **Wi-Fi QR code on the display** with your phone's
+camera. After joining, the setup page usually opens automatically (captive
+portal); if not, browse to `http://192.168.4.1` — with explicit `http://`,
+otherwise your browser may try HTTPS where nothing listens. On the page you
+can:
 
-Klick am Gerät beendet das Setup; neue WLAN-Daten werden dabei übernommen.
-Accounts liegen persistent in `/accounts.json` (LittleFS) und überstehen Reboots.
+1. Store your **home Wi-Fi credentials** (used only for NTP time sync).
+2. Paste **`otpauth://` URIs**, one per line. Import is atomic — a single
+   invalid line rejects the whole batch.
+3. Import an **encrypted Aegis export** (the regular password-protected
+   export). You enter the vault password on the setup page and decryption
+   happens **in your phone's browser**; only the resulting TOTP entries are
+   sent to the device. Entries other than SHA1 TOTP (Steam, HOTP, SHA256…)
+   are skipped. The page is fully self-contained — no internet required.
 
-Stufe 1 kann nur HMAC-SHA1-TOTP: otpauth-URIs mit `algorithm` ≠ SHA1 werden
-abgelehnt.
+Clicking the button on the device ends setup mode and applies new Wi-Fi
+credentials. Accounts are stored in LittleFS and survive reboots.
 
-## Zeit / RTC-Verhalten
+Only HMAC-SHA1 TOTP is supported; `otpauth://` URIs with a different
+`algorithm` are rejected.
 
-Alle Zeiten laufen in UTC (TOTP braucht keine Lokalzeit). Beim Start liest die
-Firmware die RTC; ist die gepufferte Zeit plausibel, gilt sie sofort, sonst wird
-per NTP synchronisiert und die RTC nachgezogen (danach täglich).
+## Time handling
 
-Die BM8563-RTC des Dial ist gepuffert: Nach Stromtrennung zeigt das Gerät die
-Codes sofort wieder an — die Zeit ist auch ohne WLAN/NTP direkt gültig (am Gerät
-bestätigt). NTP dient danach nur noch dem täglichen Nachziehen gegen RTC-Drift.
+Everything runs in UTC (TOTP needs no local time). On boot the firmware
+reads the battery-backed RTC; if the buffered time is plausible it is used
+immediately — codes work right away without any network. Otherwise (first
+boot / empty battery) the clock is set via NTP over your home Wi-Fi and the
+RTC is updated, then re-synced daily against drift.
 
-## Bisherige Entscheidungen
+## Project structure
 
-| Thema | Entscheidung |
-|---|---|
-| Zielbild | Lernprojekt, ausbaufähig zum Alltagsgerät (Security-Härtung als spätere Ausbaustufe) |
-| Dev-Stack | PlatformIO + Arduino-Framework + M5Unified/M5GFX (kein LVGL für Stufe 1) |
-| Zeitquelle | WLAN + NTP beim Start, RTC BM8563 hält die Zeit dazwischen |
-| Provisioning | Web-UI über WLAN-AP (zufälliges Passwort); Aegis-Export verschlüsselt, Entschlüsselung im Browser |
-| Secrets-Migration | Wechsel von Authy zu Aegis; bei jedem Dienst 2FA neu einrichten und den Secret in Aegis eintragen (Authy hat keinen Export) |
+```
+lib/        Arduino-free core, natively testable
+  totp/         Base32, SHA1/HMAC, TOTP generation
+  accounts/     otpauth:// URI parser
+  ap_password/  random AP password generation
+  idle_dimmer/  display dim/off state machine
+  easing/       animation easing
+src/        device code: UI, setup portal, account store, time service
+web/        source of the setup page (generates src/portal_html.h)
+test/       native unit tests (pio test -e native)
+docs/       design specs and implementation plans (in German)
+```
 
-Hintergrund zur Migration: TOTP-Seeds dürfen auf beliebig vielen Geräten
-liegen (gleicher Seed + gleiche Zeit = gleicher Code). Aegis kann exportieren,
-Authy nicht — daher der Wechsel.
+## Security notes
 
-## Offene Punkte
+This is a hobby / learning project. It has **not** been audited — use at
+your own risk. What it does and doesn't protect against:
 
-- [x] UI-Konzept: **Ring-Karussell** (ein Account fullscreen, Restzeit als Rand-Bogen, Drehen wechselt)
-- [x] LVGL: **nein** — M5GFX reicht für Stufe 1
-- [x] Verhalten ohne WLAN / RTC-Drift: RTC puffert, täglicher NTP-Re-Sync
-- [ ] Security-Ausbaustufen (verschlüsselter Secret-Speicher, PIN/RFID-Entsperrung) — bewusst verschoben, siehe Spec
+- TOTP secrets are stored **unencrypted** in the ESP32's flash
+  (LittleFS `/accounts.json`). Anyone with physical access and a USB cable
+  can extract them. Flash encryption and a boot PIN are planned hardening
+  stages (see `docs/`).
+- The provisioning endpoints exist **only on the device's own access
+  point** (random per-session password) — never on your home network. There
+  is no endpoint that reads secrets back out, on any interface.
+- Aegis vault decryption runs entirely in your phone's browser; the vault
+  password is never transmitted.
+- The device never syncs or backs up secrets anywhere. Your Aegis vault /
+  password manager remains the master copy — restoring a device means
+  re-importing.
 
-## Verweise
+## Roadmap
 
-- Ideen-Ursprung: Obsidian-Notiz „ESP32 mit Drehscheibe" im Second Brain
+- [ ] Encrypted secret storage (ESP32 flash encryption)
+- [ ] Boot PIN and/or RFID unlock using the built-in reader
+- [ ] English on-device UI
+
+## License
+
+[MIT](LICENSE)
+
+Vendored third-party code: [`web/vendor/scrypt.js`](web/vendor/scrypt.js)
+([scrypt-js](https://github.com/ricmoo/scrypt-js), MIT) and
+[`web/vendor/sjcl.js`](web/vendor/sjcl.js)
+([SJCL](https://github.com/bitwiseshiftleft/sjcl), BSD-2-Clause).
