@@ -47,7 +47,7 @@ void drawMessage(const char* line1, const char* line2) {
 }
 
 // Zeichnet einen Account-Screen; xOff verschiebt horizontal (Slide-Animation).
-// Fuellt NICHT den Hintergrund — das macht der Aufrufer.
+// Fuellt NICHT den Hintergrund -- das macht der Aufrufer.
 void drawAccountScreen(const Account& a, const std::string& code, int secondsLeft,
                        int index, int total, int xOff) {
     int cx = 120 + xOff;
@@ -208,7 +208,7 @@ UiAction menuTick() {
     constexpr int N = 6;
     int d = encoderDelta();
     if (d != 0) menuIndex = ((menuIndex + d) % N + N) % N;
-    // Label und Wert getrennt (ohne Doppelpunkt — der klebt in FreeSansBold
+    // Label und Wert getrennt (ohne Doppelpunkt -- der klebt in FreeSansBold
     // am vorigen Buchstaben); Wert in Orange passend zum Gehaeuse.
     const char* labels[N] = {"Setup starten", "Buzzer", "Dimmen", "Aus",
                              "Info", "Zurueck"};
