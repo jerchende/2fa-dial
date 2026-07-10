@@ -7,7 +7,7 @@
 
 namespace {
 
-constexpr time_t PLAUSIBLE = 1600000000;  // Sep 2020 — alles davor ist "nie gestellt"
+constexpr time_t PLAUSIBLE = 1600000000;  // Sep 2020 -- alles davor ist "nie gestellt"
 bool valid = false;
 time_t nextRtcWrite = 0;
 
