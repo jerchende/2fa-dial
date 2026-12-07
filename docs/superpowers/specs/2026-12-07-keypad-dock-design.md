@@ -12,7 +12,8 @@ Tastaturen — das Haptik-Erlebnis ist Teil des Ziels, nicht Beiwerk.
 
 ## Ziele
 
-- 9 MX-kompatible Klick-Switches (Kailh Box White) in einem 3×3-Raster.
+- 9 MX-kompatible Klick-Switches (Kailh Box White) in einem 3×3-Raster,
+  auf eigener Platine in Hot-Swap-Sockeln (Switches tauschbar).
 - Kurzer Druck springt sofort zum belegten Account.
 - Langer Druck belegt die Taste mit dem gerade angezeigten Account; die
   Belegung ueberlebt Reboots und Re-Imports.
@@ -50,54 +51,71 @@ drauf** (gegen „getrennt mit Kabel" und „Dial in Mulde").
 
 ## Hardware
 
-### Stueckliste
+Entscheidungen des Nutzers (2026-12-07): MCP23017 statt Pico; **eigene
+Platine** statt Handverdrahtung; Switches in **Hot-Swap-Sockeln**; blanke
+Keycaps, die der Nutzer selbst per UV-Drucker (xTool) bedruckt.
 
-| Teil | Menge | Quelle |
-|---|---|---|
-| MCP23017-Breakout (I²C-Port-Expander, 16 I/O) | 1 | kaufen |
-| Kailh Box White (MX-kompatibel, Klick) | 10 (1 Reserve) | kaufen |
-| Transparente, beschriftbare MX-Keycaps („relegendable") | 9 | kaufen |
-| Grove-Kabel auf Dupont-Buchsen, ~20 cm | 1 | kaufen |
-| Gewindeeinsaetze M3 + Schrauben M3×8 | je 4–6 | kaufen |
-| Gummifuesse | 4 | kaufen |
-| AMS1117-3.3-Mini-Modul (3,3-V-Regler) | 1 | kaufen |
-| Widerstaende 4,7 kΩ (I²C-Pull-ups, falls Breakout keine hat) | 2 | vorhanden (Passive Bauteile) |
-| Dupont-Crimpkontakte/-Gehaeuse, Litze | — | vorhanden (INV-00153) |
+### Platine (`hardware/keypad-pcb/`, KiCad)
 
-Urspruenglich war ein Raspberry Pi Pico als Tasten-Controller geplant; auf
-Nutzerwunsch ersetzt durch den MCP23017 (kleiner, billiger, keine zweite
-Firmware).
-
-### Verdrahtung
-
-- **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang (Port A
-  GPA0–GPA7 + GPB0), anderer Kontakt an GND, interne Pull-ups des MCP23017
-  aktiviert. Keine Dioden, kein Ghosting.
-- **Grove Port A → MCP23017:** Grove liefert nur 5 V. Bei 5 V Versorgung
-  laege die I²C-High-Schwelle des MCP23017 bei 0,7 × VDD = 3,5 V — die
-  3,3-V-Pegel des ESP32 reichen dann nicht sicher. Deshalb: 5 V → kleiner
-  3,3-V-LDO-Modul (AMS1117-3.3) → VCC des MCP23017. SDA (Dial G13),
-  SCL (Dial G15), GND direkt. *(Entscheidung Claude.)*
-- **Adresse:** A0–A2 auf GND → `0x20`.
-- **Pull-ups:** 4,7 kΩ auf SDA/SCL, falls weder Breakout noch Port A welche
-  haben. *(Entscheidung Claude.)*
+- 2 Lagen, traegt alles: 9 MX-Positionen im Raster 19,05 mm mit
+  Kailh-Hot-Swap-Sockeln (CPG151101S11), MCP23017 als DIP-28 im Sockel,
+  3,3-V-Regler LD1117V33 (TO-220, liegend) mit 100 nF am Eingang und
+  22 µF am Ausgang, 2× 4,7 kΩ Pull-ups (SDA/SCL auf 3,3 V), Grove-Buchse
+  HY2.0-4P.
+- Bis auf die Hot-Swap-Sockel (grosse SMD-Pads, handloetbar) nur bedrahtete
+  Bauteile.
+- **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang
+  (GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9), anderer Kontakt an GND, interne
+  Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
+- **Versorgung:** Grove liefert nur 5 V. Bei 5 V Versorgung laege die
+  I²C-High-Schwelle des MCP23017 bei 0,7 × VDD = 3,5 V — die 3,3-V-Pegel
+  des ESP32 reichen dann nicht sicher. Deshalb 5 V → LD1117V33 → VDD.
+  *(Entscheidung Claude.)*
+- **Adresse:** A0–A2 auf GND → `0x20`. RESET auf 3,3 V.
 - **Tastennummern:** wie Telefon-Tastenfeld, oben links = 1, unten
   rechts = 9 (aus Nutzersicht). *(Entscheidung Claude.)*
-- Switches werden direkt verloetet (kein Hot-Swap ohne PCB), das Breakout
-  per Dupont-Steckern angeschlossen.
+- 4 Befestigungsbohrungen M3; Platine sitzt unter der Switch-Platte des
+  Gehaeuses.
+- Entwurf geskriptet/in KiCad, DRC per `kicad-cli` muss fehlerfrei sein;
+  der Nutzer prueft die Platine, bevor Gerber bestellt werden.
+- Bis die Platine da ist, wird die Firmware auf dem Steckbrett mit
+  demselben DIP-Chip getestet (Grove-auf-Buchsen-Kabel).
+
+### Beschaffung (Stand 2026-12-07, Preise inkl. MwSt.)
+
+| Teil | Menge | Quelle | Preis |
+|---|---|---|---|
+| MCP 23017-E/SP (DIP-28) | 1 | Reichelt, ab Lager | 2,15 € |
+| IC-Sockel GS 28P-S (28-polig, schmal) | 1 | Reichelt, ab Lager | 0,45 € |
+| LD1117 V33C (3,3 V, TO-220) | 1 | Reichelt, ab Lager | 0,50 € |
+| GRV 4PIN F2GRV (Grove auf Buchsen, 5er, 30 cm; Steckbrett-Phase) | 1 | Reichelt, ab Lager | 3,75 € |
+| RX-M3X5,7 Gewindeeinsaetze M3 (100 St.) | 1 | Reichelt, ab Lager | 8,99 € |
+| Kailh Box Switches, White (KC10060_WH) | 15 (9 + Reserve) | Keycapsss, lagernd | 0,59 €/St. |
+| XDA Blank PBT 1U, weiss | 12 (9 + Druckproben) | Keycapsss, lagernd | ab 0,60 €/St. |
+| Kailh-Hot-Swap-Sockel CPG151101S11 | 10 | offen | — |
+| Grove-Buchse HY2.0-4P (bedrahtet) | 1 | offen | — |
+| Grove-Kabel (Grove auf Grove), kurz | 1 | offen | — |
+| Platine, 2 Lagen | 3–5 | Aisler oder JLCPCB | offen |
+| Gummifuesse selbstklebend | 4 | offen | — |
+| 4,7 kΩ ×2, Elko 22 µF, 100 nF, M3-Schrauben, Lochraster/Dupont | — | vorhanden | — |
+
+Versand: Reichelt ab 5,95 €; Keycapsss 4,60 € (Mindestbestellwert 15 €).
+Die mit „offen" markierten Teile werden bestellt, wenn die Platine
+entworfen ist. Ob Keycapsss die Box-White als V1 oder V2 fuehrt, steht
+nicht auf der Seite; beide passen.
 
 ### Gehaeuse
 
 - 3D-gedruckt, als parametrisches build123d-Modell im Repo
   (`hardware/keypad-dock/`), exportiert als STEP + 3MF.
-- Tastenraster 19,05 mm (Standard-Tastaturabstand), integrierte Switch-
-  Platte 1,5 mm mit 14,0 mm Quadratausschnitten.
+- Tastenraster 19,05 mm, integrierte Switch-Platte 1,5 mm mit 14,0 mm
+  Quadratausschnitten; Platine darunter verschraubt (Abstand Platten-
+  oberseite zu Platinenoberseite 5,0 mm, MX-Standard).
 - Dial sitzt hinten in einer Halterung, ca. 20–30° zum Nutzer geneigt,
   **werkzeuglos einclipsbar und entnehmbar**. Drehring und Display-Klick
   bleiben voll bedienbar; USB-C bleibt durch eine Aussparung erreichbar,
   das Grove-Kabel verlaeuft innen.
-- MCP23017-Breakout liegt im Boden; Boden verschraubt (Gewindeeinsaetze),
-  Gummifuesse.
+- Boden verschraubt (Gewindeeinsaetze M3), Gummifuesse.
 
 ## Firmware (nur Dial)
 
@@ -164,5 +182,5 @@ Einstellung (die gilt nur fuer den Perioden-Tick).
 - Exakte Masse von Dial (Halterung, Port-Lage) am Geraet messen.
 - Neigungswinkel und Gehaeuse-Optik innerhalb der obigen Vorgaben.
 - Darstellung des 3×3-Rasters auf dem runden Display.
-- Konkretes MCP23017-Breakout (vorhandene Pull-ups) und ob eine kleine
-  MCP23017-Lib oder direkte Registerzugriffe genutzt werden.
+- Footprint-Quelle fuer die Hot-Swap-Sockel, Platinenfertiger und die
+  Quellen der „offen"-Teile.
