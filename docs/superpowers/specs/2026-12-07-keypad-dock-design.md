@@ -12,8 +12,8 @@ Tastaturen — das Haptik-Erlebnis ist Teil des Ziels, nicht Beiwerk.
 
 ## Ziele
 
-- 9 MX-kompatible Klick-Switches (Kailh Box White) in einem 3×3-Raster,
-  auf eigener Platine in Hot-Swap-Sockeln (Switches tauschbar).
+- 9 MX-kompatible Switches in einem 3×3-Raster, auf eigener Platine in
+  Hot-Swap-Sockeln (Switches tauschbar).
 - Kurzer Druck springt sofort zum belegten Account.
 - Langer Druck belegt die Taste mit dem gerade angezeigten Account; die
   Belegung ueberlebt Reboots und Re-Imports.
@@ -52,57 +52,63 @@ drauf** (gegen „getrennt mit Kabel" und „Dial in Mulde").
 ## Hardware
 
 Entscheidungen des Nutzers (2026-12-07): MCP23017 statt Pico; **eigene
-Platine** statt Handverdrahtung; Switches in **Hot-Swap-Sockeln**; blanke
-Keycaps, die der Nutzer selbst per UV-Drucker (xTool) bedruckt.
+Platine, vom Fertiger bestueckt** statt Handverdrahtung; Switches in
+**Hot-Swap-Sockeln**; Switches **Gateron G Pro 2.0 Yellow** (linear, kein
+Klick — bewusste Wahl des Nutzers, dank Sockeln jederzeit tauschbar);
+blanke Keycaps, die der Nutzer selbst per UV-Drucker (xTool) bedruckt.
+
+### Montage der Switches
+
+Die Switches rasten oben in die Switch-Platte des Gehaeuses (3D-Druck,
+14,0-mm-Ausschnitte, 1,5 mm stark) und stecken unten in den
+Hot-Swap-Sockeln der Platine. Die Platine ist unter der Platte
+verschraubt.
 
 ### Platine (`hardware/keypad-pcb/`, KiCad)
 
 - 2 Lagen, traegt alles: 9 MX-Positionen im Raster 19,05 mm mit
-  Kailh-Hot-Swap-Sockeln (CPG151101S11), MCP23017 als DIP-28 im Sockel,
-  3,3-V-Regler LD1117V33 (TO-220, liegend) mit 100 nF am Eingang und
-  22 µF am Ausgang, 2× 4,7 kΩ Pull-ups (SDA/SCL auf 3,3 V), Grove-Buchse
-  HY2.0-4P.
-- Bis auf die Hot-Swap-Sockel (grosse SMD-Pads, handloetbar) nur bedrahtete
-  Bauteile.
+  Kailh-Hot-Swap-Sockeln (CPG151101S11), MCP23017 (SMD, z. B. SOIC-28),
+  3,3-V-LDO (SMD, z. B. AMS1117-3.3 SOT-223) mit Ein- und
+  Ausgangskondensator laut Datenblatt, 2× 4,7 kΩ Pull-ups (SDA/SCL auf
+  3,3 V), 100 nF am MCP23017, Grove-Buchse HY2.0-4P.
+- **Bestueckung durch den Fertiger** (z. B. JLCPCB): Bauteile werden aus
+  dessen Lagerbibliothek gewaehlt; Lagerbestand vor der Bestellung pruefen.
+  Was der Fertiger nicht bestuecken kann (evtl. Sockel oder Grove-Buchse),
+  wird als handloetbares Bauteil ausgelegt und nachgeruestet.
 - **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang
   (GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9), anderer Kontakt an GND, interne
   Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
 - **Versorgung:** Grove liefert nur 5 V. Bei 5 V Versorgung laege die
   I²C-High-Schwelle des MCP23017 bei 0,7 × VDD = 3,5 V — die 3,3-V-Pegel
-  des ESP32 reichen dann nicht sicher. Deshalb 5 V → LD1117V33 → VDD.
+  des ESP32 reichen dann nicht sicher. Deshalb 5 V → LDO → VDD.
   *(Entscheidung Claude.)*
 - **Adresse:** A0–A2 auf GND → `0x20`. RESET auf 3,3 V.
 - **Tastennummern:** wie Telefon-Tastenfeld, oben links = 1, unten
   rechts = 9 (aus Nutzersicht). *(Entscheidung Claude.)*
-- 4 Befestigungsbohrungen M3; Platine sitzt unter der Switch-Platte des
-  Gehaeuses.
-- Entwurf geskriptet/in KiCad, DRC per `kicad-cli` muss fehlerfrei sein;
-  der Nutzer prueft die Platine, bevor Gerber bestellt werden.
-- Bis die Platine da ist, wird die Firmware auf dem Steckbrett mit
-  demselben DIP-Chip getestet (Grove-auf-Buchsen-Kabel).
+- Testpunkte/Stiftleiste fuer 5 V, 3,3 V, GND, SDA, SCL (Fehlersuche).
+  *(Entscheidung Claude.)*
+- 4 Befestigungsbohrungen M3.
+- DRC/ERC per `kicad-cli` muessen fehlerfrei sein; der Nutzer prueft die
+  Platine, bevor bestellt wird. Die Firmware wird an der gelieferten
+  Platine getestet.
 
 ### Beschaffung (Stand 2026-12-07, Preise inkl. MwSt.)
 
 | Teil | Menge | Quelle | Preis |
 |---|---|---|---|
-| MCP 23017-E/SP (DIP-28) | 1 | Reichelt, ab Lager | 2,15 € |
-| IC-Sockel GS 28P-S (28-polig, schmal) | 1 | Reichelt, ab Lager | 0,45 € |
-| LD1117 V33C (3,3 V, TO-220) | 1 | Reichelt, ab Lager | 0,50 € |
-| GRV 4PIN F2GRV (Grove auf Buchsen, 5er, 30 cm; Steckbrett-Phase) | 1 | Reichelt, ab Lager | 3,75 € |
-| RX-M3X5,7 Gewindeeinsaetze M3 (100 St.) | 1 | Reichelt, ab Lager | 8,99 € |
-| Kailh Box Switches, White (KC10060_WH) | 15 (9 + Reserve) | Keycapsss, lagernd | 0,59 €/St. |
+| Platine, bestueckt | Mindestmenge (2–5) | JLCPCB o. ae. | offen; grobe Schaetzung 30–50 € inkl. Versand, ungeprueft |
+| Gateron G Pro 2.0 Yellow | 10+ | offen, Nutzer bestellt selbst | — |
 | XDA Blank PBT 1U, weiss | 12 (9 + Druckproben) | Keycapsss, lagernd | ab 0,60 €/St. |
-| Kailh-Hot-Swap-Sockel CPG151101S11 | 10 | offen | — |
-| Grove-Buchse HY2.0-4P (bedrahtet) | 1 | offen | — |
+| Kailh Hotswap PCB Sockets (nur falls nicht bestueckt) | 10 | Keycapsss, lagernd | 1,90 €/10 St. |
+| RX-M3X5,7 Gewindeeinsaetze M3 (100 St.) | 1 | Reichelt, ab Lager | 8,99 € |
 | Grove-Kabel (Grove auf Grove), kurz | 1 | offen | — |
-| Platine, 2 Lagen | 3–5 | Aisler oder JLCPCB | offen |
 | Gummifuesse selbstklebend | 4 | offen | — |
-| 4,7 kΩ ×2, Elko 22 µF, 100 nF, M3-Schrauben, Lochraster/Dupont | — | vorhanden | — |
+| M3-Schrauben | — | vorhanden (Bambu-Sortiment) | — |
 
 Versand: Reichelt ab 5,95 €; Keycapsss 4,60 € (Mindestbestellwert 15 €).
-Die mit „offen" markierten Teile werden bestellt, wenn die Platine
-entworfen ist. Ob Keycapsss die Box-White als V1 oder V2 fuehrt, steht
-nicht auf der Seite; beide passen.
+Gateron G Pro 2.0 Yellow: bei Keycapsss, 42keebs und Alternate nicht als
+lose Switches gelistet; Caseking, Keygem, Splitkb, Inputgear und Amazon
+liessen sich nicht auslesen.
 
 ### Gehaeuse
 

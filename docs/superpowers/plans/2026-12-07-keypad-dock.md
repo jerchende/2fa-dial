@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 9 mechanische Tasten (MCP23017 an Grove Port A) springen per Kurzdruck zu belegten Accounts; Langdruck belegt die Taste mit dem angezeigten Account; dazu eine eigene Platine mit Hot-Swap-Sockeln und ein 3D-druckbares Gehaeuse, das Dial und Keypad zu einem Block macht.
+**Goal:** 9 mechanische Tasten (MCP23017 an Grove Port A) springen per Kurzdruck zu belegten Accounts; Langdruck belegt die Taste mit dem angezeigten Account; dazu eine eigene, vom Fertiger bestueckte Platine mit Hot-Swap-Sockeln und ein 3D-druckbares Gehaeuse, das Dial und Keypad zu einem Block macht.
 
 **Architecture:** Pure, nativ testbare Logik in neuer Lib `lib/keypad/` (Entprellung, Press-Tracker, Tastenbelegung). Ein duenner Hardware-Treiber `src/keypad_hw.{h,cpp}` liest den MCP23017 ueber `M5.Ex_I2C` (M5Unified hat Port A fuer M5Dial bereits auf SDA G13/SCL G15 konfiguriert). `src/ui.cpp` pollt, verarbeitet Ereignisse, zeichnet Raster/Meldungen und speichert Belegungen in `Preferences`. Gehaeuse als build123d-Modell unter `hardware/keypad-dock/`.
 
@@ -170,7 +170,7 @@ Neue Zustaende im anonymen Namespace: `bool keypadPresent`, `uint32_t lastProbeM
 - [ ] **Step 4: Zeichnen in `carouselTick`** (vor dem normalen Account-Screen): Toast aktiv → `drawMessage(toastL1, toastL2)` und return. `overlayKey != 0` → Raster zeichnen und return: 3×3 Zellen, Zellraster 56 px, zentriert um (120,120); je Zelle `gridLabel` des aufgeloesten Accounts oder `"-"`; gehaltene Zelle mit Pill-Hintergrund `0x2a2a2a` und Text orange `0xf39c12`, andere grau; Fortschrittsbogen am Rand wie in `drawAccountScreen` (`fillArc(120,120,119,112, 270, 270 + sweep)`), `sweep = 360 * (heldMs-300) / 700`, begrenzt auf 0..360. `lastDrawn`-Key so waehlen, dass sich der Bogen sichtbar bewegt (z. B. Sweep auf 10°-Schritte runden).
 - [ ] **Step 5: Laden.** In `uiInit`: `bindings[i]` per `parseBinding(uiPrefs.getString("keyN", ""), ...)` (Fehler → leer), `keypadPresent = keypadHwBegin()`.
 - [ ] **Step 6:** `pio run -e m5dial` → `SUCCESS`; `pio test -e native` → PASS.
-- [ ] **Step 7: Am Geraet pruefen (Nutzer, Steckbrett mit DIP-Chip, LD1117 und Grove-auf-Buchsen-Kabel reicht):** ohne Keypad identisches Verhalten; Hot-Plug innerhalb ~2 s erkannt; Kurzdruck springt; leere Taste zeigt Toast; Halten zeigt Raster + Bogen, Loslassen vor 1 s springt; Halten ≥ 1 s belegt mit Doppelpiep; Belegung ueberlebt Reboot; Tipp waehrend Slide-Animation kommt an; Druck bei Display aus weckt und springt; in Menue/Info/Setup passiert nichts; Abziehen waehrend Halten belegt nichts.
+- [ ] **Step 7: Am Geraet pruefen (Nutzer, mit der gelieferten Platine; bis dahin bleibt dieser Schritt offen):** ohne Keypad identisches Verhalten; Hot-Plug innerhalb ~2 s erkannt; Kurzdruck springt; leere Taste zeigt Toast; Halten zeigt Raster + Bogen, Loslassen vor 1 s springt; Halten ≥ 1 s belegt mit Doppelpiep; Belegung ueberlebt Reboot; Tipp waehrend Slide-Animation kommt an; Druck bei Display aus weckt und springt; in Menue/Info/Setup passiert nichts; Abziehen waehrend Halten belegt nichts.
 - [ ] **Step 8:** Commit `feat: jump to accounts via keypad shortcuts`.
 
 ### Task 6: Platine (KiCad)
@@ -180,11 +180,12 @@ Neue Zustaende im anonymen Namespace: `bool keypadPresent`, `uint32_t lastProbeM
 
 Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kicad-cli` liegt dann unter `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 
-- [ ] **Step 1:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm mit Hot-Swap-Footprints (CPG151101S11), MCP23017 DIP-28 (A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9), LD1117V33 TO-220 liegend, 100 nF Eingang, 22 µF Ausgang, 2× 4,7 kΩ an SDA/SCL, Grove-Buchse HY2.0-4P (Pinfolge am Dial-Port A pruefen: GND, 5V, SDA G13, SCL G15), 4 Bohrungen M3. Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
-- [ ] **Step 2:** `kicad-cli pcb drc` → 0 Fehler, 0 unverbundene Netze; `kicad-cli sch erc` → 0 Fehler.
-- [ ] **Step 3:** Ansichten exportieren (`kicad-cli pcb export svg` bzw. `render`) und dem Nutzer zeigen; Nutzer prueft im KiCad-Viewer. Aenderungen einarbeiten.
-- [ ] **Step 4:** Gerber + Bohrdaten exportieren; Platinenmasse und Bohrpositionen als Parameter fuer Task 7 festhalten; Quellen fuer Hot-Swap-Sockel, Grove-Buchse und Grove-Kabel klaeren und in die Spec-Tabelle eintragen. Bestellung loest der Nutzer aus.
-- [ ] **Step 5:** Commit `feat: add keypad pcb design`.
+- [ ] **Step 1:** Bauteile aus der Lagerbibliothek des Fertigers (JLCPCB) waehlen und Bestand pruefen: MCP23017 (SOIC-28 o. ae.), 3,3-V-LDO (z. B. AMS1117-3.3 SOT-223), Kondensatoren laut LDO-Datenblatt, 100 nF, 2× 4,7 kΩ, Hot-Swap-Sockel CPG151101S11, Grove-Buchse HY2.0-4P. Nicht bestueckbare Teile handloetbar auslegen und in der Spec-Tabelle als Nachruestteil fuehren.
+- [ ] **Step 2:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm, A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9, Grove-Pinfolge am Dial-Port A pruefen (GND, 5V, SDA G13, SCL G15), Testpunkte 5 V/3,3 V/GND/SDA/SCL, 4 Bohrungen M3. Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
+- [ ] **Step 3:** `kicad-cli pcb drc` → 0 Fehler, 0 unverbundene Netze; `kicad-cli sch erc` → 0 Fehler.
+- [ ] **Step 4:** Ansichten exportieren (`kicad-cli pcb export svg` bzw. `render`) und dem Nutzer zeigen; Nutzer prueft im KiCad-Viewer. Aenderungen einarbeiten.
+- [ ] **Step 5:** Fertigungsdaten exportieren: Gerber + Bohrdaten, BOM und Bestueckungsdatei (CPL/Pick-and-Place) im Format des Fertigers; Platinenmasse und Bohrpositionen als Parameter fuer Task 7 festhalten; Preis aus dem Konfigurator in die Spec-Tabelle eintragen. Bestellung loest der Nutzer aus.
+- [ ] **Step 6:** Commit `feat: add keypad pcb design`.
 
 ### Task 7: Gehaeuse (build123d)
 
@@ -203,5 +204,5 @@ Vor dem Modellieren den Skill `text-to-cad:cad` laden.
 **Files:**
 - Modify: `README.md` (Features, Usage, Hardware, Roadmap/Projektstruktur)
 
-- [ ] **Step 1:** README ergaenzen: Abschnitt „Keypad dock (optional)" mit Stueckliste, Platine und Verdrahtung (Grove 5 V → LD1117V33 → MCP23017 VDD; SDA G13, SCL G15; GPA0–7 = Tasten 1–8, GPB0 = Taste 9, je gegen GND; Adresse 0x20), Bedienung (Kurzdruck/Halten/Belegen), Verweis auf `hardware/keypad-dock/`; `lib/keypad` in Projektstruktur.
+- [ ] **Step 1:** README ergaenzen: Abschnitt „Keypad dock (optional)" mit Stueckliste, Platine (Grove 5 V → 3,3-V-LDO → MCP23017 VDD; SDA G13, SCL G15; GPA0–7 = Tasten 1–8, GPB0 = Taste 9, je gegen GND; Adresse 0x20), Bedienung (Kurzdruck/Halten/Belegen), Verweis auf `hardware/keypad-dock/`; `lib/keypad` in Projektstruktur.
 - [ ] **Step 2:** Commit `docs: document keypad dock in readme`.
