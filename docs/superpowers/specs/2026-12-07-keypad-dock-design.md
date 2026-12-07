@@ -75,6 +75,22 @@ verschraubt.
   dessen Lagerbibliothek gewaehlt; Lagerbestand vor der Bestellung pruefen.
   Was der Fertiger nicht bestuecken kann (evtl. Sockel oder Grove-Buchse),
   wird als handloetbares Bauteil ausgelegt und nachgeruestet.
+- **Bauteile aus dem JLCPCB-Katalog** (Stand 2026-12-07; Bestand vor der
+  Bestellung im Konfigurator pruefen, die Zahlen stammen aus einem
+  oeffentlichen Katalogspiegel):
+  - MCP23017-E/SO, SOIC-28 breit: C47023 (Extended, ~2800 Stueck,
+    ca. 1,87 $); Ausweichtyp MCP23017T-E/SS, SSOP-28: C558584.
+  - AMS1117-3.3, SOT-223: C6186 (Basic).
+  - Grove-Buchse HY2.0-4P, SMD liegend: C7429571 (ZX-HY2.0-4PWT);
+    bedrahtet stehend: C7429580 (ZX-HY2.0-4PZZ).
+  - Hot-Swap-Sockel Kailh CPG151101S11-1: C5184526 (Extended, laut
+    Katalogseite bestueckbar, nur „Standard"-PCBA; **Bestand und Preis
+    nicht ermittelbar**). Falls nicht lieferbar: Sockel von Keycapsss
+    selbst aufloeten.
+- **Grove-Pinfolge am Dial, PORT.A** (M5Stack-Doku): GND (schwarz),
+  5V (rot), G13 (gelb), G15 (weiss). G13 = SDA, G15 = SCL laut
+  M5Unified-Pintabelle. Achtung: Seeed-Grove nennt Gelb SCL und Weiss
+  SDA; die Buchse der Platine folgt der M5-Belegung, das Kabel ist 1:1.
 - **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang
   (GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9), anderer Kontakt an GND, interne
   Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
