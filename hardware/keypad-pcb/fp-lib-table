@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "keypad") (type "KiCad") (uri "${KIPRJMOD}/keypad.pretty") (options "") (descr "keypad dock footprints"))
+)
