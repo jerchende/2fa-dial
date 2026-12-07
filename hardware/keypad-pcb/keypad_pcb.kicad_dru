@@ -1,0 +1,8 @@
+(version 1)
+
+# The SK6812MINI-E sits in a milled cutout; its library footprint puts the pads
+# 0.25 mm from the cutout's relief arcs. JLCPCB allows 0.2 mm copper-to-edge on
+# routed outlines, so only these pads may come closer than the board-wide 0.3 mm.
+(rule "LED pad to cutout"
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('LED_SMD:LED_SK6812MINI-E*')")
+	(constraint edge_clearance (min 0.2mm)))

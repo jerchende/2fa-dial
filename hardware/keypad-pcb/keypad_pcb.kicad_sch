@@ -3,9 +3,157 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "0cbbc208-7f4c-5f8a-a092-eca767ded46d")
-	(paper "A4")
-	(title_block (title "2fa-dial keypad dock") (rev "1"))
+	(paper "A3")
+	(title_block (title "2fa-dial keypad dock") (rev "2"))
 	(lib_symbols
+		(symbol "74xGxx:74AHCT1G125"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -2.54 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "74AHCT1G125"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "Single Gate Buff Tri-State LVC CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "SOT* SG-*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "74AHCT1G125_0_1"
+				(polyline
+					(pts (xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35))
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol "74AHCT1G125_1_1"
+				(pin input inverted
+					(at 0 10.16 270)
+					(length 7.62)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 0 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 10.16 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "5"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x05"
 			(pin_names (offset 1.016) (hide yes))
 			(exclude_from_sim no)
@@ -1067,6 +1215,189 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "LED:SK6812MINI-E"
+			(pin_names (offset 0.254))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 5.08 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify right bottom)
+				)
+			)
+			(property "Value" "SK6812MINI-E"
+				(at 1.27 -5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left top)
+				)
+			)
+			(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+				(at 1.27 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left top)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+				(at 2.54 -9.525 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left top)
+				)
+			)
+			(property "Description" "RGB LED with integrated controller"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "RGB LED NeoPixel addressable"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "LED?SK6812MINI?E?3.2x2.8mm?P1.5mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(symbol "SK6812MINI-E_0_0"
+				(text "RGB"
+					(at 2.286 -4.191 0)
+					(effects
+						(font (size 0.762 0.762))
+					)
+				)
+			)
+			(symbol "SK6812MINI-E_0_1"
+				(polyline
+					(pts (xy 1.27 -2.54) (xy 1.778 -2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 1.27 -3.556) (xy 1.778 -3.556))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 2.286 -1.524) (xy 1.27 -2.54) (xy 1.27 -2.032))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 2.286 -2.54) (xy 1.27 -3.556) (xy 1.27 -3.048))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 3.683 -1.016) (xy 3.683 -3.556) (xy 3.683 -4.064))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 4.699 -1.524) (xy 2.667 -1.524) (xy 3.683 -3.556) (xy 4.699 -1.524))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 4.699 -3.556) (xy 2.667 -3.556))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(rectangle
+					(start 5.08 5.08)
+					(end -5.08 -5.08)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol "SK6812MINI-E_1_1"
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "DOUT"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names (offset 1.016))
 			(exclude_from_sim no)
@@ -1860,7 +2191,7 @@
 		(stroke (width 0) (type default))
 		(uuid "c33555b5-e65d-5779-82aa-c965bd17c43a")
 	)
-	(label "SCL"
+	(label "SDA"
 		(at 38.1 53.34 180)
 		(effects
 			(font (size 1.27 1.27))
@@ -1873,7 +2204,7 @@
 		(stroke (width 0) (type default))
 		(uuid "b85f22c6-b782-5cf2-a8de-ad21c96e84f6")
 	)
-	(label "SDA"
+	(label "SCL"
 		(at 38.1 55.88 180)
 		(effects
 			(font (size 1.27 1.27))
@@ -4745,6 +5076,5040 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
+		(at 45.72 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "981add19-7b28-535b-9658-6aa8e32bc554")
+		(property "Reference" "J3"
+			(at 45.72 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "Grove HY2.0-4P"
+			(at 46.99 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "keypad:HY2.0-4P_SMD_Horizontal"
+			(at 45.72 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 45.72 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C7429571"
+			(at 45.72 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "d3480cd0-c002-52f3-a27a-b6099a1002c7"))
+		(pin "2" (uuid "91ed868d-4b00-50a7-a302-779fa03b7099"))
+		(pin "3" (uuid "22bfd6dc-6ccd-5c95-a7c9-b7a136a4448f"))
+		(pin "4" (uuid "31e53cb3-848d-53cd-b26a-2819faa7356e"))
+		(pin "MP" (uuid "0a4c78fe-b855-50fa-8fc1-231c7249f19a"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "J3") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 40.64 162.56) (xy 38.1 162.56))
+		(stroke (width 0) (type default))
+		(uuid "c2182deb-5182-5ca3-8bde-a0fbbdb266f1")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 38.1 162.56 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "20276bdb-f4fa-5a9f-b71d-a04934df9010")
+	)
+	(wire
+		(pts (xy 40.64 165.1) (xy 38.1 165.1))
+		(stroke (width 0) (type default))
+		(uuid "e324e8a9-1042-5634-9023-f89e6bb9b589")
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 38.1 165.1 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "47721484-0dc0-5385-89ae-c5ddd95fb85f")
+	)
+	(no_connect (at 40.64 167.64) (uuid "0062826d-aa6b-5868-ae95-c8d5c24d9ee0"))
+	(wire
+		(pts (xy 40.64 170.18) (xy 38.1 170.18))
+		(stroke (width 0) (type default))
+		(uuid "08c3d75a-ced7-5f60-af06-0dd59d787560")
+	)
+	(label "LED_IN"
+		(at 38.1 170.18 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "f4c4d3db-dc35-529c-ab76-8fc3c7a868df")
+	)
+	(wire
+		(pts (xy 45.72 175.26) (xy 45.72 177.8))
+		(stroke (width 0) (type default))
+		(uuid "52bfa715-df84-526a-bf57-2d00bd232d72")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 45.72 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "50359b3b-7fde-599d-8b40-66e1de98ee05")
+		(property "Reference" "#PWR13"
+			(at 45.72 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 45.72 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "6526c191-5af9-5298-a361-ac8ec24ca60e"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR13") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 68.58 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c0b5cbf3-0833-58c5-9c86-25d77a745171")
+		(property "Reference" "R3"
+			(at 70.612 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "4k7"
+			(at 68.58 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 66.802 185.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Resistor"
+			(at 68.58 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 68.58 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "950f9f9a-1aee-57bf-a568-36ed07275071"))
+		(pin "2" (uuid "be674b75-2d8d-5cae-9ead-0781e0f87ac5"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "R3") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 68.58 181.61) (xy 68.58 179.07))
+		(stroke (width 0) (type default))
+		(uuid "edce5946-3dd6-5624-a9b4-3fe9f623a87c")
+	)
+	(label "LED_IN"
+		(at 68.58 179.07 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "5bd0b171-f25d-5dac-93ae-3951afea962e")
+	)
+	(wire
+		(pts (xy 68.58 189.23) (xy 68.58 191.77))
+		(stroke (width 0) (type default))
+		(uuid "96a88da8-fce1-563c-8e54-a325a5395fd6")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 68.58 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "16347872-7e10-58fd-a63a-897758c53660")
+		(property "Reference" "#PWR14"
+			(at 68.58 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 68.58 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 68.58 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 68.58 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "48a8b3b3-2eb5-5c25-b015-201f873b24fc"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR14") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xGxx:74AHCT1G125")
+		(at 96.52 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7507b49b-f19c-585f-a266-43b622242010")
+		(property "Reference" "U3"
+			(at 93.98 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "74AHCT1G125"
+			(at 96.52 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 96.52 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 96.52 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
+			(at 96.52 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C7484"
+			(at 96.52 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "68111573-378b-51d0-a653-314ef17a26da"))
+		(pin "2" (uuid "52bfc0d3-7fd1-54bd-af48-867f2a6de916"))
+		(pin "3" (uuid "4e117763-1ecb-5fee-b5b5-267246429a8e"))
+		(pin "4" (uuid "2800d231-02a8-5ae9-aa6b-9ef8c63926a8"))
+		(pin "5" (uuid "2c3739c4-aa16-5b3b-8f2a-3db8fd8b297c"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "U3") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 96.52 157.48) (xy 96.52 154.94))
+		(stroke (width 0) (type default))
+		(uuid "3911bb8e-336c-53ee-8e44-0b6f3b403133")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 96.52 154.94 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f5f48466-2751-5560-9088-c8728433e6ac")
+		(property "Reference" "#PWR15"
+			(at 96.52 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 96.52 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 96.52 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "472628c0-acb7-52da-964f-95fe65df1300"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR15") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 81.28 167.64) (xy 78.74 167.64))
+		(stroke (width 0) (type default))
+		(uuid "89f295ef-efa3-5295-a735-2840ff29a2ab")
+	)
+	(label "LED_IN"
+		(at 78.74 167.64 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "e691a63f-4b20-554f-ae2d-bdec6e4a3594")
+	)
+	(wire
+		(pts (xy 91.44 177.8) (xy 91.44 180.34))
+		(stroke (width 0) (type default))
+		(uuid "25fd8aab-bb02-5bad-8fb5-b4b77ff0eb8a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 91.44 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a40915cd-777f-550c-b5c8-a4bbaf72658e")
+		(property "Reference" "#PWR16"
+			(at 91.44 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 91.44 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 91.44 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "c6569079-5acd-5895-88c6-379322df2663"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR16") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 109.22 167.64) (xy 111.76 167.64))
+		(stroke (width 0) (type default))
+		(uuid "909b444c-1e17-52b6-abb7-154b80c2837c")
+	)
+	(label "LED_D1"
+		(at 111.76 167.64 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "5342b795-6731-508e-af5e-4b1d97ae941f")
+	)
+	(wire
+		(pts (xy 91.44 157.48) (xy 91.44 154.94))
+		(stroke (width 0) (type default))
+		(uuid "4eeb906f-1d5d-5fbe-8d15-7d4989f90128")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 91.44 154.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "cb83729c-41f0-57f9-9948-373570fee253")
+		(property "Reference" "#PWR17"
+			(at 91.44 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 91.44 151.384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 91.44 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "1e9600a1-5285-5cd6-99a2-99e8a0bb5fff"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR17") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 116.84 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9d692b02-ee9c-5a77-8622-96dcc43ae744")
+		(property "Reference" "C13"
+			(at 117.475 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 117.475 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 117.8052 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 116.84 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 116.84 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "20379adf-680a-56d5-b9a2-0cd567e90312"))
+		(pin "2" (uuid "ae1c6ca3-d1e2-5679-9527-73f6c222f397"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C13") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 116.84 181.61) (xy 116.84 179.07))
+		(stroke (width 0) (type default))
+		(uuid "34912d72-a18c-5c72-b6e4-746a2b6c5e61")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 116.84 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "ba9654e5-7abf-591b-b71d-23981fc6deee")
+		(property "Reference" "#PWR18"
+			(at 116.84 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 116.84 175.514 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 116.84 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "74b7f001-6675-52e5-aa68-4132cdd285a8"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR18") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 116.84 189.23) (xy 116.84 191.77))
+		(stroke (width 0) (type default))
+		(uuid "77f0875b-43ba-5aba-add0-d707ac17743d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 116.84 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "ff4a7896-bd7c-5685-8c32-efe030f3c976")
+		(property "Reference" "#PWR19"
+			(at 116.84 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 116.84 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 116.84 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "6193d8af-a82a-5952-9c1d-affc01fab5ca"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR19") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 129.54 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fdb67794-2795-5d03-863f-d1428e3d9371")
+		(property "Reference" "C14"
+			(at 130.175 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 130.175 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 130.5052 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 129.54 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 129.54 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "82090ad7-d7ec-5fa5-bf9e-e1d88ee576c4"))
+		(pin "2" (uuid "19d08593-eab9-5845-b5b6-a513d263c4c8"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C14") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 129.54 181.61) (xy 129.54 179.07))
+		(stroke (width 0) (type default))
+		(uuid "37428fe3-a719-5371-b5a1-43a514bca4c4")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 129.54 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a37cf9f0-1ce8-57b5-86ca-013e1d501383")
+		(property "Reference" "#PWR20"
+			(at 129.54 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 129.54 175.514 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 129.54 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "3ab3f56d-56cc-5567-8eea-98a6d2e4cf22"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR20") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 129.54 189.23) (xy 129.54 191.77))
+		(stroke (width 0) (type default))
+		(uuid "dd4b6005-5dac-51fd-bcce-24ed13a6b9f7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 129.54 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "06f4ba44-22ff-583c-a219-1d49cfc2cb5a")
+		(property "Reference" "#PWR21"
+			(at 129.54 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 129.54 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 129.54 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "5f79afed-38a2-51e7-99dc-f421707e316f"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR21") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 210.82 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c4bde3ef-5e8c-5664-858e-f56f7b200809")
+		(property "Reference" "D1"
+			(at 215.9 151.765 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 212.09 163.195 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 212.09 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 213.36 167.005 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 210.82 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 210.82 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "17c8b3bb-bf4e-5af9-a704-81b8d25f6458"))
+		(pin "2" (uuid "9b96154c-f15e-526e-86bd-1d487a00f1be"))
+		(pin "3" (uuid "d11ab757-24c1-500b-a1cd-8e771ae236ea"))
+		(pin "4" (uuid "fcbd43b6-41a9-5ad3-95f0-882e5f97e8f6"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D1") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 210.82 165.1) (xy 210.82 167.64))
+		(stroke (width 0) (type default))
+		(uuid "41b08fc5-cd8c-5c94-8065-56f6b8fcdf31")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "7d552907-1218-5cf0-a02e-2e69f79dce17")
+		(property "Reference" "#PWR22"
+			(at 210.82 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "43dfd47b-2334-5e22-ad40-8d7b01c5efef"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR22") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 203.2 157.48) (xy 200.66 157.48))
+		(stroke (width 0) (type default))
+		(uuid "f1e7b8b6-c6ea-5f76-8332-eca0f0bd5898")
+	)
+	(label "LED_D1"
+		(at 200.66 157.48 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "2e0c5288-751b-54cd-bc1b-a06b0418524b")
+	)
+	(wire
+		(pts (xy 210.82 149.86) (xy 210.82 147.32))
+		(stroke (width 0) (type default))
+		(uuid "a57c6caf-8992-5016-8dca-f323c73f524f")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 210.82 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "3d1032ac-5273-5a07-9065-4b2c6d1f4d1e")
+		(property "Reference" "#PWR23"
+			(at 210.82 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 210.82 143.764 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 210.82 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "d7b9535b-9808-5157-9edd-3be9a3f1b9f3"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR23") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 218.44 157.48) (xy 220.98 157.48))
+		(stroke (width 0) (type default))
+		(uuid "4a194942-db21-54aa-b6b5-f08be7414335")
+	)
+	(label "LED_D2"
+		(at 220.98 157.48 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "056b42ef-9dd0-5e95-bbcb-19054ee32736")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 210.82 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a31e01fc-6cd4-5a3f-bdb2-afe238ff8713")
+		(property "Reference" "C4"
+			(at 211.455 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 211.455 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 211.7852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 210.82 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 210.82 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "409ce13e-11bd-5553-8e02-c04c63acb314"))
+		(pin "2" (uuid "756f2c78-b181-545f-8701-bcd6f2b3dd89"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C4") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 210.82 240.03) (xy 210.82 237.49))
+		(stroke (width 0) (type default))
+		(uuid "55f0ab7d-bf8d-52be-9961-389abcd9b373")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 210.82 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0f65a8ba-d30e-583c-84db-71ebeadd10f7")
+		(property "Reference" "#PWR24"
+			(at 210.82 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 210.82 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 210.82 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "07b319a2-e606-5c23-a629-1a696999504a"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR24") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 210.82 247.65) (xy 210.82 250.19))
+		(stroke (width 0) (type default))
+		(uuid "a7936127-63ed-53c3-bac6-142b7527aaa1")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "969bf966-c1eb-5661-acd0-b518d7337601")
+		(property "Reference" "#PWR25"
+			(at 210.82 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "a7a414fe-8bb2-5340-80fa-cb7dbf67f0fd"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR25") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 251.46 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "472ef29a-b54f-5ad8-93e6-7948257e5d44")
+		(property "Reference" "D2"
+			(at 256.54 151.765 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 252.73 163.195 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 252.73 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 254 167.005 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 251.46 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 251.46 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "0c734308-cdfc-52c4-83ac-38eac66e36a3"))
+		(pin "2" (uuid "d7557ae9-8bf8-5209-b0e2-da039fbb59d0"))
+		(pin "3" (uuid "4444fac3-8b88-5d1b-a403-c1a926ff4949"))
+		(pin "4" (uuid "086014cb-6c09-5d9f-a1a9-99e72b0377c4"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D2") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 251.46 165.1) (xy 251.46 167.64))
+		(stroke (width 0) (type default))
+		(uuid "f64da389-e88a-5a24-b280-eb7367dc70e1")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "911162a3-1c4b-5b49-9906-c067f595623c")
+		(property "Reference" "#PWR26"
+			(at 251.46 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "4c666078-53bf-5ec8-aca4-36b1f6a8fa8a"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR26") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 243.84 157.48) (xy 241.3 157.48))
+		(stroke (width 0) (type default))
+		(uuid "4bb84c33-56c5-5ce7-b593-affa595980b9")
+	)
+	(label "LED_D2"
+		(at 241.3 157.48 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "d525eefa-35ba-596b-8b07-afb799ff63f2")
+	)
+	(wire
+		(pts (xy 251.46 149.86) (xy 251.46 147.32))
+		(stroke (width 0) (type default))
+		(uuid "f6542f26-e2d2-5631-a13d-86d8705b6f7b")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 251.46 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "db8c91ad-de7e-5995-8a5c-611522953504")
+		(property "Reference" "#PWR27"
+			(at 251.46 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 251.46 143.764 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 251.46 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "6977cd36-2d11-5b04-97a4-d81fa4e3d59c"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR27") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 259.08 157.48) (xy 261.62 157.48))
+		(stroke (width 0) (type default))
+		(uuid "bca2b537-0671-5197-aa36-aa783be5a6b5")
+	)
+	(label "LED_D3"
+		(at 261.62 157.48 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "eab5efc4-72e6-5460-af0f-693d2b243991")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 223.52 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2512be0f-58cc-535f-8c1c-9449769054cc")
+		(property "Reference" "C5"
+			(at 224.155 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 224.155 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 224.4852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 223.52 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 223.52 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "90485432-9614-56da-8f2e-12264926bf16"))
+		(pin "2" (uuid "ab8556d9-f767-5cee-96a2-715dcc184586"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C5") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 223.52 240.03) (xy 223.52 237.49))
+		(stroke (width 0) (type default))
+		(uuid "ac384459-0982-51c9-8846-bdfa5b13c544")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 223.52 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "35ee3216-e371-5656-b4ed-99a8b0d722af")
+		(property "Reference" "#PWR28"
+			(at 223.52 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 223.52 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 223.52 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "017cdbaf-69da-5b34-a822-305ac4c9ebc1"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR28") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 223.52 247.65) (xy 223.52 250.19))
+		(stroke (width 0) (type default))
+		(uuid "20099e26-632e-5148-8508-d8f5c7e35380")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 223.52 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "59974e69-b6a0-5ec8-be12-c2654db5fb57")
+		(property "Reference" "#PWR29"
+			(at 223.52 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 223.52 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 223.52 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "6f426e52-b6c6-55c4-b994-163b9093e33a"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR29") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 292.1 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "47d34d4e-dd43-5689-9bad-1e741b6d61fd")
+		(property "Reference" "D3"
+			(at 297.18 151.765 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 293.37 163.195 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 293.37 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 294.64 167.005 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 292.1 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 292.1 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "9f9fb65a-3bb3-52c2-a813-e9f6eb4b2092"))
+		(pin "2" (uuid "d5596d81-7064-5a35-a3b2-81a67a0d8ba5"))
+		(pin "3" (uuid "2ac199d6-8f75-5596-9a57-214af1f3fc90"))
+		(pin "4" (uuid "5031c7be-c6fd-5a20-a004-f25823649d32"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D3") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 292.1 165.1) (xy 292.1 167.64))
+		(stroke (width 0) (type default))
+		(uuid "cb0fff21-bae5-5964-bc5c-8f6200a2e2be")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a0192b44-ded7-5811-952e-35a37b6c8b69")
+		(property "Reference" "#PWR30"
+			(at 292.1 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 292.1 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "c0f2ac81-3143-5430-8f3f-f3d1b1000508"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR30") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 284.48 157.48) (xy 281.94 157.48))
+		(stroke (width 0) (type default))
+		(uuid "cac65c6c-a34a-513f-9cc0-13fd4eba7ec4")
+	)
+	(label "LED_D3"
+		(at 281.94 157.48 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "748aba58-96cb-5188-a50c-1886ffc9d11c")
+	)
+	(wire
+		(pts (xy 292.1 149.86) (xy 292.1 147.32))
+		(stroke (width 0) (type default))
+		(uuid "98fd9615-d0d8-5fe4-8b51-92aeaec951cd")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 292.1 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "34578d2a-3fe0-5618-b7b2-50d0dfcba00c")
+		(property "Reference" "#PWR31"
+			(at 292.1 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 292.1 143.764 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 292.1 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "fafdecf7-6821-5963-a679-3403b2c79636"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR31") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 299.72 157.48) (xy 302.26 157.48))
+		(stroke (width 0) (type default))
+		(uuid "11835556-70a9-5ff1-a8ac-d3724a2c1a18")
+	)
+	(label "LED_D4"
+		(at 302.26 157.48 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "e9e37e60-7556-5b7e-97f0-4fc1da711cea")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 236.22 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c12628ff-6f1b-5def-9a55-e4824dcc629c")
+		(property "Reference" "C6"
+			(at 236.855 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 236.855 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 237.1852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 236.22 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 236.22 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "9f4e5424-9e26-5d70-bf02-0e791c3ee6ca"))
+		(pin "2" (uuid "8ac7758f-0e14-5981-82ee-2d6a9ada0a80"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C6") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 236.22 240.03) (xy 236.22 237.49))
+		(stroke (width 0) (type default))
+		(uuid "0f1c582e-d2d9-5d0c-b032-36c0ab3a618b")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 236.22 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "357d9b79-faa0-5291-9354-db0e101e23c7")
+		(property "Reference" "#PWR32"
+			(at 236.22 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 236.22 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 236.22 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "35aa5114-2b9d-5e51-89f1-f79220b7632c"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR32") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 236.22 247.65) (xy 236.22 250.19))
+		(stroke (width 0) (type default))
+		(uuid "c44888e9-2442-59a8-a5b9-b9b153f560f5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 236.22 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "96706e3c-d59c-5d09-80db-3d065103da73")
+		(property "Reference" "#PWR33"
+			(at 236.22 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 236.22 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "a0ddcb49-4ce2-5fac-9ba7-87a877fed660"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR33") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 292.1 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9c5e6c8-243b-5b78-b06d-99af18ccc7f7")
+		(property "Reference" "D6"
+			(at 297.18 182.245 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 293.37 193.675 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 293.37 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 294.64 197.485 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 292.1 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 292.1 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "302adee4-f417-5e5f-affd-447ff6295957"))
+		(pin "2" (uuid "aff71173-e448-55ff-9cf5-8333d47ecdf9"))
+		(pin "3" (uuid "5878774f-f113-582a-a2b0-475b72d2e046"))
+		(pin "4" (uuid "367c1bbc-b5c8-5dcf-a5bc-123b4df0ac4a"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D6") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 292.1 195.58) (xy 292.1 198.12))
+		(stroke (width 0) (type default))
+		(uuid "a78c3789-34d8-5a4e-94ff-e0a7aefa8072")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 198.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "29026fd9-113a-5372-ba8b-aee6ccc95eae")
+		(property "Reference" "#PWR34"
+			(at 292.1 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 292.1 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "c19a7117-2048-5164-b891-7103298ce0b3"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR34") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 284.48 187.96) (xy 281.94 187.96))
+		(stroke (width 0) (type default))
+		(uuid "c26a2c87-7f82-5638-aa2d-3dbb21e65156")
+	)
+	(label "LED_D4"
+		(at 281.94 187.96 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "328b0368-4a80-5892-b310-644ba26d22e3")
+	)
+	(wire
+		(pts (xy 292.1 180.34) (xy 292.1 177.8))
+		(stroke (width 0) (type default))
+		(uuid "09342c1b-c5ed-5275-b1ed-bded922d5f6c")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 292.1 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "8b09ec73-9ccb-508b-8dba-a16c11e52bce")
+		(property "Reference" "#PWR35"
+			(at 292.1 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 292.1 174.244 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 292.1 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "88096ecf-3c7b-52c7-8e5e-85be5de9e28b"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR35") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 299.72 187.96) (xy 302.26 187.96))
+		(stroke (width 0) (type default))
+		(uuid "083fdaa5-50ba-56e2-9742-de805461538c")
+	)
+	(label "LED_D5"
+		(at 302.26 187.96 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "342f437d-443a-595e-aca4-eb3f2dd2a4a1")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 274.32 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f46ead1f-9737-541d-8288-bff4d5ad0a5e")
+		(property "Reference" "C9"
+			(at 274.955 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 274.955 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 275.2852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 274.32 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 274.32 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 274.32 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "45a7f75f-1e9d-5a68-9b9c-baa4502b44c2"))
+		(pin "2" (uuid "40164eea-2530-5d6a-9c1c-62724ae378d0"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C9") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 274.32 240.03) (xy 274.32 237.49))
+		(stroke (width 0) (type default))
+		(uuid "602e17ab-8528-578e-9a2b-327f3cf521ac")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 274.32 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "592f32bc-d3f1-5a89-8da3-a91dc0401137")
+		(property "Reference" "#PWR36"
+			(at 274.32 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 274.32 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 274.32 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 274.32 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 274.32 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "eb8a5958-c10e-5ab3-b5e9-5cc712dc3ef1"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR36") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 274.32 247.65) (xy 274.32 250.19))
+		(stroke (width 0) (type default))
+		(uuid "3dd3c4c6-f441-53da-8066-cd89d87e3ab5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 274.32 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c2ac3507-511f-52df-a374-9cefc77b8ab6")
+		(property "Reference" "#PWR37"
+			(at 274.32 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 274.32 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 274.32 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 274.32 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 274.32 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "bf2c2d6a-2344-511d-8240-e779a4998937"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR37") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 251.46 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ba0afaa-a8d4-5c38-8b0b-9ce0fab4db24")
+		(property "Reference" "D5"
+			(at 256.54 182.245 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 252.73 193.675 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 252.73 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 254 197.485 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 251.46 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 251.46 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "db37f2fa-2c4f-5090-b0a4-60bf255c9d7a"))
+		(pin "2" (uuid "38167001-ab58-532e-ba1a-04391463fc40"))
+		(pin "3" (uuid "74cbe0ea-9f40-5bee-aa9e-94a47de485aa"))
+		(pin "4" (uuid "ee580cfa-e075-50ae-bde0-0ee5dc47f00d"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D5") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 251.46 195.58) (xy 251.46 198.12))
+		(stroke (width 0) (type default))
+		(uuid "1252f353-b3f6-5cdb-9f41-fd4c2ce51285")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 198.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "575cf5e7-48c4-5dcb-babc-45e636b946ae")
+		(property "Reference" "#PWR38"
+			(at 251.46 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "98bbba7b-6cdc-54f4-8312-3085bd0489f4"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR38") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 243.84 187.96) (xy 241.3 187.96))
+		(stroke (width 0) (type default))
+		(uuid "d6cb2879-b814-5223-9290-39a2081f0343")
+	)
+	(label "LED_D5"
+		(at 241.3 187.96 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "6b06a6a4-513d-58cd-a946-2c5d0525fbff")
+	)
+	(wire
+		(pts (xy 251.46 180.34) (xy 251.46 177.8))
+		(stroke (width 0) (type default))
+		(uuid "6bdbd750-0ea2-5878-bb3e-64a544588717")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 251.46 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "b198a582-9113-5945-9fda-9ef2958c7b63")
+		(property "Reference" "#PWR39"
+			(at 251.46 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 251.46 174.244 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 251.46 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "667f6a2d-1c52-5538-88f1-105e6cfc449b"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR39") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 259.08 187.96) (xy 261.62 187.96))
+		(stroke (width 0) (type default))
+		(uuid "76643562-bb7c-55d4-8b46-794d61b5463a")
+	)
+	(label "LED_D6"
+		(at 261.62 187.96 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "9d8317e4-ea97-5568-8aa2-ac60aa6e1952")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 261.62 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed6ed80c-e36d-5a84-a8b0-4c044352b606")
+		(property "Reference" "C8"
+			(at 262.255 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 262.255 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 262.5852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 261.62 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 261.62 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "4942a3e7-da7d-5b7a-820c-5cb5a634cde1"))
+		(pin "2" (uuid "6a1f23d8-c3f6-551a-9e51-5de9ed8d9abb"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C8") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 261.62 240.03) (xy 261.62 237.49))
+		(stroke (width 0) (type default))
+		(uuid "7f6c3616-73b7-5992-b70e-8e7538f90a7a")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 261.62 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "82380679-fdf2-571c-a790-d2e1d5f27351")
+		(property "Reference" "#PWR40"
+			(at 261.62 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 261.62 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 261.62 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "fa0eb1f7-ee32-5565-b8f3-fcdfca5aeb37"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR40") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 261.62 247.65) (xy 261.62 250.19))
+		(stroke (width 0) (type default))
+		(uuid "823212ad-f5f2-5c29-bbf0-7a4f289ac1fc")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 261.62 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "95eb0a2f-ab4b-5838-8835-63ee59dc9371")
+		(property "Reference" "#PWR41"
+			(at 261.62 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 261.62 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 261.62 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "424523b1-c05a-5458-b9e8-e8f15a3148c4"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR41") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 210.82 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f397b2d-6de6-587f-8470-f84df18ca1c0")
+		(property "Reference" "D4"
+			(at 215.9 182.245 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 212.09 193.675 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 212.09 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 213.36 197.485 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 210.82 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 210.82 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "28dab52f-84da-53ed-945d-8f0336297821"))
+		(pin "2" (uuid "d9f2a8f8-118f-5389-9ece-32339fb53556"))
+		(pin "3" (uuid "3f027272-ffe6-5f0d-9f8f-97b997a7c862"))
+		(pin "4" (uuid "afc022ec-d78a-54c7-a915-44b067b5b703"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D4") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 210.82 195.58) (xy 210.82 198.12))
+		(stroke (width 0) (type default))
+		(uuid "321513ed-4615-5e47-bdbd-de1ef226b95b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 198.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "65b02913-a4f6-5f19-82a0-f06015e2c0f2")
+		(property "Reference" "#PWR42"
+			(at 210.82 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "8f79f1da-157a-50fb-bcd0-576b8bdf70d4"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR42") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 203.2 187.96) (xy 200.66 187.96))
+		(stroke (width 0) (type default))
+		(uuid "30f12390-79e2-5fc2-9765-73b3db05b199")
+	)
+	(label "LED_D6"
+		(at 200.66 187.96 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "2e5f8760-7c66-51d7-aac7-f9a155b774f6")
+	)
+	(wire
+		(pts (xy 210.82 180.34) (xy 210.82 177.8))
+		(stroke (width 0) (type default))
+		(uuid "e51695dd-9ab8-5048-955e-33d802a3abbf")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 210.82 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "dda1c192-534c-5dfe-ad70-7d0f802563e8")
+		(property "Reference" "#PWR43"
+			(at 210.82 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 210.82 174.244 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 210.82 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "5f89f001-0c2e-598c-bafb-f1b047cb2168"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR43") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 218.44 187.96) (xy 220.98 187.96))
+		(stroke (width 0) (type default))
+		(uuid "2a1f4b2f-0c05-585c-accc-c8526c614c74")
+	)
+	(label "LED_D7"
+		(at 220.98 187.96 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "70ae93f1-4601-52c6-83b8-a8e7aec5f898")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 248.92 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19290684-f95f-5fb3-8ad7-b0c2278c5b9a")
+		(property "Reference" "C7"
+			(at 249.555 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 249.555 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 249.8852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 248.92 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 248.92 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "c1de26b0-9c34-5bc8-b562-b1d227457e21"))
+		(pin "2" (uuid "7e27b25f-3562-5566-b938-1bad4b02ca08"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C7") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 248.92 240.03) (xy 248.92 237.49))
+		(stroke (width 0) (type default))
+		(uuid "5012ad49-6cb6-5c28-81ee-098d9f782307")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 248.92 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "26cc2e6e-9fd0-5530-9839-d79c587d9c91")
+		(property "Reference" "#PWR44"
+			(at 248.92 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 248.92 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 248.92 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 248.92 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "3fa012e9-5fb5-5dc6-88e2-469a5658e3fe"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR44") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 248.92 247.65) (xy 248.92 250.19))
+		(stroke (width 0) (type default))
+		(uuid "d1bf802a-6f22-549f-932e-fc67a0225eb8")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 248.92 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "499ef78d-7960-53f5-b516-70e0ac4bb8dc")
+		(property "Reference" "#PWR45"
+			(at 248.92 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 248.92 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 248.92 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 248.92 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "2c2ddcea-455b-5509-a879-b81b9bdaeb58"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR45") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 210.82 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "841a845e-c324-5ba4-a80c-d57c0f21a34b")
+		(property "Reference" "D7"
+			(at 215.9 212.725 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 212.09 224.155 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 212.09 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 213.36 227.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 210.82 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 210.82 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "ee255ede-4af4-50fc-a55e-51beca7c1950"))
+		(pin "2" (uuid "485d5225-4192-518b-a729-67f8a7b08796"))
+		(pin "3" (uuid "afec526b-47e3-58fa-8294-567972048d6a"))
+		(pin "4" (uuid "a44a3b30-d3d6-5fc9-a7a9-780b0b011350"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D7") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 210.82 226.06) (xy 210.82 228.6))
+		(stroke (width 0) (type default))
+		(uuid "83242106-2668-5c38-8860-ece0f55b08d0")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 228.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "5429aae5-2803-54e6-a2e7-f98edb99734f")
+		(property "Reference" "#PWR46"
+			(at 210.82 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "5eaaf934-6cae-5f7f-a022-3ba7402f0d29"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR46") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 203.2 218.44) (xy 200.66 218.44))
+		(stroke (width 0) (type default))
+		(uuid "f797dbc3-df7c-5d7f-be36-b509640cf499")
+	)
+	(label "LED_D7"
+		(at 200.66 218.44 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "7ba22ce4-a26f-53f2-bf27-86879acf31b6")
+	)
+	(wire
+		(pts (xy 210.82 210.82) (xy 210.82 208.28))
+		(stroke (width 0) (type default))
+		(uuid "eeeeb5bd-15fb-538b-ad95-40cac1af2284")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 210.82 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "db856fde-f5cd-5f75-9d5e-453c1c7602c1")
+		(property "Reference" "#PWR47"
+			(at 210.82 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 210.82 204.724 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 210.82 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "d123ef81-4469-5832-b819-6a975cf3d473"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR47") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 218.44 218.44) (xy 220.98 218.44))
+		(stroke (width 0) (type default))
+		(uuid "f4959431-618d-5e25-bde3-7fc5b2a21d1a")
+	)
+	(label "LED_D8"
+		(at 220.98 218.44 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "0dd13d67-005c-5cb5-9365-d9e26fcf2109")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 287.02 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1b15afed-1e8b-58f3-80c4-63dc4f0ebf26")
+		(property "Reference" "C10"
+			(at 287.655 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 287.655 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 287.9852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 287.02 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 287.02 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "de4b00b7-184e-507b-8b10-1adbc38a9655"))
+		(pin "2" (uuid "f4890a70-1396-5874-8a2a-100c7ec66b61"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C10") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 287.02 240.03) (xy 287.02 237.49))
+		(stroke (width 0) (type default))
+		(uuid "fe1585e9-52ee-58f8-aebc-1720ff244ec7")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 287.02 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "043391e6-8ffe-5f89-bf53-9e0018fc443b")
+		(property "Reference" "#PWR48"
+			(at 287.02 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 287.02 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 287.02 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 287.02 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "ee429106-9e76-5348-be29-41d0194e4e23"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR48") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 287.02 247.65) (xy 287.02 250.19))
+		(stroke (width 0) (type default))
+		(uuid "61bc6e98-5f3c-524f-9579-3ba28dc0257f")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 287.02 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0b1f46e7-ddd4-52dc-bcf6-5e5c1d38223e")
+		(property "Reference" "#PWR49"
+			(at 287.02 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 287.02 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 287.02 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 287.02 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "8da91ebb-460e-55a3-8b43-8c1f472a6cd9"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR49") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 251.46 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e35472da-6411-5997-8a79-b35ac56c886a")
+		(property "Reference" "D8"
+			(at 256.54 212.725 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 252.73 224.155 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 252.73 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 254 227.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 251.46 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 251.46 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "7a23ef1e-e4c9-5acd-9ba1-5c09ba9ea00c"))
+		(pin "2" (uuid "19a8b4ab-f74f-5c37-a204-f50c491e45ee"))
+		(pin "3" (uuid "0740351c-862e-5495-8729-d89995111ced"))
+		(pin "4" (uuid "d8e71c4a-539f-512f-ac04-160960f3d50f"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D8") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 251.46 226.06) (xy 251.46 228.6))
+		(stroke (width 0) (type default))
+		(uuid "e36b1b09-18a2-5afc-8d33-7cf77b59c1ae")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 228.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "2e4ac570-0943-5d77-96fa-b62c8931f731")
+		(property "Reference" "#PWR50"
+			(at 251.46 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 251.46 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "4aa8e7a8-ebba-5ce0-adfe-81c35872bb2a"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR50") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 243.84 218.44) (xy 241.3 218.44))
+		(stroke (width 0) (type default))
+		(uuid "fe7d853a-6d86-5287-ab9b-86a5290abd13")
+	)
+	(label "LED_D8"
+		(at 241.3 218.44 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "230f9454-8f2a-5e08-80d5-084bb31c43f7")
+	)
+	(wire
+		(pts (xy 251.46 210.82) (xy 251.46 208.28))
+		(stroke (width 0) (type default))
+		(uuid "30dfd279-e036-53d6-a649-b4ca5c39a80f")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 251.46 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d9587eb0-e8b6-548f-9d75-fde95333d938")
+		(property "Reference" "#PWR51"
+			(at 251.46 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 251.46 204.724 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "cd6eaad3-ffb8-5351-96bd-f9c5b5db4f28"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR51") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 259.08 218.44) (xy 261.62 218.44))
+		(stroke (width 0) (type default))
+		(uuid "8bbe4bf2-8e18-50f7-9635-ce5a00dd2a3c")
+	)
+	(label "LED_D9"
+		(at 261.62 218.44 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "2bb1915f-e25d-51d2-97e7-882707c4f41c")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 299.72 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "46872d52-b2e0-5fb3-8853-9345990f308e")
+		(property "Reference" "C11"
+			(at 300.355 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 300.355 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 300.6852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 299.72 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 299.72 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "3c5f580a-8150-5971-853e-49e715122e88"))
+		(pin "2" (uuid "68924378-efa7-51dd-8b46-78a44baa11d3"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C11") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 299.72 240.03) (xy 299.72 237.49))
+		(stroke (width 0) (type default))
+		(uuid "dc00b0b7-7f7b-540a-aa2b-722214284426")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 299.72 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d216c651-4bdc-57e9-9f7d-6ad181c2936a")
+		(property "Reference" "#PWR52"
+			(at 299.72 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 299.72 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 299.72 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "840b5283-dee6-5393-867f-6d08b9778bb1"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR52") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 299.72 247.65) (xy 299.72 250.19))
+		(stroke (width 0) (type default))
+		(uuid "9c97ffd8-5a39-59cd-b639-637170bbe041")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "9eb87313-371d-59bf-a3c5-df981fe6ebed")
+		(property "Reference" "#PWR53"
+			(at 299.72 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "73b6611d-8329-5ee6-95df-6753b647122d"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR53") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:SK6812MINI-E")
+		(at 292.1 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bd2e3499-6f19-5f52-bfd1-16bd200c094c")
+		(property "Reference" "D9"
+			(at 297.18 212.725 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify right bottom)
+			)
+		)
+		(property "Value" "SK6812MINI-E"
+			(at 293.37 224.155 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount"
+			(at 293.37 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5149201.pdf"
+			(at 294.64 227.965 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left top)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 292.1 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C5149201"
+			(at 292.1 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "678607dc-2492-5ea0-9af2-ada06d348a22"))
+		(pin "2" (uuid "ec4a7536-b203-50d1-a197-c9adc7f71072"))
+		(pin "3" (uuid "fafb1a7b-5784-5f16-9834-5e4db69e9db2"))
+		(pin "4" (uuid "013b0149-f33b-5791-8bf5-bb2095fb752c"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "D9") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 292.1 226.06) (xy 292.1 228.6))
+		(stroke (width 0) (type default))
+		(uuid "7a0d92e8-c64b-52ee-8616-b9b9308b3e39")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 228.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "e4e4093b-ee6b-5ff0-a9be-af595c1d8170")
+		(property "Reference" "#PWR54"
+			(at 292.1 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 292.1 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "2d467a46-f722-5819-85e4-ab0fbb0bd076"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR54") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 284.48 218.44) (xy 281.94 218.44))
+		(stroke (width 0) (type default))
+		(uuid "c0c9e6fb-e8cd-5e1b-80fe-8ce579501204")
+	)
+	(label "LED_D9"
+		(at 281.94 218.44 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "969965b8-c417-5aa2-afa0-3c96b91ba735")
+	)
+	(wire
+		(pts (xy 292.1 210.82) (xy 292.1 208.28))
+		(stroke (width 0) (type default))
+		(uuid "fc7c3f9f-91ea-533f-a20b-d5b655ac4677")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 292.1 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "71b29744-b3f7-52aa-8690-637bd0d84729")
+		(property "Reference" "#PWR55"
+			(at 292.1 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 292.1 204.724 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 292.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "9ed7bb11-8db0-5129-adf3-5d1ede36ccae"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR55") (unit 1))
+			)
+		)
+	)
+	(no_connect (at 299.72 218.44) (uuid "26de5dd3-ec0d-55af-96bf-f14729a3c5b4"))
+	(symbol
+		(lib_id "Device:C")
+		(at 312.42 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38bc292f-0c9b-57c7-b871-6d1919aab9f8")
+		(property "Reference" "C12"
+			(at 313.055 241.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 313.055 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 313.3852 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 312.42 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 312.42 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "29666048-98b6-510c-be0e-327c725875d6"))
+		(pin "2" (uuid "1fd04864-f96e-528a-8d7d-2ec3f8d5c646"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "C12") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 312.42 240.03) (xy 312.42 237.49))
+		(stroke (width 0) (type default))
+		(uuid "566f27d8-0278-531e-8c40-0b73f0959aaf")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 312.42 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6412bc98-2c8c-5239-af03-d2e757882f0e")
+		(property "Reference" "#PWR56"
+			(at 312.42 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "+5V"
+			(at 312.42 233.934 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 312.42 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "9e8a61b4-4824-59f1-9144-d63930666309"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR56") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 312.42 247.65) (xy 312.42 250.19))
+		(stroke (width 0) (type default))
+		(uuid "60209882-346d-5f87-875f-bc46c73713de")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 312.42 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "29fa5ea3-5b3b-5f8b-acda-98bd6b963332")
+		(property "Reference" "#PWR57"
+			(at 312.42 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 312.42 254 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 312.42 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1" (uuid "59cbfc2d-00f2-57bc-9be5-f8ae1c8fe90b"))
+		(instances
+			(project "keypad_pcb"
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR57") (unit 1))
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 45.72 78.74 0)
 		(unit 1)
@@ -4821,8 +10186,8 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "50359b3b-7fde-599d-8b40-66e1de98ee05")
-		(property "Reference" "#PWR13"
+		(uuid "ee27deb4-8fb2-54c0-b699-6e95476cebc1")
+		(property "Reference" "#PWR58"
 			(at 45.72 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4866,10 +10231,10 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "6526c191-5af9-5298-a361-ac8ec24ca60e"))
+		(pin "1" (uuid "9ae4f48a-7f9d-536a-9620-c6273882da17"))
 		(instances
 			(project "keypad_pcb"
-				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR13") (unit 1))
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR58") (unit 1))
 			)
 		)
 	)
@@ -4950,8 +10315,8 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "16347872-7e10-58fd-a63a-897758c53660")
-		(property "Reference" "#PWR14"
+		(uuid "6e17150c-e99a-5b97-b16e-5d28a85bf212")
+		(property "Reference" "#PWR59"
 			(at 58.42 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4995,14 +10360,14 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "1" (uuid "48a8b3b3-2eb5-5c25-b015-201f873b24fc"))
+		(pin "1" (uuid "01cdbed8-d386-5fb8-8c18-7221de9f4100"))
 		(instances
 			(project "keypad_pcb"
-				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR14") (unit 1))
+				(path "/0cbbc208-7f4c-5f8a-a092-eca767ded46d" (reference "#PWR59") (unit 1))
 			)
 		)
 	)
-	(text "Grove socket J1, looking into the opening with the latch on top:\npin 1 (left) GND, pin 2 +5V, pin 3 SCL (white, M5Dial G15), pin 4 SDA (yellow, G13)"
+	(text "Grove socket J1, looking into the opening with the latch on top:\nleft to right GND, +5V, SDA (M5Dial G13), SCL (G15) - the Grove I2C order"
 		(exclude_from_sim no)
 		(at 30.48 30.48 0)
 		(effects
@@ -5028,6 +10393,15 @@
 			(justify left bottom)
 		)
 		(uuid "0dd04991-81b8-5e24-b871-9895ac131c90")
+	)
+	(text "Key LEDs: second Grove socket J3 (M5Dial PORT.B), outer contact = data (G1).\nU3 lifts the 3.3 V data to 5 V; R3 keeps the LEDs dark without a cable.\nChain order (LED index 0..8): keys 1, 2, 3, 6, 5, 4, 7, 8, 9."
+		(exclude_from_sim no)
+		(at 30.48 144.78 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "0730617d-045e-5f37-9dcc-5ea855d8c4d2")
 	)
 	(sheet_instances
 		(path "/" (page "1"))

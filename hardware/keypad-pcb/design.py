@@ -6,7 +6,7 @@ because gen_pcb.py runs under the interpreter bundled with KiCad.
 
 PROJECT = "keypad_pcb"
 TITLE = "2fa-dial keypad dock"
-REV = "1"
+REV = "2"
 
 KEY_PITCH = 19.05
 
@@ -28,9 +28,20 @@ MCP_PINS = {
 }
 
 # Grove socket as seen looking into the opening with the latch on top:
-# left to right GND, 5V, white wire, yellow wire. On the M5Dial PORT.A the
-# yellow wire is G13 (SDA) and the white wire is G15 (SCL).
-GROVE_PINS = {"1": "GND", "2": "+5V", "3": "SCL", "4": "SDA", "MP": "GND"}
+# left to right GND, 5V, then the two signal contacts. The M5Dial schematic
+# (Sch_M5Dial.pdf) wires PORT.A as connector pin 4 GND, 3 5V, 2 SDA (G13),
+# 1 SCL (G15): the contact next to 5V is SDA, the outer one SCL, as in the
+# Grove I2C standard. Wire colours differ between cable makers, so only the
+# position counts; the cable is 1:1.
+GROVE_PINS = {"1": "GND", "2": "+5V", "3": "SDA", "4": "SCL", "MP": "GND"}
+
+# Second Grove socket for the key LEDs (M5Dial PORT.B: GND, 5V, G2, G1). The
+# data comes in on the outer contact (Grove pin 1, G1); the other stays open.
+GROVE_LED_PINS = {"1": "GND", "2": "+5V", "3": NC, "4": "LED_IN", "MP": "GND"}
+
+# Order of the keys along the LED data chain (serpentine, keeps tracks short).
+# LED index i in the firmware lights key LED_CHAIN[i].
+LED_CHAIN = (1, 2, 3, 6, 5, 4, 7, 8, 9)
 
 PARTS = []
 
@@ -71,6 +82,29 @@ for i in range(4):
          "MountingHole:MountingHole_3.2mm_M3", {}, at=(215.9 + 12.7 * i, 124.46),
          mechanical=True)
 
+# --- key LEDs: SK6812MINI-E, reverse mount, one per key ----------------------
+part("J3", "Connector_Generic_MountingPin", "Conn_01x04_MountingPin", "Grove HY2.0-4P",
+     "keypad:HY2.0-4P_SMD_Horizontal", GROVE_LED_PINS, "C7429571", at=(45.72, 165.1))
+part("R3", "Device", "R", "4k7", "Resistor_SMD:R_0603_1608Metric",
+     {"1": "LED_IN", "2": "GND"}, "C23162", at=(68.58, 185.42))   # keeps the LEDs dark without a cable
+part("U3", "74xGxx", "74AHCT1G125", "74AHCT1G125",
+     "Package_TO_SOT_SMD:SOT-23-5",
+     {"1": "GND", "2": "LED_IN", "3": "GND", "4": "LED_D1", "5": "+5V"}, "C7484",
+     at=(96.52, 167.64))                                          # 3.3 V data -> 5 V
+part("C13", "Device", "C", "100n", "Capacitor_SMD:C_0603_1608Metric",
+     {"1": "+5V", "2": "GND"}, "C14663", at=(116.84, 185.42))
+part("C14", "Device", "C", "10u", "Capacitor_SMD:C_0805_2012Metric",
+     {"1": "+5V", "2": "GND"}, "C15850", at=(129.54, 185.42))
+for pos, key in enumerate(LED_CHAIN):
+    i = key - 1
+    dout = "LED_D%d" % (pos + 2) if pos + 1 < len(LED_CHAIN) else NC
+    part("D%d" % key, "LED", "SK6812MINI-E", "SK6812MINI-E",
+         "LED_SMD:LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount",
+         {"1": "GND", "2": "LED_D%d" % (pos + 1), "3": "+5V", "4": dout}, "C5149201",
+         at=(210.82 + 40.64 * (i % 3), 157.48 + 30.48 * (i // 3)))
+    part("C%d" % (3 + key), "Device", "C", "100n", "Capacitor_SMD:C_0603_1608Metric",
+         {"1": "+5V", "2": "GND"}, "C14663", at=(210.82 + 12.7 * i, 243.84))
+
 # power flags: +5V and GND enter through a passive connector pin
 FLAGS = [("#FLG01", "+5V", (45.72, 78.74)), ("#FLG02", "GND", (58.42, 78.74))]
 
@@ -82,6 +116,12 @@ BOARD_Y = (-45.72, 34.29)
 CORNER_R = 2.0
 MOUNT_HOLES = [(-30.48, -41.91), (30.48, -41.91), (-30.48, 30.48), (30.48, 30.48)]
 ORIGIN = (100.33, 100.33)   # where the board origin sits on the KiCad sheet
+
+
+GROVE_X = {"J1": 6.35, "J3": 19.685}   # socket centres along the rear edge
+
+LED_OFFSET = (0.0, 5.08)    # LED centre relative to the key centre (front side of the key)
+LED_CAP_OFFSET = (5.08, 5.08)
 
 
 def key_center(n):

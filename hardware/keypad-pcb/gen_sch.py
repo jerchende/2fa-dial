@@ -214,19 +214,23 @@ def build():
 
     notes = [
         ("Grove socket J1, looking into the opening with the latch on top:\n"
-         "pin 1 (left) GND, pin 2 +5V, pin 3 SCL (white, M5Dial G15), pin 4 SDA (yellow, G13)",
+         "left to right GND, +5V, SDA (M5Dial G13), SCL (G15) - the Grove I2C order",
          (30.48, 30.48)),
         ("MCP23017 at address 0x20 (A0..A2 = GND). GPA7/GPB7 are output-only\n"
          "and stay unused: keys 1..7 = GPA0..GPA6, keys 8..9 = GPB0..GPB1.", (132.08, 30.48)),
         ("Keys: Kailh hot-swap sockets for MX switches, each key to its own\n"
          "MCP23017 input against GND (internal pull-ups, no matrix).", (210.82, 30.48)),
+        ("Key LEDs: second Grove socket J3 (M5Dial PORT.B), outer contact = data (G1).\n"
+         "U3 lifts the 3.3 V data to 5 V; R3 keeps the LEDs dark without a cable.\n"
+         "Chain order (LED index 0..8): keys %s." % ", ".join(str(k) for k in D.LED_CHAIN),
+         (30.48, 144.78)),
     ]
     for i, (txt, (x, y)) in enumerate(notes):
         items.append(["text", Q(txt), ["exclude_from_sim", "no"], ["at", x, y, 0],
                       effects(justify=["left", "bottom"]), ["uuid", uid("text:%d" % i)]])
 
     sch = ["kicad_sch", ["version", 20260101], ["generator", Q("eeschema")],
-           ["generator_version", Q("10.0")], ["uuid", ROOT], ["paper", Q("A4")],
+           ["generator_version", Q("10.0")], ["uuid", ROOT], ["paper", Q("A3")],
            ["title_block", ["title", Q(D.TITLE)], ["rev", Q(D.REV)]],
            ["lib_symbols"] + [used[k] for k in sorted(used)]]
     sch += items

@@ -67,12 +67,55 @@ for pin, net in (("9", "+3V3"), ("10", "GND"), ("12", "/SCL"), ("13", "/SDA"),
     check(mcp[pin] == net, "U1 pin %s is %s, expected %s" % (pin, mcp[pin], net))
 check(nets("U2") == {"1": "GND", "2": "+3V3", "3": "+5V"}, "U2 nets %r" % nets("U2"))
 
-# Grove socket: opening at the rear edge; seen from the top GND is the leftmost pin
+# Grove socket: opening at the rear edge; seen from the top GND is the leftmost pin,
+# SDA sits next to 5V and SCL on the outside (M5Dial schematic, Grove I2C standard)
 j1 = nets("J1")
 order = sorted(("1", "2", "3", "4"), key=lambda k: pos("J1", k)[0])
-check([j1[k] for k in order] == ["GND", "+5V", "/SCL", "/SDA"], "J1 pin order %r" % [j1[k] for k in order])
+check([j1[k] for k in order] == ["GND", "+5V", "/SDA", "/SCL"], "J1 pin order %r" % [j1[k] for k in order])
 check(pos("J1", "MP")[1] < pos("J1", "1")[1], "J1 opening does not face the rear edge")
 check(fps["J1"].GetLayer() == pcbnew.B_Cu, "J1 is not on the bottom side")
+
+# second Grove socket (LEDs): same orientation, data on the outer contact (Grove pin 1)
+j3 = nets("J3")
+order3 = sorted(("1", "2", "3", "4"), key=lambda k: pos("J3", k)[0])
+check([j3[k] for k in order3][:2] == ["GND", "+5V"] and order3 == ["1", "2", "3", "4"],
+      "J3 pin order %r" % [j3[k] for k in order3])
+check(j3["4"] == "/LED_IN" and j3["3"].startswith("unconnected"), "J3 data pins %r" % j3)
+check(pos("J3", "MP")[1] < pos("J3", "1")[1], "J3 opening does not face the rear edge")
+check(abs(pos("J3", "1")[0] - pos("J1", "4")[0]) > 6.0, "Grove sockets too close for two plugs")
+u3 = nets("U3")
+check(u3 == {"1": "GND", "2": "/LED_IN", "3": "GND", "4": "/LED_D1", "5": "+5V"}, "U3 nets %r" % u3)
+
+# key LEDs: under the front of each key, supply right, chained in LED_CHAIN order
+prev_out = "/LED_D1"
+for i, key in enumerate(D.LED_CHAIN):
+    kx, ky = D.key_center(key)
+    ref = "D%d" % key
+    fp = fps[ref]
+    check(fp.GetLayer() == pcbnew.B_Cu, ref + " is not on the bottom side")
+    c = rel(fp.GetPosition())
+    check(abs(c[0] - kx - D.LED_OFFSET[0]) < 0.01 and abs(c[1] - ky - D.LED_OFFSET[1]) < 0.01,
+          "%s centre %r" % (ref, c))
+    d = nets(ref)
+    check(d["1"] == "GND" and d["3"] == "+5V", "%s supply pins %r" % (ref, d))
+    check(d["2"] == prev_out, "%s data in is %s, expected %s" % (ref, d["2"], prev_out))
+    if i + 1 < len(D.LED_CHAIN):
+        check(d["4"] == "/LED_D%d" % (i + 2), "%s data out %s" % (ref, d["4"]))
+        prev_out = d["4"]
+    else:
+        check(d["4"].startswith("unconnected"), "last LED data out must stay open")
+    cap = nets("C%d" % (3 + key))
+    check(sorted(cap.values()) == ["+5V", "GND"], "C%d nets %r" % (3 + key, cap))
+    cp = rel(fps["C%d" % (3 + key)].GetPosition())
+    check(abs(cp[0] - c[0]) < 7.0 and abs(cp[1] - c[1]) < 3.0, "C%d is not next to %s" % (3 + key, ref))
+    check((cp[0] - c[0]) * (pos(ref, "3")[0] - c[0]) > 0, "C%d is not on the supply side of %s" % (3 + key, ref))
+
+# the LED cutouts must be real holes in the board outline
+cuts = 0
+for fp in board.Footprints():
+    if fp.GetReference().startswith("D"):
+        cuts += any(g.GetLayer() == pcbnew.Edge_Cuts for g in fp.GraphicalItems())
+check(cuts == 9, "expected 9 LED cutouts, found %d" % cuts)
 
 bb = board.GetBoardEdgesBoundingBox()
 w, h = pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())
@@ -80,7 +123,7 @@ check(abs(w - (D.BOARD_X[1] - D.BOARD_X[0])) < 0.2 and abs(h - (D.BOARD_Y[1] - D
       "board size %.2f x %.2f" % (w, h))
 board.BuildConnectivity()
 check(board.GetConnectivity().GetUnconnectedCount(True) == 0, "board has unconnected pads")
-check(all(fp.GetLayer() == pcbnew.B_Cu for r, fp in fps.items() if r[0] in "CRU"),
+check(all(fp.GetLayer() == pcbnew.B_Cu for r, fp in fps.items() if r[0] in "CRUD"),
       "all SMD parts must sit on the bottom side")
 
 if errors:

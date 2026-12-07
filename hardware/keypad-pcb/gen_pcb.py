@@ -147,14 +147,40 @@ def place_all(board, comps):
     place(fps["R1"], mid + s * 6.35, ry, True,
           lambda p: abs(p["2"][0][0] - x13) < abs(p["1"][0][0] - x13), rots=(0, 180))
 
-    # regulator between the MCP23017 and the Grove socket: input to the right
-    place(fps["C2"], snap(0.0), snap(-38.1), True, rots=(90,))
-    place(fps["U2"], snap(3.175), snap(-38.1), True, lambda p: p["3"][0][0] > p["2"][0][0])
-    place(fps["C1"], snap(6.35), snap(-38.1), True, rots=(90,))
+    # a row of small parts between the sockets and the keys:
+    # regulator (input to the right), bulk capacitor, LED level shifter
+    row = snap(-30.1625)
+    place(fps["C2"], snap(0.0), row, True, rots=(90,))
+    place(fps["U2"], snap(3.175), row, True, lambda p: p["3"][0][0] > p["2"][0][0])
+    place(fps["C1"], snap(6.35), row, True, rots=(90,))
+    place(fps["C14"], snap(8.5725), row, True, rots=(90,))
+    place(fps["C13"], snap(10.4775), row, True, rots=(90,))
+    # level shifter: output and supply pins towards the keys' side of the chain (left)
+    place(fps["U3"], snap(13.335), row, True,
+          lambda p: abs(p["1"][0][0] - p["3"][0][0]) < 0.01 and p["4"][0][0] < p["2"][0][0])
+    place(fps["R3"], snap(16.51), row, True, rots=(90,))
 
-    # Grove socket: opening towards the rear edge, pin 1 (GND) on the left in top view
-    place(fps["J1"], snap(14.2875), snap(-39.6875), True,
-          lambda p: p["MP"][0][1] < p["1"][0][1] and p["1"][0][0] < p["4"][0][0])
+    # Grove sockets: opening towards the rear edge, pin 1 (GND) on the left in top view
+    for ref, x in (("J1", D.GROVE_X["J1"]), ("J3", D.GROVE_X["J3"])):
+        place(fps[ref], snap(x), snap(-39.6875), True,
+              lambda p: p["MP"][0][1] < p["1"][0][1] and p["1"][0][0] < p["4"][0][0])
+
+    # key LEDs shine up through a cutout at the front of each key; the data
+    # runs left to right in rows 1 and 3 and right to left in row 2
+    for pos, key in enumerate(D.LED_CHAIN):
+        kx, ky = D.key_center(key)
+        lx, ly = kx + D.LED_OFFSET[0], ky + D.LED_OFFSET[1]
+        nxt = D.key_center(D.LED_CHAIN[pos + 1 if pos + 1 < len(D.LED_CHAIN) else pos - 1])
+        flow = (nxt[0] - kx) if pos + 1 < len(D.LED_CHAIN) else (kx - nxt[0])
+        if abs(flow) < 0.01:          # end of a row: keep the direction of that row
+            prev = D.key_center(D.LED_CHAIN[pos - 1])
+            flow = kx - prev[0]
+        place(fps["D%d" % key], lx, ly, True,
+              lambda p, flow=flow: (p["4"][0][0] - p["2"][0][0]) * flow > 0, rots=(0, 180))
+        # decoupling capacitor on the side of the LED's supply pin
+        side = 1.0 if pads_of(fps["D%d" % key])["3"][0][0] > lx else -1.0
+        place(fps["C%d" % (3 + key)], kx + side * D.LED_CAP_OFFSET[0], ky + D.LED_CAP_OFFSET[1], True,
+              rots=(90,))
 
     # debug header pads, pin 1 on the left
     place(fps["J2"], snap(20.32), snap(-30.48), True,
@@ -163,6 +189,12 @@ def place_all(board, comps):
     for k, (hx, hy) in enumerate(D.MOUNT_HOLES):
         place(fps["H%d" % (k + 1)], hx, hy, False, rots=(0,))
 
+    # small two-pad parts: thermal relief on their ground pad, so that both
+    # pads heat up alike in the reflow oven and the part does not stand up
+    for ref, fp in fps.items():
+        if ref[0] in "CR":
+            for p in fp.Pads():
+                p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     fps["J2"].SetDNP(True)
     fps["J2"].SetExcludedFromBOM(True)
     fps["J2"].SetExcludedFromPosFiles(True)
@@ -216,6 +248,9 @@ def build_router(board, fps):
         rt.add_rect((R.F,), kx - 6.3, ky - 6.9, kx + 6.3, ky + 2.3, None)
         rt.add_rect((R.B,), kx - 0.635 - 5.0, ky - 3.81 - 2.9, kx - 0.635 + 5.0, ky - 3.81 + 2.9, None)
         rt.add_rect((R.B,), kx - 6.3, ky - 2.3, kx + 6.3, ky + 2.3, None)
+        # LED cutout: nothing within reach of the milled edge
+        lx, ly = kx + D.LED_OFFSET[0], ky + D.LED_OFFSET[1]
+        rt.add_rect(both, lx - 2.05, ly - 1.85, lx + 2.05, ly + 1.85, None)
     for hx, hy in D.MOUNT_HOLES:      # keep tracks out from under the screw heads
         rt.add_circle(both, hx, hy, 3.3, None, R.HOLE_CLR)
     return rt
@@ -287,20 +322,40 @@ def add_via(board, rt, v, name, netinfo):
     rt.add_via(int(round(v[0] / R.G)), int(round(v[1] / R.G)), name)
 
 
-def stitch_ground(board, rt, fps, netinfo):
-    """Tie every GND SMD pad to both planes with a short track and a via."""
+STITCHED = set()   # (ref, pad number) that already have their ground via
+
+
+def stitch_ground(board, rt, fps, netinfo, only=None):
+    """Tie every GND SMD pad to both planes with a short track and a via.
+
+    With only=<reference prefixes> just those parts are done (and no via grid);
+    used to give the LED ground pads their via before the tracks crowd them.
+    """
     count = 0
     for ref in sorted(fps):
+        if only and not ref.startswith(only):
+            continue
         for p in fps[ref].Pads():
             if p.GetNetname() != "GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
                 continue
+            if (ref, p.GetNumber(), p.GetPosition().x) in STITCHED:
+                continue
+            STITCHED.add((ref, p.GetNumber(), p.GetPosition().x))
             net = Net("GND", PWR_W)
             src = pad_nodes(p)
             path = rt.route("GND", net.hw, src,
                             target_fn=lambda i, j, l: rt.vias.get((i, j)) == "GND" or rt.via_ok(i, j, "GND"),
-                            allow_via=False, max_cost=40)
+                            allow_via=False, max_cost=120)
             if path is None:
-                print("  note: no stitching via for %s pad %s" % (ref, p.GetNumber()))
+                # hemmed in: run a proper track (vias allowed) to the nearest ground via
+                targets = {(i, j, l) for (i, j), n in rt.vias.items() if n == "GND" for l in (R.F, R.B)}
+                path = rt.route("GND", net.hw, src, targets=targets)
+                if path is None:
+                    raise SystemExit("no ground connection for %s pad %s" % (ref, p.GetNumber()))
+                net.paths.append(path)
+                nseg, nvia = emit(board, rt, net, netinfo)
+                count += nvia
+                print("  ground: routed %s pad %s to a via (%d segments)" % (ref, p.GetNumber(), nseg))
                 continue
             if len(path) > 1:
                 net.paths.append(path)
@@ -309,6 +364,8 @@ def stitch_ground(board, rt, fps, netinfo):
             if (end[0], end[1]) not in rt.vias:
                 add_via(board, rt, (end[0] * R.G, end[1] * R.G), "GND", netinfo)
                 count += 1
+    if only:
+        return count
     # a coarse grid of extra vias keeps the two planes tied together everywhere
     step = int(round(7.62 / R.G))
     for i in range(rt.i0 - rt.i0 % step, rt.i1, step):
@@ -360,7 +417,7 @@ def text(board, s, x, y, layer, size=1.0, angle=0):
     t.SetText(s)
     t.SetLayer(layer)
     t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
-    t.SetTextThickness(mm(max(0.12, size * 0.15)))
+    t.SetTextThickness(mm(max(0.15, size * 0.15)))   # JLCPCB prints lines from 0.15 mm
     t.SetPosition(pt(x, y))
     t.SetTextAngleDegrees(angle)
     if layer == pcbnew.B_SilkS:
@@ -382,6 +439,8 @@ def zones(board, netinfo):
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
         z.SetLocalClearance(mm(0.3))
         z.SetMinThickness(mm(0.25))
+        z.SetThermalReliefGap(mm(0.3))
+        z.SetThermalReliefSpokeWidth(mm(0.4))
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
@@ -409,13 +468,9 @@ def main(netlist):
             name = padnet.get((ref, p.GetNumber()))
             if name:
                 p.SetNet(netinfo[name])
-    # the unfitted debug header is hand-soldered if ever: give its GND pin thermal spokes
-    for p in fps["J2"].Pads():
-        if p.GetNetname() == "GND":
-            p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
-
     rt = build_router(board, fps)
-    order = [("+3V3", PWR_W), ("+5V", PWR_W), ("/SDA", SIG_W), ("/SCL", SIG_W)]
+    order = [("+3V3", PWR_W), ("+5V", PWR_W), ("/SDA", SIG_W), ("/SCL", SIG_W), ("/LED_IN", SIG_W)]
+    order += [("/LED_D%d" % n, SIG_W) for n in range(1, len(D.LED_CHAIN) + 1)]
     order += [("/KEY%d" % n, SIG_W) for n in (8, 9, 1, 2, 3, 4, 5, 6, 7)]
     # the decoupling capacitor's ground goes straight to the chip's ground pin,
     # before the supply tracks can wall that pin off from the ground plane
@@ -423,13 +478,14 @@ def main(netlist):
     route_net(rt, link, [p for p in fps["U1"].Pads() if p.GetNumber() == "10"] +
               [p for p in fps["C3"].Pads() if p.GetNetname() == "GND"])
     emit(board, rt, link, netinfo["GND"])
+    led_vias = stitch_ground(board, rt, fps, netinfo["GND"], only="D")
     for name, width in order:
         pads = [p for ref in sorted(fps) for p in fps[ref].Pads() if p.GetNetname() == name]
         net = Net(name, width)
         route_net(rt, net, pads)
         nseg, nvia = emit(board, rt, net, netinfo[name])
         print("  routed %-6s %2d pads, %3d segments, %d vias" % (name, len(pads), nseg, nvia))
-    print("  ground: %d stitching vias" % stitch_ground(board, rt, fps, netinfo["GND"]))
+    print("  ground: %d stitching vias" % (led_vias + stitch_ground(board, rt, fps, netinfo["GND"])))
 
     outline(board)
     for n in range(1, 10):
@@ -441,10 +497,22 @@ def main(netlist):
         x, y = jp[num][0]
         text(board, label, x, y + 2.0, pcbnew.B_SilkS, 0.8)
         text(board, label, x, y + 2.0, pcbnew.F_SilkS, 0.8)
-    gp = pads_of(fps["J1"])
-    for num, label in (("1", "GND"), ("2", "5V"), ("3", "SCL"), ("4", "SDA")):
-        x, y = gp[num][0]
-        text(board, label, x, y + 2.9, pcbnew.B_SilkS, 0.8, 90)
+    for ref, labels, name in (("J1", ("GND", "5V", "SDA", "SCL"), "PORT A  I2C"),
+                              ("J3", ("GND", "5V", "", "LED"), "PORT B  LED")):
+        gp = pads_of(fps[ref])
+        for num, label in zip("1234", labels):
+            x, y = gp[num][0]
+            if label:
+                text(board, label, x, y + 2.85, pcbnew.B_SilkS, 0.8, 90)
+        cx = (gp["1"][0][0] + gp["4"][0][0]) / 2.0
+        text(board, name, cx, gp["1"][0][1] - 2.6, pcbnew.F_SilkS, 1.0)
+    # bottom side: which Dial port each socket belongs to, next to the socket
+    ax = pads_of(fps["J1"])["MP"][0][0]
+    ax = min(q[0] for q in pads_of(fps["J1"])["MP"]) - 1.9
+    text(board, "PORT A", ax, -40.0, pcbnew.B_SilkS, 1.0, 90)
+    text(board, "I2C", ax - 1.5, -40.0, pcbnew.B_SilkS, 1.0, 90)
+    text(board, "PORT B", 30.0, -36.8, pcbnew.B_SilkS, 1.0)
+    text(board, "LED", 30.0, -35.2, pcbnew.B_SilkS, 1.0)
 
     zones(board, netinfo["GND"])
     board.BuildConnectivity()
