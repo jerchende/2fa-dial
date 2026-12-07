@@ -53,7 +53,7 @@ drauf** (gegen „getrennt mit Kabel" und „Dial in Mulde").
 
 Entscheidungen des Nutzers (2026-12-07): MCP23017 statt Pico; **eigene
 Platine, vom Fertiger bestueckt** statt Handverdrahtung; Switches in
-**Hot-Swap-Sockeln**; Switches **Gateron G Pro 2.0 Yellow** (linear, kein
+**Hot-Swap-Sockeln**; Switches **Gateron G Pro Yellow** (linear, kein
 Klick — bewusste Wahl des Nutzers, dank Sockeln jederzeit tauschbar);
 blanke Keycaps, die der Nutzer selbst per UV-Drucker (xTool) bedruckt.
 
@@ -113,18 +113,19 @@ verschraubt.
 | Teil | Menge | Quelle | Preis |
 |---|---|---|---|
 | Platine, bestueckt | Mindestmenge (2–5) | JLCPCB o. ae. | offen; grobe Schaetzung 30–50 € inkl. Versand, ungeprueft |
-| Gateron G Pro 2.0 Yellow | 10+ | offen, Nutzer bestellt selbst | — |
-| XDA Blank PBT 1U, weiss | 12 (9 + Druckproben) | Keycapsss, lagernd | ab 0,60 €/St. |
-| Kailh Hotswap PCB Sockets (nur falls nicht bestueckt) | 10 | Keycapsss, lagernd | 1,90 €/10 St. |
-| RX-M3X5,7 Gewindeeinsaetze M3 (100 St.) | 1 | Reichelt, ab Lager | 8,99 € |
-| Grove-Kabel (Grove auf Grove), kurz | 1 | offen | — |
+| Gateron G Pro 3.0 Yellow, 3-polig, vorgeschmiert (36 St.) | 1 Packung | Amazon.de B0C7TLR51Y (Haendler kutethy) | 22,04 € |
+| Seeed Grove Universal 4 Pin Kabel, fixierend, 20 cm (5er) | 1 Packung | Amazon.de B01CNZ9RJO | 9,74 € |
+| Hot-Swap-Sockel (nur falls JLCPCB nicht bestueckt) | 10 | Keycapsss, Kailh, lagernd | 1,90 €/10 St. |
+| Keycaps | 9 | Nutzer fertigt selbst | — |
+| Gewindeeinsaetze M3, M3-Schrauben | — | vorhanden | — |
 | Gummifuesse selbstklebend | 4 | offen | — |
-| M3-Schrauben | — | vorhanden (Bambu-Sortiment) | — |
 
-Versand: Reichelt ab 5,95 €; Keycapsss 4,60 € (Mindestbestellwert 15 €).
-Gateron G Pro 2.0 Yellow: bei Keycapsss, 42keebs und Alternate nicht als
-lose Switches gelistet; Caseking, Keygem, Splitkb, Inputgear und Amazon
-liessen sich nicht auslesen.
+Der Nutzer wollte urspruenglich G Pro 2.0 Yellow; das verlinkte Angebot
+ist die Version 3.0 (gleiche MX-Bauform, 3-polig: sitzt nur in der
+Switch-Platte, keine Fuehrungszapfen in der Platine). Die vom Nutzer
+verlinkten Amazon-Sockel (LABRIMP, B0H6QS9NMS, 20 St. 11,31 €) nennen
+weder Hersteller noch Bauform (MX/Choc) und sind deshalb nicht
+vorgesehen.
 
 ### Gehaeuse
 
