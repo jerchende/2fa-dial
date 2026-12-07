@@ -118,7 +118,7 @@ verschraubt.
 | Hot-Swap-Sockel (nur falls JLCPCB nicht bestueckt) | 10 | Keycapsss, Kailh, lagernd | 1,90 €/10 St. |
 | Keycaps | 9 | Nutzer fertigt selbst | — |
 | Gewindeeinsaetze M3, M3-Schrauben | — | vorhanden | — |
-| Gummifuesse selbstklebend | 4 | offen | — |
+| Fuesse aus TPU | 4 | Nutzer druckt selbst (Teil des Gehaeusemodells) | — |
 
 Der Nutzer wollte urspruenglich G Pro 2.0 Yellow; das verlinkte Angebot
 ist die Version 3.0 (gleiche MX-Bauform, 3-polig: sitzt nur in der
@@ -138,7 +138,8 @@ vorgesehen.
   **werkzeuglos einclipsbar und entnehmbar**. Drehring und Display-Klick
   bleiben voll bedienbar; USB-C bleibt durch eine Aussparung erreichbar,
   das Grove-Kabel verlaeuft innen.
-- Boden verschraubt (Gewindeeinsaetze M3), Gummifuesse.
+- Boden verschraubt (Gewindeeinsaetze M3); 4 Fuesse als eigenes
+  TPU-Druckteil, in Mulden im Boden gesteckt.
 
 ## Firmware (nur Dial)
 
