@@ -21,11 +21,14 @@ Tastaturen — das Haptik-Erlebnis ist Teil des Ziels, nicht Beiwerk.
   hinten erhoeht/geneigt, Tastenfeld davor.
 - Anbindung ueber **Grove Port A** (I²C, 5 V vom Dial). USB-C des Dial
   bleibt frei zum Laden und Flashen.
+- **RGB-LED unter jeder Taste**, Farbe pro Taste am Geraet waehlbar
+  (Entscheidung Nutzer 2026-12-07); dafuer ein zweites Grove-Kabel an
+  Port B.
 - Ohne angestecktes Keypad verhaelt sich die Firmware exakt wie bisher.
 
 ## Nicht-Ziele
 
-- Keine LED-Beleuchtung pro Taste (MCP23017 hat 7 Pins frei fuer spaeter).
+- Keine Lichteffekte/Animationen ueber das unten Beschriebene hinaus.
 - Kein USB-Host-Betrieb am Dial, kein fertiges USB-Macropad.
 - Keine Belegung ueber das Web-Portal.
 - Keypad hat keine Funktion in Menue, Info oder Setup-Modus.
@@ -55,7 +58,10 @@ Entscheidungen des Nutzers (2026-12-07): MCP23017 statt Pico; **eigene
 Platine, vom Fertiger bestueckt** statt Handverdrahtung; Switches in
 **Hot-Swap-Sockeln**; Switches **Gateron G Pro Yellow** (linear, kein
 Klick — bewusste Wahl des Nutzers, dank Sockeln jederzeit tauschbar);
-blanke Keycaps, die der Nutzer selbst per UV-Drucker (xTool) bedruckt.
+blanke Keycaps, die der Nutzer selbst per UV-Drucker (xTool) bedruckt;
+**RGB-LEDs bestueckt** mit zweitem Kabel an Port B (statt „nur
+vorbereiten" oder „ohne LEDs"). Durchscheinendes Licht braucht
+transluzente Keycaps; mit deckenden bleibt ein Lichtschein um die Taste.
 
 ### Montage der Switches
 
@@ -91,10 +97,40 @@ verschraubt.
     Katalogseite bestueckbar, nur „Standard"-PCBA; **Bestand und Preis
     nicht ermittelbar**). Falls nicht lieferbar: Sockel von Keycapsss
     selbst aufloeten.
-- **Grove-Pinfolge am Dial, PORT.A** (M5Stack-Doku): GND (schwarz),
-  5V (rot), G13 (gelb), G15 (weiss). G13 = SDA, G15 = SCL laut
-  M5Unified-Pintabelle. Achtung: Seeed-Grove nennt Gelb SCL und Weiss
-  SDA; die Buchse der Platine folgt der M5-Belegung, das Kabel ist 1:1.
+  - LED SK6812MINI-E: C5149201 (Extended, nur „Standard"-PCBA; Bestand
+    nicht ermittelbar). Pegelwandler SN74AHCT1G125DBVR, SOT-23-5: C7484
+    (Extended). 10 µF 0805: C15850 (Basic).
+  - Alle Bestellnummern und Footprints sind gegen die JLCPCB-Bibliothek
+    abgeglichen (`fetch_jlc_parts.py`, `gen_production.py`): jede
+    Loetflaeche der Platine trifft die des JLCPCB-Footprints, die
+    Spiegelung fuer die Unterseite stimmt. Lage und Drehwinkel in
+    `cpl.csv` sind daraus abgeleitet; die Umrechnung der Drehwinkel fuer
+    die Unterseite ist nicht aus einer JLCPCB-Quelle belegt und wird in
+    der Platzierungsvorschau geprueft.
+- **Grove-Pinfolge am Dial** (Schaltplan `Sch_M5Dial.pdf`, Blatt 2):
+  PORT.A = Pin 4 GND, 3 5V, 2 SDA (G13), 1 SCL (G15) — neben 5 V liegt
+  SDA, aussen SCL, wie im Grove-I²C-Standard. PORT.B = Pin 4 GND, 3 5V,
+  2 G2, 1 G1. Es zaehlt nur die **Position**: die Aderfarben sind je nach
+  Kabelhersteller verschieden (Seeed: schwarz, rot, weiss, gelb), das
+  Kabel ist 1:1. In die Buchse geblickt, Rastnase oben: links GND
+  (vom Nutzer am Dial gemessen). Auf der Platine von oben gesehen, von
+  links nach rechts: GND, 5V, SDA, SCL (J1) bzw. GND, 5V, frei, LED-Daten
+  (J3).
+- **LEDs:** 9× SK6812MINI-E (adressierbar, Rueckseitenmontage) auf der
+  Unterseite, je in einem gefraesten Ausschnitt 5,08 mm vor der
+  Tastenmitte (zum Nutzer hin, gegenueber den Switch-Pins); sie leuchten
+  durch die Platine nach oben in den Switch. Je LED 100 nF, dazu 10 µF am
+  5-V-Eingang. Daten kommen ueber die **zweite Grove-Buchse J3** vom
+  aeusseren Kontakt (Grove-Pin 1 = G1 am Dial), ueber den Pegelwandler
+  74AHCT1G125 (3,3 V → 5 V; die LED verlangt 0,7 × VDD = 3,5 V) an die
+  erste LED. 4,7 kΩ nach GND am Eingang haelt die LEDs dunkel, wenn kein
+  Kabel steckt. Beide Buchsen speisen dasselbe 5-V-Netz.
+- **LED-Reihenfolge** in der Datenkette (Index 0…8): Tasten
+  1, 2, 3, 6, 5, 4, 7, 8, 9 (Schlangenlinie, kurze Leiterbahnen).
+- **Strom:** je LED bis ca. 36 mA bei vollem Weiss, alle 9 zusammen ca.
+  0,33 A. Die 5 V der Grove-Ports erzeugt im Dial ein Aufwaertswandler
+  (SY7088); eine Stromgrenze ist nicht dokumentiert. Die Firmware
+  begrenzt deshalb die Helligkeit (siehe unten).
 - **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang
   (GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9), anderer Kontakt an
   GND, interne Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
@@ -109,14 +145,16 @@ verschraubt.
   rechts = 9 (aus Nutzersicht). *(Entscheidung Claude.)*
 - Testpunkte/Stiftleiste fuer 5 V, 3,3 V, GND, SDA, SCL (Fehlersuche).
   *(Entscheidung Claude.)*
-- **Masse (Stand Rev. 1, Ursprung = Mitte von Taste 5, x nach rechts,
+- **Masse (Stand Rev. 2, Ursprung = Mitte von Taste 5, x nach rechts,
   y nach vorn zum Nutzer, Ansicht von oben):** Umriss 68,58 × 80,01 mm
   (x −34,29…+34,29; y −45,72…+34,29), Ecken R 2 mm, Dicke 1,6 mm.
   Tastenmitten bei x, y ∈ {−19,05; 0; +19,05}. 4 Befestigungsbohrungen
-  M3 (3,2 mm) bei (±30,48; −41,91) und (±30,48; +30,48). Grove-Buchse an
-  der Hinterkante, Mitte bei x = +14,29, Oeffnung nach hinten, Bauhoehe
-  5,2 mm unter der Platine (Sockel: 1,8 mm). Debug-Pads (nicht
-  bestueckt) bei x = +20,32…+30,48, y = −30,48.
+  M3 (3,2 mm) bei (±30,48; −41,91) und (±30,48; +30,48). Zwei
+  Grove-Buchsen an der Hinterkante, Oeffnung nach hinten: J1 (Port A,
+  I²C) Mitte bei x = +6,35, J3 (Port B, LED) bei x = +19,685; Bauhoehe
+  5,2 mm unter der Platine (Sockel: 1,8 mm). LED-Ausschnitte 3,4 × 3,0 mm
+  bei (Tastenmitte + 5,08 in y). Debug-Pads (nicht bestueckt) bei
+  x = +20,32…+30,48, y = −30,48.
 - Erzeugt per Skript (`hardware/keypad-pcb/build.sh`: Schaltplan,
   Platine, ERC/DRC, eigene Lagepruefung, Fertigungsdaten in
   `production/`).
@@ -130,7 +168,7 @@ verschraubt.
 |---|---|---|---|
 | Platine, bestueckt | Mindestmenge (2–5) | JLCPCB o. ae. | offen; grobe Schaetzung 30–50 € inkl. Versand, ungeprueft |
 | Gateron G Pro 3.0 Yellow, 3-polig, vorgeschmiert (36 St.) | 1 Packung | Amazon.de B0C7TLR51Y (Haendler kutethy) | 22,04 € |
-| Seeed Grove Universal 4 Pin Kabel, fixierend, 20 cm (5er) | 1 Packung | Amazon.de B01CNZ9RJO | 9,74 € |
+| Seeed Grove Universal 4 Pin Kabel, fixierend, 20 cm (5er) | 1 Packung (2 Kabel gebraucht: Port A und Port B) | Amazon.de B01CNZ9RJO | 9,74 € |
 | Hot-Swap-Sockel (nur falls JLCPCB nicht bestueckt) | 10 | Keycapsss, Kailh, lagernd | 1,90 €/10 St. |
 | Keycaps | 9 | Nutzer fertigt selbst | — |
 | Gewindeeinsaetze M3, M3-Schrauben | — | vorhanden | — |
@@ -174,6 +212,11 @@ vorgesehen.
   nichts; ein Tastendruck dauert real ≥ ~50 ms, Frame-Zeiten liegen
   darunter — so geht kein Tipp verloren (Anti-Ziel). Das gilt auch bei
   Display aus, weil `uiTick` dann weiterlaeuft.
+- **LEDs:** 9 SK6812 (GRB, 800 kHz) an G1 (Port B, aeusserer Kontakt).
+  Falls beim ersten Test nichts leuchtet: G2 probieren (eine Konstante).
+  LED-Index → Taste: 1, 2, 3, 6, 5, 4, 7, 8, 9. Gesamthelligkeit so
+  begrenzt, dass alle 9 zusammen hoechstens ca. 120 mA ziehen. Ohne
+  Keypad (kein ACK vom MCP23017) werden keine LED-Daten gesendet.
 - **Pure, nativ testbare Logik** in `lib/keypad/`:
   - Entprellung: Zustandsbitmaske + Zeitstempel → stabile Bitmaske
     (Aenderung erst nach ~20 ms Stabilitaet).
@@ -200,6 +243,32 @@ vorgesehen.
 Bestaetigungspiep beim Belegen ertoent unabhaengig von der Buzzer-
 Einstellung (die gilt nur fuer den Perioden-Tick).
 
+### LEDs und Tastenfarbe
+
+Vom Nutzer gewaehlt: Belegung anzeigen, Rueckmeldung geben, **Farbe pro
+Taste am Geraet waehlbar**. Die Ausgestaltung darunter ist ein Vorschlag
+von Claude und wird vor dem Firmware-Start mit dem Nutzer bestaetigt.
+
+| Zustand | LED |
+|---|---|
+| Taste frei | aus |
+| Taste belegt | leuchtet gedimmt in ihrer Farbe |
+| Taste des gerade angezeigten Accounts | leuchtet hell in ihrer Farbe |
+| Taste wird gehalten (300 ms … 1 s) | pulsiert |
+| Display gedimmt / aus | LEDs gedimmt / aus (folgen dem Display-Timeout) |
+| Menue, Info, Setup, kein Keypad | aus |
+
+- **Farbe waehlen:** direkt nach dem Belegen (Meldung „Taste 5: GitHub")
+  erscheint ein Farbring; Drehen wechselt die Farbe (12 Farbtoene plus
+  Weiss), die LED der Taste zeigt sie sofort; Klick aufs Display
+  uebernimmt, 5 s ohne Eingabe uebernimmt ebenfalls. Farbe spaeter
+  aendern: Taste erneut lang druecken (belegt denselben Account neu und
+  oeffnet den Farbring).
+- **Vorgabe** fuer eine neu belegte Taste: Weiss; wird eine belegte Taste
+  neu belegt, startet der Farbring bei ihrer bisherigen Farbe.
+- **Speichern:** Farbindex pro Taste in `Preferences` (Keys
+  `kcol1`…`kcol9`), zusammen mit der Belegung.
+
 ### Belegung speichern
 
 - Pro Taste in `Preferences` (Namespace `2fadial`, Keys `key1`…`key9`):
@@ -216,7 +285,10 @@ Einstellung (die gilt nur fuer den Perioden-Tick).
   einmal, Wrap von `millis()`), Belegungs-Aufloesung (Secret-Match nach
   Umbenennung, Name-Match nach neuem Secret, kein Match → frei, leere
   Namen matchen nie, Reihenfolgeaenderung der Liste).
-- Am Dial: Hot-Plug, Tipp waehrend Slide-Animation, Wecken per Taste.
+- Native: Farbzuordnung (LED-Index ↔ Taste), Helligkeitsbegrenzung,
+  LED-Zustand je Taste aus Belegung/aktuellem Account/Halten/Display.
+- Am Dial: Hot-Plug, Tipp waehrend Slide-Animation, Wecken per Taste,
+  LEDs (richtige Taste, Farbe, Dimmen mit dem Display).
 
 ## Offen fuer den Umsetzer
 

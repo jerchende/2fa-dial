@@ -173,6 +173,41 @@ Neue Zustaende im anonymen Namespace: `bool keypadPresent`, `uint32_t lastProbeM
 - [ ] **Step 7: Am Geraet pruefen (Nutzer, mit der gelieferten Platine; bis dahin bleibt dieser Schritt offen):** ohne Keypad identisches Verhalten; Hot-Plug innerhalb ~2 s erkannt; Kurzdruck springt; leere Taste zeigt Toast; Halten zeigt Raster + Bogen, Loslassen vor 1 s springt; Halten ≥ 1 s belegt mit Doppelpiep; Belegung ueberlebt Reboot; Tipp waehrend Slide-Animation kommt an; Druck bei Display aus weckt und springt; in Menue/Info/Setup passiert nichts; Abziehen waehrend Halten belegt nichts.
 - [ ] **Step 8:** Commit `feat: jump to accounts via keypad shortcuts`.
 
+### Task 5b: Tasten-LEDs
+
+Vor der Umsetzung: Spec-Abschnitt „LEDs und Tastenfarbe" (Vorschlag) vom Nutzer bestaetigen lassen.
+
+**Files:**
+- Create: `lib/keypad/key_leds.h`, `lib/keypad/key_leds.cpp` (pure), `test/test_key_leds/test_key_leds.cpp`, `src/keypad_leds.h`, `src/keypad_leds.cpp` (Treiber)
+- Modify: `src/ui.cpp`, `platformio.ini` (nur `env:m5dial`: LED-Bibliothek)
+
+**Interfaces:**
+- Consumes: `KeyBinding bindings[9]`, `resolveBinding` (Task 3), `overlayKey`, `keypadPresent`, Display-Zustand (Task 5).
+- Produces:
+  ```cpp
+  struct Rgb { uint8_t r, g, b; };
+  enum class LedState : uint8_t { Off, Dim, Bright, Pulse };
+  constexpr uint8_t kLedChain[9] = {1, 2, 3, 6, 5, 4, 7, 8, 9};   // LED-Index -> Taste
+  constexpr uint8_t kColorCount = 13;                              // 0 = Weiss, 1..12 = Farbtoene in 30°-Schritten
+  Rgb paletteColor(uint8_t index);                                 // index >= kColorCount -> Weiss
+  Rgb ledColor(LedState s, Rgb base, uint32_t nowMs);              // Off 0 %, Dim 25 %, Bright 100 %, Pulse Dreieck 20..100 %, Periode 600 ms
+  void limitCurrent(Rgb byKey[9], uint16_t maxMilliamp);           // 12 mA je voll ausgesteuertem Kanal; skaliert alle gleichmaessig
+  void toChain(const Rgb byKey[9], Rgb chain[9]);                  // chain[i] = byKey[kLedChain[i] - 1]
+  // Treiber (src/keypad_leds.*):
+  void keypadLedsBegin();                    // 9 SK6812, GRB, 800 kHz, Daten an GPIO 1 (Port B aussen)
+  void keypadLedsShow(const Rgb byKey[9]);   // limitCurrent(…, 120), toChain, senden
+  ```
+
+- [ ] **Step 1: Tests schreiben** (`test_key_leds.cpp`): `test_palette_white_and_wrap` (`paletteColor(0)` und `paletteColor(13)` = {255,255,255}; `paletteColor(1)` = {255,0,0}; `paletteColor(5)` = {0,255,0}; `paletteColor(9)` = {0,0,255}); `test_state_levels` (Off → {0,0,0}; Dim von {200,100,0} → {50,25,0}; Bright unveraendert); `test_pulse_range_and_period` (Minimum 20 %, Maximum 100 %, Wert bei t und t+600 gleich, auch ueber den `millis()`-Ueberlauf bei 0xFFFFFF00); `test_limit_scales_only_when_needed` (9× {255,255,255} bei 120 mA → Summe der Kanalstroeme <= 120 mA und alle Tasten gleich; 1× {255,0,0} bleibt unveraendert); `test_chain_order` (`byKey[5]` (Taste 6) landet in `chain[3]`).
+- [ ] **Step 2:** `pio test -e native -f test_key_leds` → FAIL (Symbole fehlen).
+- [ ] **Step 3:** Implementieren in `key_leds.{h,cpp}`; `pio test -e native` → PASS.
+- [ ] **Step 4: Treiber.** LED-Bibliothek fuer ESP32-S3/Arduino waehlen (Adafruit NeoPixel `NEO_GRB + NEO_KHZ800`; aktuelle API vorher per Context7 pruefen) und in `platformio.ini` eintragen. Leuchtet beim Geraetetest nichts, GPIO 2 probieren (eine Konstante).
+- [ ] **Step 5: UI.** Zustand je Taste: frei → Off; belegt → Dim; aufgeloester Account == `accountIndex` → Bright; `overlayKey == n` → Pulse; Menue/Info/Setup, kein Keypad oder Display aus → alles Off; Display gedimmt → alle Werte halbiert. Farbe je Taste `uint8_t keyColor[9]` aus `uiPrefs` (`kcol1`…`kcol9`, Vorgabe 0). `keypadLedsShow` nur bei Aenderung und waehrend Pulse (alle 30 ms).
+- [ ] **Step 6: Farbring.** Nach `Assign(n)`: Modus „Farbe waehlen" fuer Taste n: Drehen aendert `keyColor[n-1]` (0…12, umlaufend), LED zeigt die Farbe hell, Display zeigt Ring mit Farbfeld und „Taste n"; Klick oder 5 s ohne Eingabe speichert (`uiPrefs.putUChar`) und kehrt zurueck. Der Encoder muss in dieser Schleife gelesen werden (Projekt-Notiz: zaehlt nur waehrend `Encoder.read()`).
+- [ ] **Step 7:** `pio run -e m5dial` → `SUCCESS`; `pio test -e native` → PASS.
+- [ ] **Step 8: Am Geraet pruefen (Nutzer, gelieferte Platine):** richtige Taste leuchtet (Reihenfolge), Farben stimmen (Rot/Gruen nicht vertauscht), Farbring speichert ueber Reboot, LEDs folgen dem Display-Timeout, ohne Port-B-Kabel bleiben die LEDs dunkel.
+- [ ] **Step 9:** Commit `feat: light keypad keys in per-key colours`.
+
 ### Task 6: Platine (KiCad)
 
 **Files:**
@@ -181,7 +216,7 @@ Neue Zustaende im anonymen Namespace: `bool keypadPresent`, `uint32_t lastProbeM
 Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kicad-cli` liegt dann unter `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 
 - [ ] **Step 1:** Bauteile aus der Lagerbibliothek des Fertigers (JLCPCB) waehlen und Bestand pruefen: MCP23017 (SOIC-28 o. ae.), 3,3-V-LDO XC6206P332MR (SOT-23), 2× 1 µF Keramik, 100 nF, 2× 4,7 kΩ, Hot-Swap-Sockel CPG151101S11, Grove-Buchse HY2.0-4P. Nicht bestueckbare Teile handloetbar auslegen und in der Spec-Tabelle als Nachruestteil fuehren.
-- [x] **Step 2:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm, A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9, Grove-Pinfolge am Dial-Port A pruefen (GND, 5V, SDA G13, SCL G15), Testpunkte 5 V/3,3 V/GND/SDA/SCL, 4 Bohrungen M3. Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
+- [x] **Step 2:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm, A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9, Grove-Pinfolge laut Dial-Schaltplan (Position: GND, 5V, SDA G13, SCL G15; Port B: GND, 5V, G2, G1), 9 LEDs SK6812MINI-E mit Pegelwandler an zweiter Grove-Buchse (Spec „LEDs"), Testpunkte 5 V/3,3 V/GND/SDA/SCL, 4 Bohrungen M3, Abgleich aller Footprints mit der JLCPCB-Bibliothek (`gen_production.py`). Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
 - [x] **Step 3:** `kicad-cli pcb drc` → 0 Fehler, 0 unverbundene Netze; `kicad-cli sch erc` → 0 Fehler.
 - [ ] **Step 4:** Ansichten exportieren (`kicad-cli pcb export svg` bzw. `render`) und dem Nutzer zeigen; Nutzer prueft im KiCad-Viewer. Aenderungen einarbeiten.
 - [ ] **Step 5:** Fertigungsdaten exportieren: Gerber + Bohrdaten, BOM und Bestueckungsdatei (CPL/Pick-and-Place) im Format des Fertigers; Platinenmasse und Bohrpositionen als Parameter fuer Task 7 festhalten; Preis aus dem Konfigurator in die Spec-Tabelle eintragen. Bestellung loest der Nutzer aus.
@@ -195,7 +230,7 @@ Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kica
 Vor dem Modellieren den Skill `text-to-cad:cad` laden.
 
 - [ ] **Step 1: Masse beschaffen.** Vom Nutzer messen lassen (oder aus M5Stack-Doku K130 uebernehmen und vom Nutzer bestaetigen): Dial-Aussendurchmesser/-Kantenmass, Hoehe, Lage/Abmessung USB-C- und Grove-Buchse, Rueckseiten-Geometrie fuer die Klemmung. Masse oben im Modell als Parameter.
-- [ ] **Step 2: Modell.** Parameter: Tastenraster 19,05 mm; Switch-Ausschnitte 14,0 × 14,0 mm in 1,5 mm Platte; Dial-Halterung hinten, Neigung 25° (Parameter, 20–30°), werkzeuglos einclipsbar, Ring frei drehbar, Display-Klick frei (kein Material ueber/unter dem beweglichen Teil); Aussparung fuer USB-C; Kabelkanal fuer Grove nach innen; Aufnahme der Platine aus Task 6 unter der Switch-Platte (Platinenoberseite 5,0 mm unter Plattenoberseite, 4× M3); Boden mit 4× M3-Gewindeeinsatz-Bohrungen und 4 Mulden fuer Fuesse; die Fuesse als eigenes TPU-Druckteil (Presssitz in den Mulden, eigener Export). Zweiteilig plus Fuesse (Oberteil mit Platte und Halterung, Boden), druckbar ohne Stuetzen soweit moeglich.
+- [ ] **Step 2: Modell.** Parameter: Tastenraster 19,05 mm; Switch-Ausschnitte 14,0 × 14,0 mm in 1,5 mm Platte; Dial-Halterung hinten, Neigung 25° (Parameter, 20–30°), werkzeuglos einclipsbar, Ring frei drehbar, Display-Klick frei (kein Material ueber/unter dem beweglichen Teil); Aussparung fuer USB-C; Kabelkanal fuer zwei Grove-Kabel (Port A und Port B) nach innen, hinter der Platinen-Hinterkante mind. 12 mm Platz fuer die Stecker; Aufnahme der Platine aus Task 6 unter der Switch-Platte (Platinenoberseite 5,0 mm unter Plattenoberseite, 4× M3); Boden mit 4× M3-Gewindeeinsatz-Bohrungen und 4 Mulden fuer Fuesse; die Fuesse als eigenes TPU-Druckteil (Presssitz in den Mulden, eigener Export). Zweiteilig plus Fuesse (Oberteil mit Platte und Halterung, Boden), druckbar ohne Stuetzen soweit moeglich.
 - [ ] **Step 3:** Im CAD-Viewer zeigen (`cad_show`), Nutzer prueft Form/Proportionen; Anpassungen einarbeiten.
 - [ ] **Step 4:** STEP + 3MF exportieren; Commit `feat: add keypad dock enclosure model`.
 
