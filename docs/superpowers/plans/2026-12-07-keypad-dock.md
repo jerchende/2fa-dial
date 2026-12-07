@@ -18,7 +18,7 @@
 - Tests per Shell: `pio test -e native` aus `/Users/jerchen/coding/2fa-dial` (falls `pio` fehlt: `~/.platformio/penv/bin/pio`). Firmware-Build: `pio run -e m5dial`.
 - Branch: `feature/keypad-dock` (existiert, Spec ist committet).
 - Zeitkonstanten (Spec): Entprellung 20 ms, HoldStart ab 300 ms, Assign ab 1000 ms, Keypad-Probe alle 2000 ms.
-- Tastennummern 1–9 wie Telefon (oben links = 1); Bit `i` der Maske = Taste `i+1`; GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9.
+- Tastennummern 1–9 wie Telefon (oben links = 1); Bit `i` der Maske = Taste `i+1`; GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9 (GPA7/GPB7 sind beim MCP23017 nur Ausgang und bleiben frei).
 - MCP23017-Adresse `0x20`, I²C-Takt 400 kHz.
 - `Account`-Felder: `std::string issuer, label, secret; uint32_t period = 30; uint32_t digits = 6;`.
 - Ohne Keypad muss sich die Firmware exakt wie heute verhalten.
@@ -144,7 +144,7 @@
   bool keypadHwBegin();               // Ex_I2C starten, 0x20 proben, Register konfigurieren; false wenn kein ACK
   bool keypadHwRead(uint16_t& mask);  // gedrueckte Tasten, Bit i = Taste i+1 (Bits 0..8); false bei NACK
   ```
-  Umsetzung: `M5.Ex_I2C.begin()` (einmalig; M5Unified kennt die M5Dial-Port-A-Pins), dann per `writeRegister8(0x20, reg, val, 400000)`: IODIRA `0x00`=0xFF, IODIRB `0x01`=0xFF, IPOLA `0x02`=0xFF, IPOLB `0x03`=0xFF, GPPUA `0x0C`=0xFF, GPPUB `0x0D`=0xFF. Lesen: `readRegister(0x20, 0x12, buf, 2, 400000)` (GPIOA, GPIOB per Auto-Increment), `mask = (buf[0] | (buf[1] << 8)) & 0x01FF`.
+  Umsetzung: `M5.Ex_I2C.begin()` (einmalig; M5Unified kennt die M5Dial-Port-A-Pins), dann per `writeRegister8(0x20, reg, val, 400000)`: IODIRA `0x00`=0x7F, IODIRB `0x01`=0x7F, IPOLA `0x02`=0x7F, IPOLB `0x03`=0x7F, GPPUA `0x0C`=0x7F, GPPUB `0x0D`=0x7F (Bit 7 bleibt Ausgang: GPA7/GPB7 koennen nicht lesen). Lesen: `readRegister(0x20, 0x12, buf, 2, 400000)` (GPIOA, GPIOB per Auto-Increment), `mask = (buf[0] & 0x7F) | ((buf[1] & 0x03) << 7)`.
   Vorher pruefen, dass `M5.Ex_I2C` nach `M5Dial.begin(cfg, true, false)` nicht schon von einem externen RTC/IMU belegt ist (Spec); falls doch, im Commit-Text vermerken und denselben Bus mitnutzen.
 
 - [ ] **Step 1:** Treiber schreiben.
@@ -176,13 +176,13 @@ Neue Zustaende im anonymen Namespace: `bool keypadPresent`, `uint32_t lastProbeM
 ### Task 6: Platine (KiCad)
 
 **Files:**
-- Create: `hardware/keypad-pcb/` (KiCad-Projekt `keypad_pcb.kicad_pro/.kicad_sch/.kicad_pcb`, ggf. Generator-Skript), Fertigungsdaten `hardware/keypad-pcb/gerber/`
+- Create: `hardware/keypad-pcb/` (KiCad-Projekt `keypad_pcb.kicad_pro/.kicad_sch/.kicad_pcb`, ggf. Generator-Skript), Fertigungsdaten `hardware/keypad-pcb/production/`
 
 Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kicad-cli` liegt dann unter `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 
-- [ ] **Step 1:** Bauteile aus der Lagerbibliothek des Fertigers (JLCPCB) waehlen und Bestand pruefen: MCP23017 (SOIC-28 o. ae.), 3,3-V-LDO (z. B. AMS1117-3.3 SOT-223), Kondensatoren laut LDO-Datenblatt, 100 nF, 2× 4,7 kΩ, Hot-Swap-Sockel CPG151101S11, Grove-Buchse HY2.0-4P. Nicht bestueckbare Teile handloetbar auslegen und in der Spec-Tabelle als Nachruestteil fuehren.
-- [ ] **Step 2:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm, A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9, Grove-Pinfolge am Dial-Port A pruefen (GND, 5V, SDA G13, SCL G15), Testpunkte 5 V/3,3 V/GND/SDA/SCL, 4 Bohrungen M3. Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
-- [ ] **Step 3:** `kicad-cli pcb drc` → 0 Fehler, 0 unverbundene Netze; `kicad-cli sch erc` → 0 Fehler.
+- [ ] **Step 1:** Bauteile aus der Lagerbibliothek des Fertigers (JLCPCB) waehlen und Bestand pruefen: MCP23017 (SOIC-28 o. ae.), 3,3-V-LDO XC6206P332MR (SOT-23), 2× 1 µF Keramik, 100 nF, 2× 4,7 kΩ, Hot-Swap-Sockel CPG151101S11, Grove-Buchse HY2.0-4P. Nicht bestueckbare Teile handloetbar auslegen und in der Spec-Tabelle als Nachruestteil fuehren.
+- [x] **Step 2:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm, A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9, Grove-Pinfolge am Dial-Port A pruefen (GND, 5V, SDA G13, SCL G15), Testpunkte 5 V/3,3 V/GND/SDA/SCL, 4 Bohrungen M3. Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
+- [x] **Step 3:** `kicad-cli pcb drc` → 0 Fehler, 0 unverbundene Netze; `kicad-cli sch erc` → 0 Fehler.
 - [ ] **Step 4:** Ansichten exportieren (`kicad-cli pcb export svg` bzw. `render`) und dem Nutzer zeigen; Nutzer prueft im KiCad-Viewer. Aenderungen einarbeiten.
 - [ ] **Step 5:** Fertigungsdaten exportieren: Gerber + Bohrdaten, BOM und Bestueckungsdatei (CPL/Pick-and-Place) im Format des Fertigers; Platinenmasse und Bohrpositionen als Parameter fuer Task 7 festhalten; Preis aus dem Konfigurator in die Spec-Tabelle eintragen. Bestellung loest der Nutzer aus.
 - [ ] **Step 6:** Commit `feat: add keypad pcb design`.
@@ -204,5 +204,5 @@ Vor dem Modellieren den Skill `text-to-cad:cad` laden.
 **Files:**
 - Modify: `README.md` (Features, Usage, Hardware, Roadmap/Projektstruktur)
 
-- [ ] **Step 1:** README ergaenzen: Abschnitt „Keypad dock (optional)" mit Stueckliste, Platine (Grove 5 V → 3,3-V-LDO → MCP23017 VDD; SDA G13, SCL G15; GPA0–7 = Tasten 1–8, GPB0 = Taste 9, je gegen GND; Adresse 0x20), Bedienung (Kurzdruck/Halten/Belegen), Verweis auf `hardware/keypad-dock/`; `lib/keypad` in Projektstruktur.
+- [ ] **Step 1:** README ergaenzen: Abschnitt „Keypad dock (optional)" mit Stueckliste, Platine (Grove 5 V → 3,3-V-LDO → MCP23017 VDD; SDA G13, SCL G15; GPA0–6 = Tasten 1–7, GPB0–1 = Tasten 8–9, je gegen GND; Adresse 0x20), Bedienung (Kurzdruck/Halten/Belegen), Verweis auf `hardware/keypad-dock/`; `lib/keypad` in Projektstruktur.
 - [ ] **Step 2:** Commit `docs: document keypad dock in readme`.

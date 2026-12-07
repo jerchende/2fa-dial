@@ -68,9 +68,10 @@ verschraubt.
 
 - 2 Lagen, traegt alles: 9 MX-Positionen im Raster 19,05 mm mit
   Kailh-Hot-Swap-Sockeln (CPG151101S11), MCP23017 (SMD, z. B. SOIC-28),
-  3,3-V-LDO (SMD, z. B. AMS1117-3.3 SOT-223) mit Ein- und
-  Ausgangskondensator laut Datenblatt, 2× 4,7 kΩ Pull-ups (SDA/SCL auf
-  3,3 V), 100 nF am MCP23017, Grove-Buchse HY2.0-4P.
+  3,3-V-LDO XC6206P332MR (SOT-23) mit je 1 µF Keramik an Ein- und
+  Ausgang, 2× 4,7 kΩ Pull-ups (SDA/SCL auf 3,3 V), 100 nF am MCP23017,
+  Grove-Buchse HY2.0-4P. Alle Bauteile sitzen auf der **Unterseite**
+  (einseitige Bestueckung); die Switches stecken von oben.
 - **Bestueckung durch den Fertiger** (z. B. JLCPCB): Bauteile werden aus
   dessen Lagerbibliothek gewaehlt; Lagerbestand vor der Bestellung pruefen.
   Was der Fertiger nicht bestuecken kann (evtl. Sockel oder Grove-Buchse),
@@ -80,7 +81,10 @@ verschraubt.
   oeffentlichen Katalogspiegel):
   - MCP23017-E/SO, SOIC-28 breit: C47023 (Extended, ~2800 Stueck,
     ca. 1,87 $); Ausweichtyp MCP23017T-E/SS, SSOP-28: C558584.
-  - AMS1117-3.3, SOT-223: C6186 (Basic).
+  - XC6206P332MR-G, SOT-23: C5446 (Basic). Ersetzt den zuerst geplanten
+    AMS1117, der am Ausgang einen Tantal-Kondensator braucht; der XC6206
+    ist mit 1 µF Keramik stabil.
+  - 1 µF 0603: C15849, 100 nF 0603: C14663, 4,7 kΩ 0603: C23162 (Basic).
   - Grove-Buchse HY2.0-4P, SMD liegend: C7429571 (ZX-HY2.0-4PWT);
     bedrahtet stehend: C7429580 (ZX-HY2.0-4PZZ).
   - Hot-Swap-Sockel Kailh CPG151101S11-1: C5184526 (Extended, laut
@@ -92,8 +96,10 @@ verschraubt.
   M5Unified-Pintabelle. Achtung: Seeed-Grove nennt Gelb SCL und Weiss
   SDA; die Buchse der Platine folgt der M5-Belegung, das Kabel ist 1:1.
 - **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang
-  (GPA0–GPA7 = Tasten 1–8, GPB0 = Taste 9), anderer Kontakt an GND, interne
-  Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
+  (GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9), anderer Kontakt an
+  GND, interne Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
+  GPA7 und GPB7 bleiben frei: sie sind beim MCP23017 laut Datenblatt
+  (Rev. D) nur als Ausgang nutzbar.
 - **Versorgung:** Grove liefert nur 5 V. Bei 5 V Versorgung laege die
   I²C-High-Schwelle des MCP23017 bei 0,7 × VDD = 3,5 V — die 3,3-V-Pegel
   des ESP32 reichen dann nicht sicher. Deshalb 5 V → LDO → VDD.
@@ -103,7 +109,17 @@ verschraubt.
   rechts = 9 (aus Nutzersicht). *(Entscheidung Claude.)*
 - Testpunkte/Stiftleiste fuer 5 V, 3,3 V, GND, SDA, SCL (Fehlersuche).
   *(Entscheidung Claude.)*
-- 4 Befestigungsbohrungen M3.
+- **Masse (Stand Rev. 1, Ursprung = Mitte von Taste 5, x nach rechts,
+  y nach vorn zum Nutzer, Ansicht von oben):** Umriss 68,58 × 80,01 mm
+  (x −34,29…+34,29; y −45,72…+34,29), Ecken R 2 mm, Dicke 1,6 mm.
+  Tastenmitten bei x, y ∈ {−19,05; 0; +19,05}. 4 Befestigungsbohrungen
+  M3 (3,2 mm) bei (±30,48; −41,91) und (±30,48; +30,48). Grove-Buchse an
+  der Hinterkante, Mitte bei x = +14,29, Oeffnung nach hinten, Bauhoehe
+  5,2 mm unter der Platine (Sockel: 1,8 mm). Debug-Pads (nicht
+  bestueckt) bei x = +20,32…+30,48, y = −30,48.
+- Erzeugt per Skript (`hardware/keypad-pcb/build.sh`: Schaltplan,
+  Platine, ERC/DRC, eigene Lagepruefung, Fertigungsdaten in
+  `production/`).
 - DRC/ERC per `kicad-cli` muessen fehlerfrei sein; der Nutzer prueft die
   Platine, bevor bestellt wird. Die Firmware wird an der gelieferten
   Platine getestet.
@@ -146,8 +162,9 @@ vorgesehen.
 - **Bus:** `Wire1` auf G13/G15, 400 kHz (Fallback 100 kHz). Vorher pruefen,
   dass M5Unified Port A nicht schon selbst belegt (ggf. dessen
   Ex-I²C-Instanz nutzen).
-- **Init:** alle 16 Pins als Eingang, Pull-ups an (GPPU), Polaritaet
-  invertiert (IPOL), damit gedrueckt = 1.
+- **Init:** GPA0–6 und GPB0–6 als Eingang, Pull-ups an (GPPU), Polaritaet
+  invertiert (IPOL), damit gedrueckt = 1 (Registerwert jeweils `0x7F`;
+  GPA7/GPB7 sind nur Ausgang und bleiben unbenutzt).
 - **Erkennung:** Probe (`endTransmission` mit ACK) beim Boot und, solange
   kein Keypad da ist, alle ~2 s. Kein Keypad → keine Keypad-Logik. Fehlende
   ACKs im Betrieb → Keypad gilt als abgezogen, laufender Halte-Vorgang wird
