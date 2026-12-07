@@ -128,9 +128,12 @@ verschraubt.
 - **LED-Reihenfolge** in der Datenkette (Index 0…8): Tasten
   1, 2, 3, 6, 5, 4, 7, 8, 9 (Schlangenlinie, kurze Leiterbahnen).
 - **Strom:** je LED bis ca. 36 mA bei vollem Weiss, alle 9 zusammen ca.
-  0,33 A. Die 5 V der Grove-Ports erzeugt im Dial ein Aufwaertswandler
-  (SY7088); eine Stromgrenze ist nicht dokumentiert. Die Firmware
-  begrenzt deshalb die Helligkeit (siehe unten).
+  0,33 A. Der Dial haengt beim Nutzer dauerhaft am Netzteil (USB), der
+  Akkubetrieb spielt keine Rolle. Die 5 V der Grove-Ports erzeugt im Dial
+  ein Aufwaertswandler (SY7088); eine Stromgrenze ist nicht dokumentiert.
+  Die Firmware begrenzt die Helligkeit deshalb vorsichtig (siehe unten);
+  der Wert ist eine Konstante und kann nach dem ersten Test angehoben
+  werden.
 - **Keine Matrix:** jede Taste an einen eigenen MCP23017-Eingang
   (GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9), anderer Kontakt an
   GND, interne Pull-ups des MCP23017. Keine Dioden, kein Ghosting.
