@@ -207,6 +207,33 @@ Kurzfassung der Entscheidungen des Nutzers:
 - Die Passpruefung im Modell (Platine mit Bauteilen als STEP aus KiCad)
   entscheidet, ob die Platine unveraendert bestellt wird.
 
+**Ergebnis der Passpruefung (2026-12-09): Platine Rev. 2 passt
+unveraendert.** `check_fit.py` im Gehaeuseprojekt laeuft ohne Fehler und
+ohne uebersprungene Pruefung; die Gesamtpruefung hat die Lage der Platine
+im Modell zusaetzlich gegen `keypad_pcb.kicad_pcb` verglichen:
+
+- Umriss und die vier Bohrungen deckungsgleich (Abweichung 0,00 mm);
+  Tastenraster, J1/J3 (Oeffnung zur Hinterkante, zum Dial hin), U1 und
+  die Hot-Swap-Sockel stimmen mit den Footprints ueberein; nicht
+  gespiegelt.
+- Unter der gesamten Platine sind mindestens 3,0 mm frei (ausser an den
+  vier Pfosten); das deckt alle Bauteile der Unterseite ab, auch die im
+  Modell nicht einzeln nachgebildeten (LEDs, Kondensatoren, Regler).
+- Grove-Stecker an J1/J3 steckbar, 1,9 mm Luft zum Gehaeuse; die Kabel
+  laufen durch den Sockelraum hinter den Dial.
+- Engste Stelle: Senkungswand am hinteren Pfosten neben J3 1,1 mm
+  (nicht tragend). Eine Aenderung an der Platine ist dafuer nicht noetig.
+- Verschraubung: 4 × M3 × 10 (ISO 7380) von unten in Gewindeeinsaetze
+  der Tastenplatte, 3–4 mm Gewinde im Einsatz.
+
+Bedingung fuer die Bestellung: **Platinendicke 1,6 mm** (Standard). Das
+Gehaeuse stapelt Pfosten → Platine → Dom der Tastenplatte.
+
+Am echten Teil noch zu messen, betrifft aber nur die Druckteile, nicht
+die Platine: Lage der Grove-Buchsen am Dial und Ueberstand der Stecker,
+Aussendurchmesser der Gewindeeinsaetze, Hoehe der Tastenkappen,
+USB-Stecker.
+
 ## Firmware (nur Dial)
 
 - **Bus:** `Wire1` auf G13/G15, 400 kHz (Fallback 100 kHz). Vorher pruefen,

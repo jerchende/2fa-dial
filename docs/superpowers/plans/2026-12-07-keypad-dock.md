@@ -226,8 +226,8 @@ Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kica
 
 Ausgelagert nach `~/coding/cad-playground` (Entscheidung Nutzer 2026-12-09). Design: `docs/superpowers/specs/2026-12-09-m5dial-keypad-dock-design.md` dort; der Umsetzungsplan entsteht dort nach Freigabe des Designs. In diesem Repo bleibt nur:
 
-- [ ] **Step 1:** Platine mit Bauteilen als STEP exportieren (`kicad-cli pcb export step hardware/keypad-pcb/keypad_pcb.kicad_pcb`) und dem Gehaeusemodell als Phantomkoerper bereitstellen.
-- [ ] **Step 2:** Ergebnis der Passpruefung (`check_fit.py` im Gehaeuseprojekt) hier in der Spec vermerken; erst danach bestellt der Nutzer die Platine.
+- [x] **Step 1:** Platine mit Bauteilen als STEP exportieren (`kicad-cli pcb export step hardware/keypad-pcb/keypad_pcb.kicad_pcb`) und dem Gehaeusemodell als Phantomkoerper bereitstellen. — Umgesetzt als Abgleich: Umriss und Bohrungen aus dem STEP-Export gegen die Parameter des Gehaeuses geprueft (Abweichung 0,00); die Bauteile sind dort parametrische Phantomkoerper, in der Gesamtpruefung gegen die Footprints der `.kicad_pcb` verglichen.
+- [x] **Step 2:** Ergebnis der Passpruefung (`check_fit.py` im Gehaeuseprojekt) hier in der Spec vermerken; erst danach bestellt der Nutzer die Platine. — 2026-12-09: Rev. 2 passt unveraendert, Bestellung in 1,6 mm Dicke (Spec, Abschnitt „Gehaeuse").
 
 ### Task 8: Doku
 
