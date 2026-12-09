@@ -285,8 +285,9 @@ Einstellung (die gilt nur fuer den Perioden-Tick).
 ### LEDs und Tastenfarbe
 
 Vom Nutzer gewaehlt: Belegung anzeigen, Rueckmeldung geben, **Farbe pro
-Taste am Geraet waehlbar**. Die Ausgestaltung darunter ist ein Vorschlag
-von Claude und wird vor dem Firmware-Start mit dem Nutzer bestaetigt.
+Taste am Geraet waehlbar**. Die Ausgestaltung darunter hat der Nutzer am
+2026-12-09 bestaetigt, mit der Ergaenzung: die Farbe kommt zuerst **aus
+dem Aegis-Icon, sonst aus dem Namen**; der Farbring ueberschreibt sie.
 
 | Zustand | LED |
 |---|---|
@@ -297,16 +298,42 @@ von Claude und wird vor dem Firmware-Start mit dem Nutzer bestaetigt.
 | Display gedimmt / aus | LEDs gedimmt / aus (folgen dem Display-Timeout) |
 | Menue, Info, Setup, kein Keypad | aus |
 
-- **Farbe waehlen:** direkt nach dem Belegen (Meldung „Taste 5: GitHub")
-  erscheint ein Farbring; Drehen wechselt die Farbe (12 Farbtoene plus
-  Weiss), die LED der Taste zeigt sie sofort; Klick aufs Display
-  uebernimmt, 5 s ohne Eingabe uebernimmt ebenfalls. Farbe spaeter
-  aendern: Taste erneut lang druecken (belegt denselben Account neu und
-  oeffnet den Farbring).
-- **Vorgabe** fuer eine neu belegte Taste: Weiss; wird eine belegte Taste
-  neu belegt, startet der Farbring bei ihrer bisherigen Farbe.
-- **Speichern:** Farbindex pro Taste in `Preferences` (Keys
-  `kcol1`…`kcol9`), zusammen mit der Belegung.
+- **Palette:** Index 0 = Weiss, 1…12 = Farbtoene in 30°-Schritten
+  (1 = Rot 0°, 5 = Gruen 120°, 9 = Blau 240°). Browser und Firmware
+  benutzen dieselbe Zuordnung.
+- **Farbe des Accounts (automatisch):**
+  - *Aus dem Aegis-Icon.* Aegis speichert keine Farbe je Eintrag, aber
+    ein Icon (`icon`, Base64, `icon_mime`). Die Import-Seite
+    entschluesselt den Export ohnehin im Browser; dort wird das Icon auf
+    eine kleine Zeichenflaeche gemalt und sein vorherrschender Farbton
+    bestimmt: gezaehlt werden Pixel mit Alpha ≥ 128, Saettigung ≥ 0,25
+    und Helligkeit ≥ 0,2 (HSV), jeweils im naechsten 30°-Farbton,
+    gewichtet mit Saettigung × Helligkeit; der staerkste Farbton gewinnt.
+    Sind weniger als 5 % der deckenden Pixel farbig (graues oder
+    schwarz-weisses Icon) oder gibt es kein Icon, gilt „keine Farbe".
+    Zum Dial geht nur die Zahl 1…12 als zusaetzlicher Parameter
+    `color=` der otpauth-URI; das Icon verlaesst den Browser nicht.
+  - *Sonst aus dem Namen.* Hat der Account keine Icon-Farbe, berechnet
+    die Firmware einen festen Farbton aus dem Issuer (ohne
+    Gross-/Kleinschreibung; ist er leer, aus dem Label): FNV-1a-Hash
+    modulo 12. Das gilt auch fuer von Hand eingegebene URIs und fuer
+    Accounts, die vor dieser Funktion importiert wurden.
+  - Die Icon-Farbe wird mit dem Account gespeichert (`color` in
+    `accounts.json`, 0 = keine). Ein Import ohne `color` loescht eine
+    vorhandene Icon-Farbe nicht. *(Entscheidung Claude.)*
+- **Farbe der Taste:** automatisch die Farbe des belegten Accounts,
+  solange der Nutzer sie nicht ueberschreibt.
+- **Farbe ueberschreiben:** direkt nach dem Belegen (Meldung „Taste 5:
+  GitHub") erscheint ein Farbring; Drehen wechselt durch „Auto", Weiss
+  und die 12 Farbtoene, die LED der Taste zeigt die Farbe sofort; Klick
+  aufs Display uebernimmt, 5 s ohne Eingabe uebernimmt ebenfalls. Der
+  Ring startet bei der bisherigen Einstellung der Taste; wird die Taste
+  mit einem anderen Account belegt als zuvor, startet er bei „Auto".
+  Farbe spaeter aendern: Taste erneut lang druecken (belegt denselben
+  Account neu und oeffnet den Farbring). *(„Auto" als Ringposition:
+  Entscheidung Claude, damit man von einer eigenen Farbe zurueckkommt.)*
+- **Speichern:** Einstellung pro Taste in `Preferences` (Keys
+  `kcol1`…`kcol9`): 255 = Auto (Vorgabe), 0…12 = fest gewaehlt.
 
 ### Belegung speichern
 
@@ -325,7 +352,15 @@ von Claude und wird vor dem Firmware-Start mit dem Nutzer bestaetigt.
   Umbenennung, Name-Match nach neuem Secret, kein Match → frei, leere
   Namen matchen nie, Reihenfolgeaenderung der Liste).
 - Native: Farbzuordnung (LED-Index ↔ Taste), Helligkeitsbegrenzung,
-  LED-Zustand je Taste aus Belegung/aktuellem Account/Halten/Display.
+  LED-Zustand je Taste aus Belegung/aktuellem Account/Halten/Display;
+  Farbe aus dem Namen (stabil, unabhaengig von Gross-/Kleinschreibung),
+  wirksame Tastenfarbe (Ueberschreibung vor Icon-Farbe vor Namensfarbe);
+  `color=` im URI-Parser; Merge behaelt die Icon-Farbe.
+- Node (`node --test web/test/*.test.js`): Farbton aus Pixeln (Rot, Gruen,
+  Blau, Orange, Grau → keine, transparente Pixel zaehlen nicht, Mehrheit
+  gewinnt, weisses Logo auf farbigem Grund), `color=` in der URI.
+- Im Browser (Import-Seite mit einem Export, der Icons enthaelt): Farben
+  plausibel, Import ohne Icons funktioniert unveraendert.
 - Am Dial: Hot-Plug, Tipp waehrend Slide-Animation, Wecken per Taste,
   LEDs (richtige Taste, Farbe, Dimmen mit dem Display).
 
