@@ -1,5 +1,6 @@
 #include "keypad_hw.h"
 #include <M5Dial.h>
+#include "expander_config.h"
 
 namespace {
 
@@ -10,11 +11,11 @@ constexpr uint32_t FREQ = 400000;
 // A/B registers, sequential addressing). Nothing here changes IOCON.
 constexpr uint8_t IODIRA = 0x00, IODIRB = 0x01;
 constexpr uint8_t IPOLA  = 0x02, IPOLB  = 0x03;
-constexpr uint8_t GPPUA  = 0x0C, GPPUB  = 0x0D;
+constexpr uint8_t GPPUA  = 0x0C, GPPUB  = 0x0D;  // GPPUA..GPIOB = 0x0C..0x13
 constexpr uint8_t GPIOA  = 0x12;
 
 // Bit 7 of each port stays output: GPA7/GPB7 cannot be read on the MCP23017.
-constexpr uint8_t INPUTS = 0x7F;
+constexpr uint8_t INPUTS = kExpanderInputs;
 
 bool busStarted = false;
 
@@ -43,11 +44,16 @@ bool keypadHwBegin() {
         && writeReg(GPPUB, INPUTS);
 }
 
-bool keypadHwRead(uint16_t& mask) {
-    // One transaction: GPIOA then GPIOB via the auto-incrementing address
-    // pointer (sequential operation, IOCON.BANK = 0, SEQOP = 0 by default).
-    uint8_t buf[2] = {0, 0};
-    if (!M5.Ex_I2C.readRegister(ADDR, GPIOA, buf, 2, FREQ)) return false;
-    mask = static_cast<uint16_t>((buf[0] & 0x7F) | ((buf[1] & 0x03) << 7));
-    return true;
+KeypadRead keypadHwRead(uint16_t& mask) {
+    // One transaction: 0x0C..0x13 via the auto-incrementing address pointer
+    // (sequential operation, IOCON.BANK = 0, SEQOP = 0 by default):
+    // GPPUA, GPPUB, INTFA, INTFB, INTCAPA, INTCAPB, GPIOA, GPIOB.
+    // The pull-up registers double as a check that the configuration
+    // survived: a silent power-on reset leaves them at 0.
+    uint8_t buf[8] = {};
+    if (!M5.Ex_I2C.readRegister(ADDR, GPPUA, buf, sizeof(buf), FREQ))
+        return KeypadRead::Nack;
+    if (expanderConfigLost(buf[0], buf[1])) return KeypadRead::NeedsReconfig;
+    mask = static_cast<uint16_t>((buf[6] & 0x7F) | ((buf[7] & 0x03) << 7));
+    return KeypadRead::Ok;
 }

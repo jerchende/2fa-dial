@@ -60,6 +60,7 @@ bool keyAcctDirty = true;            // Cache neu fuellen (Binding/Keypad/Accoun
 size_t keyAcctCount = 0;             // Accountzahl beim letzten Fuellen
 Mode ledPrevMode = Mode::Carousel;
 bool ledSentValid = false;           // ledSent enthaelt den zuletzt gesendeten Frame
+bool ledDriverUsed = false;          // je ein LED-Frame gesendet (Pin 1 initialisiert)
 Rgb ledSent[9];
 uint32_t ledLastMs = 0;
 int colorRingKey = 0;                // 0 = Farbring zu
@@ -154,6 +155,28 @@ void showToast(const std::string& l1, const std::string& l2, uint32_t now) {
     toastActive = true;
 }
 
+// Verwirft laufende Eingaben: ein gehaltener Druck wird nicht belegt, das
+// Raster schliesst.
+void resetKeyInput() {
+    keyDeb = KeyDebouncer();   // sonst bliebe eine gedrueckte Taste "aktiv"
+    keyTracker.reset();
+    pendingKeys.clear();
+    overlayKey = 0;
+}
+
+// Keypad weg (NACK oder Neukonfiguration fehlgeschlagen). Kabel B kann die
+// LEDs ueber das gemeinsame 5-V-Netz weiter speisen: einmal alles dunkel senden.
+void keypadLost(uint32_t now) {
+    keypadPresent = false;
+    lastProbeMs = now;
+    resetKeyInput();
+    if (ledDriverUsed) {       // Pin nur anfassen, wenn je Daten gesendet wurden
+        Rgb off[9] = {};
+        keypadLedsShow(off);
+    }
+    ledSentValid = false;      // ohne Keypad keine LED-Daten
+}
+
 // Liest das Keypad und legt Ereignisse in pendingKeys ab. Ohne Keypad wird
 // alle KEYPAD_PROBE_MS nach einem gesucht (keypadHwBegin konfiguriert den
 // Expander neu, ein wieder eingestecktes Keypad ist also gleich nutzbar).
@@ -171,15 +194,18 @@ void keypadSample(uint32_t now) {
         return;
     }
     uint16_t mask = 0;
-    if (!keypadHwRead(mask)) {
-        keypadPresent = false;
-        lastProbeMs = now;
-        keyDeb = KeyDebouncer();   // sonst bliebe eine gedrueckte Taste "aktiv"
-        keyTracker.reset();
-        pendingKeys.clear();
-        overlayKey = 0;
-        ledSentValid = false;      // ohne Keypad keine LED-Daten
-        return;
+    switch (keypadHwRead(mask)) {
+        case KeypadRead::Ok:
+            break;
+        case KeypadRead::NeedsReconfig:
+            // Stiller Reset des Expanders (GPPU/IPOL weg): neu konfigurieren,
+            // Eingaben wie beim Abziehen verwerfen (keine Phantom-Belegung).
+            resetKeyInput();
+            if (!keypadHwBegin()) keypadLost(now);
+            return;
+        case KeypadRead::Nack:
+            keypadLost(now);
+            return;
     }
     KeyEvent ev = keyTracker.update(keyDeb.update(mask, now), now);
     if (ev.type != KeyEventType::None) pendingKeys.push_back(ev);
@@ -489,6 +515,7 @@ void updateKeyLeds(const std::vector<Account>& accounts, bool timeValid, uint32_
                   colors[k].b != ledSent[k].b;
     if (!changed) return;
     keypadLedsShow(colors);
+    ledDriverUsed = true;
     for (int k = 0; k < 9; k++) ledSent[k] = colors[k];
     ledSentValid = true;
     ledLastMs = now;
