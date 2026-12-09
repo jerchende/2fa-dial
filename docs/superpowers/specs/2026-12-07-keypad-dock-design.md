@@ -176,7 +176,7 @@ verschraubt.
 | Platine, bestueckt | 5 | JLCPCB, bestellt 2026-12-09 | 90,08 € (Waren 59,09 € nach 9,19 € Gutschein, Versand 12,41 €, Steuer 18,58 € per IOSS) |
 | Gateron G Pro 3.0 Yellow, 3-polig, vorgeschmiert (36 St.) | 1 Packung | Amazon.de B0C7TLR51Y (Haendler kutethy) | 22,04 € |
 | Seeed Grove Universal 4 Pin Kabel, fixierend, 20 cm (5er) | 1 Packung (2 Kabel gebraucht: Port A und Port B) | Amazon.de B01CNZ9RJO | 9,74 € |
-| Keycaps | 9 | Nutzer fertigt selbst | — |
+| Keycaps DSA 1U blank, „transparent, schwarz" (rauchig-dunkel, matt), FOLODA, 20 St. | 1 Packung (9 gebraucht) | Amazon.de B0CKQPSK9C, bestellt 2026-12-09; Nutzer bedruckt selbst (UV-Drucker) | 13,99 € |
 | Gewindeeinsaetze M3, M3-Schrauben | — | vorhanden | — |
 | Fuesse aus TPU | 4 | Nutzer druckt selbst (Teil des Gehaeusemodells) | — |
 
@@ -399,6 +399,10 @@ Nach Risiko geordnet.
 4. LED-Zustand folgt der UI: freie Taste aus, belegte gedimmt, angezeigte
    hell, gehaltene pulsiert weich. Mit dem Display gedimmt bzw. aus; aus in
    Menue, Info und Setup. Nur Kabel A ziehen: LEDs werden dunkel.
+   Mit den dunklen Kappen pruefen, ob belegte Tasten (25 %) und der
+   gedimmte Zustand (halbiert) noch erkennbar sind; sonst die
+   Helligkeitsstufen in `lib/keypad/key_leds` anheben (Strombegrenzung
+   120 mA beachten).
 5. Tipp-Zuverlaessigkeit: sehr kurze Tipper (~50 ms) waehrend der
    Slide-Animation und genau beim Sekunden-Neuzeichnen springen alle.
    Maximalen Abstand zwischen `keypadSample`-Aufrufen temporaer loggen:
