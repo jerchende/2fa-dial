@@ -249,12 +249,12 @@ Spec-Abschnitt „LEDs und Tastenfarbe" ist vom Nutzer bestaetigt (2026-12-09): 
 
 Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kicad-cli` liegt dann unter `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 
-- [ ] **Step 1:** Bauteile aus der Lagerbibliothek des Fertigers (JLCPCB) waehlen und Bestand pruefen: MCP23017 (SOIC-28 o. ae.), 3,3-V-LDO XC6206P332MR (SOT-23), 2× 1 µF Keramik, 100 nF, 2× 4,7 kΩ, Hot-Swap-Sockel CPG151101S11, Grove-Buchse HY2.0-4P. Nicht bestueckbare Teile handloetbar auslegen und in der Spec-Tabelle als Nachruestteil fuehren.
+- [x] **Step 1:** Bauteile aus der Lagerbibliothek des Fertigers (JLCPCB) waehlen und Bestand pruefen: MCP23017 (SOIC-28 o. ae.), 3,3-V-LDO XC6206P332MR (SOT-23), 2× 1 µF Keramik, 100 nF, 2× 4,7 kΩ, Hot-Swap-Sockel CPG151101S11, Grove-Buchse HY2.0-4P. Nicht bestueckbare Teile handloetbar auslegen und in der Spec-Tabelle als Nachruestteil fuehren. — 2026-12-09: alle Teile lagernd und bestueckbar; Sockel auf CPG151101S11-16 (C41430893) gewechselt.
 - [x] **Step 2:** Schaltung und Layout laut Spec-Abschnitt „Platine": 9 MX-Positionen im Raster 19,05 mm, A0–A2 und alle Tasten-Gegenkontakte an GND, RESET an 3,3 V, GPA0–GPA6 = Tasten 1–7, GPB0–GPB1 = Tasten 8–9, Grove-Pinfolge laut Dial-Schaltplan (Position: GND, 5V, SDA G13, SCL G15; Port B: GND, 5V, G2, G1), 9 LEDs SK6812MINI-E mit Pegelwandler an zweiter Grove-Buchse (Spec „LEDs"), Testpunkte 5 V/3,3 V/GND/SDA/SCL, 4 Bohrungen M3, Abgleich aller Footprints mit der JLCPCB-Bibliothek (`gen_production.py`). Leiterbahnen >= 0,25 mm, Versorgung >= 0,5 mm, GND-Flaeche.
 - [x] **Step 3:** `kicad-cli pcb drc` → 0 Fehler, 0 unverbundene Netze; `kicad-cli sch erc` → 0 Fehler.
-- [ ] **Step 4:** Ansichten exportieren (`kicad-cli pcb export svg` bzw. `render`) und dem Nutzer zeigen; Nutzer prueft im KiCad-Viewer. Aenderungen einarbeiten.
-- [ ] **Step 5:** Fertigungsdaten exportieren: Gerber + Bohrdaten, BOM und Bestueckungsdatei (CPL/Pick-and-Place) im Format des Fertigers; Platinenmasse und Bohrpositionen als Parameter fuer Task 7 festhalten; Preis aus dem Konfigurator in die Spec-Tabelle eintragen. Bestellung loest der Nutzer aus.
-- [ ] **Step 6:** Commit `feat: add keypad pcb design`.
+- [x] **Step 4:** Ansichten exportieren (`kicad-cli pcb export svg` bzw. `render`) und dem Nutzer zeigen; Nutzer prueft im KiCad-Viewer. Aenderungen einarbeiten. — Geprueft in der Platzierungsvorschau von JLCPCB (2026-12-09), keine Aenderungen.
+- [x] **Step 5:** Fertigungsdaten exportieren: Gerber + Bohrdaten, BOM und Bestueckungsdatei (CPL/Pick-and-Place) im Format des Fertigers; Platinenmasse und Bohrpositionen als Parameter fuer Task 7 festhalten; Preis aus dem Konfigurator in die Spec-Tabelle eintragen. Bestellung loest der Nutzer aus. — Bestellt am 2026-12-09 bei JLCPCB, siehe Spec „Beschaffung".
+- [x] **Step 6:** Commit `feat: add keypad pcb design`.
 
 ### Task 7: Gehaeuse (build123d)
 

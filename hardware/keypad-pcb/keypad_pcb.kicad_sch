@@ -3999,7 +3999,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 215.9 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4098,7 +4098,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 243.84 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4197,7 +4197,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 271.78 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4296,7 +4296,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 215.9 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -4395,7 +4395,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -4494,7 +4494,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 271.78 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -4593,7 +4593,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 215.9 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4692,7 +4692,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 243.84 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4791,7 +4791,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 271.78 91.44 0)
 			(hide yes)
 			(show_name no)

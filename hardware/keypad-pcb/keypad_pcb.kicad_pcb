@@ -1278,7 +1278,7 @@
 		(layer "B.Cu")
 		(uuid "09cf9dc4-2945-4a94-8927-9aa4512b133a")
 		(at 118.745 115.57 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW9"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -1328,7 +1328,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -1466,7 +1466,7 @@
 		(layer "B.Cu")
 		(uuid "0f53017e-b93b-4f47-8da0-cf02b2d7a253")
 		(at 99.695 115.57 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW8"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -1516,7 +1516,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -2214,7 +2214,7 @@
 		(layer "B.Cu")
 		(uuid "27211261-7b1c-4a87-ad4d-c1dba3718b85")
 		(at 80.645 96.52 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW4"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -2264,7 +2264,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -3801,7 +3801,7 @@
 		(layer "B.Cu")
 		(uuid "4f6ea425-925d-4d19-aec5-6c1a424ae083")
 		(at 118.745 77.47 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW3"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -3851,7 +3851,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -5388,7 +5388,7 @@
 		(layer "B.Cu")
 		(uuid "7cf17c7b-23e1-49c6-8c57-8a3f856c7f03")
 		(at 80.645 77.47 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW1"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -5438,7 +5438,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -8032,7 +8032,7 @@
 		(layer "B.Cu")
 		(uuid "a5c42c41-061e-41e5-98d7-0f3a1936498f")
 		(at 80.645 115.57 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW7"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -8082,7 +8082,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -9033,7 +9033,7 @@
 		(layer "B.Cu")
 		(uuid "c98c318a-c3f3-4e74-811f-1b0bdb007f4f")
 		(at 99.695 77.47 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW2"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -9083,7 +9083,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -10301,7 +10301,7 @@
 		(layer "B.Cu")
 		(uuid "e3a48d14-91ad-4690-9a3f-a05c447557c4")
 		(at 118.745 96.52 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW6"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -10351,7 +10351,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -10489,7 +10489,7 @@
 		(layer "B.Cu")
 		(uuid "e4fd5dc9-3929-46b8-a659-63bc1a8c07a7")
 		(at 99.695 96.52 180)
-		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C5184526). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
+		(descr "Kailh CPG151101S11 hot-swap socket for MX switches (LCSC C41430893). Origin at the socket centre. Place on the bottom side; the switch plugs in from the top.")
 		(property "Reference" "SW5"
 			(at 0 4.4 0)
 			(layer "B.SilkS")
@@ -10539,7 +10539,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C5184526"
+		(property "LCSC" "C41430893"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

@@ -93,10 +93,14 @@ verschraubt.
   - 1 µF 0603: C15849, 100 nF 0603: C14663, 4,7 kΩ 0603: C23162 (Basic).
   - Grove-Buchse HY2.0-4P, SMD liegend: C7429571 (ZX-HY2.0-4PWT);
     bedrahtet stehend: C7429580 (ZX-HY2.0-4PZZ).
-  - Hot-Swap-Sockel Kailh CPG151101S11-1: C5184526 (Extended, laut
-    Katalogseite bestueckbar, nur „Standard"-PCBA; **Bestand und Preis
-    nicht ermittelbar**). Falls nicht lieferbar: Sockel von Keycapsss
-    selbst aufloeten.
+  - Hot-Swap-Sockel Kailh CPG151101S11-16: C41430893 (Extended, nur
+    „Standard"-PCBA). Zuerst geplant war CPG151101S11-1 (C5184526); der
+    war bei der Bestellung am 2026-12-09 nicht lagernd. Die -16 hat in
+    der JLCPCB-Bibliothek dieselbe Geometrie (Loetflaechen-Mitten
+    ±6,725/±1,27 mm, Zapfen 3,0 mm bei ±3,175/±1,27 mm, gleicher
+    Bezugspunkt), `cpl.csv` bleibt unveraendert (`gen_production.py`
+    bestaetigt). Was die Endung beim Hersteller bedeutet, ist nicht
+    geklaert.
   - LED SK6812MINI-E: C5149201 (Extended, nur „Standard"-PCBA; Bestand
     nicht ermittelbar). Pegelwandler SN74AHCT1G125DBVR, SOT-23-5: C7484
     (Extended). 10 µF 0805: C15850 (Basic).
@@ -169,13 +173,22 @@ verschraubt.
 
 | Teil | Menge | Quelle | Preis |
 |---|---|---|---|
-| Platine, bestueckt | Mindestmenge (2–5) | JLCPCB o. ae. | offen; grobe Schaetzung 30–50 € inkl. Versand, ungeprueft |
+| Platine, bestueckt | 5 | JLCPCB, bestellt 2026-12-09 | 90,08 € (Waren 59,09 € nach 9,19 € Gutschein, Versand 12,41 €, Steuer 18,58 € per IOSS) |
 | Gateron G Pro 3.0 Yellow, 3-polig, vorgeschmiert (36 St.) | 1 Packung | Amazon.de B0C7TLR51Y (Haendler kutethy) | 22,04 € |
 | Seeed Grove Universal 4 Pin Kabel, fixierend, 20 cm (5er) | 1 Packung (2 Kabel gebraucht: Port A und Port B) | Amazon.de B01CNZ9RJO | 9,74 € |
-| Hot-Swap-Sockel (nur falls JLCPCB nicht bestueckt) | 10 | Keycapsss, Kailh, lagernd | 1,90 €/10 St. |
 | Keycaps | 9 | Nutzer fertigt selbst | — |
 | Gewindeeinsaetze M3, M3-Schrauben | — | vorhanden | — |
 | Fuesse aus TPU | 4 | Nutzer druckt selbst (Teil des Gehaeusemodells) | — |
+
+**Bestellung (2026-12-09, JLCPCB):** 5 Platinen, 2 Lagen, 1,6 mm, gruen,
+Oberflaeche OSP; „Standard"-PCBA, Unterseite, alle 10 Positionen
+(40 Bauteile je Platine) vom Fertiger bestueckt, auch Sockel und LEDs.
+Die LEDs (MSL 5) werden vor dem Loeten getrocknet („Baking", geschaetzt
+7,94 $, wird nach der Pruefung abgerechnet). Option „Teileplatzierung
+bestaetigen" gewaehlt; die Platzierungsvorschau wurde vor der Bestellung
+gegen die Platinendaten geprueft (Pin 1 von U1/U2/U3, GND-Ecke der LEDs,
+Grove-Buchsen, Sockel) — die Drehwinkel in `cpl.csv` stimmen. Erwartetes
+Versanddatum laut Warenkorb: 2026-12-16.
 
 Der Nutzer wollte urspruenglich G Pro 2.0 Yellow; das verlinkte Angebot
 ist die Version 3.0 (gleiche MX-Bauform, 3-polig: sitzt nur in der

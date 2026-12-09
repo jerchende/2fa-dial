@@ -75,7 +75,7 @@ part("J2", "Connector_Generic", "Conn_01x05", "Debug (not fitted)",
      at=(45.72, 104.14), dnp=True)
 for i in range(9):
     part("SW%d" % (i + 1), "Switch", "SW_Push", "MX hot-swap socket",
-         "keypad:SW_Kailh_HotSwap_MX", {"1": "KEY%d" % (i + 1), "2": "GND"}, "C5184526",
+         "keypad:SW_Kailh_HotSwap_MX", {"1": "KEY%d" % (i + 1), "2": "GND"}, "C41430893",
          at=(215.9 + 27.94 * (i % 3), 50.8 + 20.32 * (i // 3)))
 for i in range(4):
     part("H%d" % (i + 1), "Mechanical", "MountingHole", "M3",
