@@ -224,15 +224,10 @@ Voraussetzung: Nutzer hat KiCad installiert (`brew install --cask kicad`); `kica
 
 ### Task 7: Gehaeuse (build123d)
 
-**Files:**
-- Create: `hardware/keypad-dock/keypad_dock.py` (Modell), Exporte `hardware/keypad-dock/keypad_dock.step`, `…/keypad_dock_top.3mf`, `…/keypad_dock_bottom.3mf`
+Ausgelagert nach `~/coding/cad-playground` (Entscheidung Nutzer 2026-12-09). Design: `docs/superpowers/specs/2026-12-09-m5dial-keypad-dock-design.md` dort; der Umsetzungsplan entsteht dort nach Freigabe des Designs. In diesem Repo bleibt nur:
 
-Vor dem Modellieren den Skill `text-to-cad:cad` laden.
-
-- [ ] **Step 1: Masse beschaffen.** Vom Nutzer messen lassen (oder aus M5Stack-Doku K130 uebernehmen und vom Nutzer bestaetigen): Dial-Aussendurchmesser/-Kantenmass, Hoehe, Lage/Abmessung USB-C- und Grove-Buchse, Rueckseiten-Geometrie fuer die Klemmung. Masse oben im Modell als Parameter.
-- [ ] **Step 2: Modell.** Parameter: Tastenraster 19,05 mm; Switch-Ausschnitte 14,0 × 14,0 mm in 1,5 mm Platte; Dial-Halterung hinten, Neigung 25° (Parameter, 20–30°), werkzeuglos einclipsbar, Ring frei drehbar, Display-Klick frei (kein Material ueber/unter dem beweglichen Teil); Aussparung fuer USB-C; Kabelkanal fuer zwei Grove-Kabel (Port A und Port B) nach innen, hinter der Platinen-Hinterkante mind. 12 mm Platz fuer die Stecker; Aufnahme der Platine aus Task 6 unter der Switch-Platte (Platinenoberseite 5,0 mm unter Plattenoberseite, 4× M3); Boden mit 4× M3-Gewindeeinsatz-Bohrungen und 4 Mulden fuer Fuesse; die Fuesse als eigenes TPU-Druckteil (Presssitz in den Mulden, eigener Export). Zweiteilig plus Fuesse (Oberteil mit Platte und Halterung, Boden), druckbar ohne Stuetzen soweit moeglich.
-- [ ] **Step 3:** Im CAD-Viewer zeigen (`cad_show`), Nutzer prueft Form/Proportionen; Anpassungen einarbeiten.
-- [ ] **Step 4:** STEP + 3MF exportieren; Commit `feat: add keypad dock enclosure model`.
+- [ ] **Step 1:** Platine mit Bauteilen als STEP exportieren (`kicad-cli pcb export step hardware/keypad-pcb/keypad_pcb.kicad_pcb`) und dem Gehaeusemodell als Phantomkoerper bereitstellen.
+- [ ] **Step 2:** Ergebnis der Passpruefung (`check_fit.py` im Gehaeuseprojekt) hier in der Spec vermerken; erst danach bestellt der Nutzer die Platine.
 
 ### Task 8: Doku
 

@@ -186,17 +186,26 @@ vorgesehen.
 
 ### Gehaeuse
 
-- 3D-gedruckt, als parametrisches build123d-Modell im Repo
-  (`hardware/keypad-dock/`), exportiert als STEP + 3MF.
-- Tastenraster 19,05 mm, integrierte Switch-Platte 1,5 mm mit 14,0 mm
-  Quadratausschnitten; Platine darunter verschraubt (Abstand Platten-
-  oberseite zu Platinenoberseite 5,0 mm, MX-Standard).
-- Dial sitzt hinten in einer Halterung, ca. 20–30° zum Nutzer geneigt,
-  **werkzeuglos einclipsbar und entnehmbar**. Drehring und Display-Klick
-  bleiben voll bedienbar; USB-C bleibt durch eine Aussparung erreichbar,
-  das Grove-Kabel verlaeuft innen.
-- Boden verschraubt (Gewindeeinsaetze M3); 4 Fuesse als eigenes
-  TPU-Druckteil, in Mulden im Boden gesteckt.
+Geplant am 2026-12-09, **vor** der Platinenbestellung. Das Modell liegt
+nicht in diesem Repo, sondern in `~/coding/cad-playground`
+(`cad/m5dial-keypad-dock/`); massgeblich ist dort
+`docs/superpowers/specs/2026-12-09-m5dial-keypad-dock-design.md`.
+Kurzfassung der Entscheidungen des Nutzers:
+
+- Dial-Aufnahme = Kopf des vorhandenen Staenders (`cad/m5dial-desk-stand/`
+  v1.2: Frontplatte mit Bohrung, Original-Haltering, Schnappdeckel),
+  20° aus der Senkrechten. Das ersetzt die frueher vorgesehene
+  werkzeuglose Clip-Halterung.
+- Tastenfeld ca. 6° zum Nutzer geneigt, davor.
+- Die Grove-Stecker am Dial zeigen nach hinten; die Kabel laufen von den
+  Buchsen an der Platinen-Hinterkante durch einen Kanal im Sockel in die
+  Kammer hinter dem Dial. USB-C wird wie im Staender von unten gesteckt.
+- Aufbau (Vorschlag Claude): Wanne mit Boden und Kopf als ein Druckteil,
+  eingelegte Tastenplatte (1,5 mm, Ausschnitte 14,0 mm, Platten-Oberseite
+  5,0 mm ueber der Platine), 4 × M3 von unten durch Boden, Pfosten und
+  Platine in Gewindeeinsaetze der Platte; Fuesse aus TPU.
+- Die Passpruefung im Modell (Platine mit Bauteilen als STEP aus KiCad)
+  entscheidet, ob die Platine unveraendert bestellt wird.
 
 ## Firmware (nur Dial)
 
