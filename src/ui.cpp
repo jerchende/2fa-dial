@@ -183,6 +183,7 @@ void slideTo(const std::vector<Account>& accounts, int from, int to, int dir) {
                           from, (int)accounts.size(), off);
         drawAccountScreen(accounts[to], rt.ok ? rt.code : "FEHLER", secsT,
                           to, (int)accounts.size(), off - dir * 240);
+        keypadSample(millis());  // Abtastintervall = nur die Push-Dauer
         canvas.pushSprite(0, 0);
         // Encoder waehrend der Animation abtasten: die Lib zaehlt nur beim
         // read() (Pins 40/41 bekommen keinen Interrupt, Polling-Fallback).
@@ -239,6 +240,7 @@ void openKeyGrid(int key, const std::vector<Account>& accounts) {
     for (int i = 0; i < 9; i++)
         gridIdx[i] = bindings[i].empty() ? -1 : resolveBinding(bindings[i], accounts);
     overlayKey = key;
+    toastActive = false;  // Raster hat Vorrang vor einer laufenden Meldung
     lastDrawn.clear();
 }
 
