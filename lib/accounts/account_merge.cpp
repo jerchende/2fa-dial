@@ -19,6 +19,11 @@ bool sameFields(const Account& a, const Account& b) {
            a.secret == b.secret && a.period == b.period && a.digits == b.digits;
 }
 
+// Farbe 0 im Import bedeutet "unbekannt" und zaehlt nicht.
+bool sameColor(const Account& inc, const Account& ex) {
+    return inc.color == 0 || inc.color == ex.color;
+}
+
 }  // namespace
 
 MergeStats mergeAccounts(std::vector<Account>& existing,
@@ -34,10 +39,12 @@ MergeStats mergeAccounts(std::vector<Account>& existing,
         if (!hit) {
             existing.push_back(inc);
             s.added++;
-        } else if (sameFields(*hit, inc)) {
+        } else if (sameFields(*hit, inc) && sameColor(inc, *hit)) {
             s.unchanged++;
         } else {
+            const uint8_t keep = (inc.color == 0) ? hit->color : inc.color;
             *hit = inc;
+            hit->color = keep;
             s.updated++;
         }
     }

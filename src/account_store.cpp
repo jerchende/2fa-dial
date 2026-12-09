@@ -20,6 +20,8 @@ bool storeLoad(std::vector<Account>& out) {
         a.secret = o["secret"] | "";
         a.period = o["period"] | 30;
         a.digits = o["digits"] | 6;
+        int c = o["color"] | 0;
+        a.color = (c >= 1 && c <= 12) ? (uint8_t)c : 0;
         if (!a.secret.empty()) out.push_back(a);
     }
     return true;
@@ -35,6 +37,7 @@ bool storeSave(const std::vector<Account>& list) {
         o["secret"] = a.secret;
         o["period"] = a.period;
         o["digits"] = a.digits;
+        o["color"] = a.color;
     }
     File f = LittleFS.open(ACCOUNTS_PATH, "w");
     if (!f) return false;

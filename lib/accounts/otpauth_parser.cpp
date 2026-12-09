@@ -55,6 +55,11 @@ bool parseOtpauthUri(const std::string& uri, Account& out) {
         else if (k == "issuer") a.issuer = v;
         else if (k == "period") a.period = atoi(v.c_str());
         else if (k == "digits") a.digits = atoi(v.c_str());
+        else if (k == "color") {
+            char* end = nullptr;
+            long c = strtol(v.c_str(), &end, 10);
+            a.color = (!v.empty() && *end == '\0' && c >= 1 && c <= 12) ? (uint8_t)c : 0;
+        }
         else if (k == "algorithm" && v != "SHA1") return false;
     }
     std::vector<uint8_t> tmp;

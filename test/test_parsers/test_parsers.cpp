@@ -52,11 +52,30 @@ void test_otpauth_matches_browser_generated_uri() {
     TEST_ASSERT_EQUAL(6, (int)a.digits);
 }
 
+static int colorOf(const char* extra) {
+    Account a;
+    std::string uri = "otpauth://totp/x?secret=JBSWY3DPEHPK3PXP";
+    uri += extra;
+    TEST_ASSERT_TRUE(parseOtpauthUri(uri, a));
+    return (int)a.color;
+}
+
+void test_color_param() {
+    TEST_ASSERT_EQUAL(5, colorOf("&color=5"));
+    TEST_ASSERT_EQUAL(12, colorOf("&color=12"));
+    TEST_ASSERT_EQUAL(0, colorOf("&color=13"));
+    TEST_ASSERT_EQUAL(0, colorOf("&color=0"));
+    TEST_ASSERT_EQUAL(0, colorOf("&color=abc"));
+    TEST_ASSERT_EQUAL(0, colorOf("&color=-1"));
+    TEST_ASSERT_EQUAL(0, colorOf(""));
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_otpauth_full_uri);
     RUN_TEST(test_otpauth_minimal_uri_defaults);
     RUN_TEST(test_otpauth_rejects);
     RUN_TEST(test_otpauth_matches_browser_generated_uri);
+    RUN_TEST(test_color_param);
     return UNITY_END();
 }

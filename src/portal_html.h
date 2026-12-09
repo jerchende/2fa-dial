@@ -695,9 +695,79 @@ function aesGcmDecrypt(sjcl, keyBytes, nonce, ciphertext, tag) {
   return hexToBytes(sjcl.codec.hex.fromBits(ptBits));
 }
 
-function buildOtpauthUris(entries) {
+// Palette: Index 0 = keine Farbe, 1..12 = Farbton (i - 1) * 30 Grad.
+// rgba: RGBA je Pixel. Alpha < 128 zaehlt nicht; farbig ist, was Saettigung
+// >= 0.25 und Helligkeit >= 0.2 (HSV) hat, gewichtet mit Saettigung * Helligkeit.
+function paletteIndexFromPixels(rgba) {
+  const weights = new Array(12).fill(0);
+  let opaque = 0;
+  let coloured = 0;
+  for (let i = 0; i + 3 < rgba.length; i += 4) {
+    if (rgba[i + 3] < 128) continue;
+    opaque++;
+    const r = rgba[i] / 255, g = rgba[i + 1] / 255, b = rgba[i + 2] / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const d = max - min;
+    const sat = max === 0 ? 0 : d / max;
+    if (sat < 0.25 || max < 0.2) continue;
+    let h;
+    if (max === r) h = 60 * (((g - b) / d + 6) % 6);
+    else if (max === g) h = 60 * ((b - r) / d + 2);
+    else h = 60 * ((r - g) / d + 4);
+    coloured++;
+    weights[Math.round(h / 30) % 12] += sat * max;
+  }
+  if (opaque === 0 || coloured < opaque * 0.05) return 0;
+  let best = 0;
+  for (let k = 1; k < 12; k++) if (weights[k] > weights[best]) best = k;
+  return 1 + best;
+}
+
+const ICON_LOAD_TIMEOUT_MS = 3000;
+
+// Nur Browser. Das Icon wird lokal auf ein 32x32-Canvas gemalt und nie
+// versendet; zurueck kommt nur die Palettenzahl. Loest immer auf (0 bei
+// fehlendem DOM/Icon, Dekodier- oder Ladefehler, Timeout), wirft nie.
+async function iconColorIndex(entry) {
+  try {
+    if (!entry || typeof entry.icon !== 'string' || !entry.icon) return 0;
+    if (typeof document === 'undefined' || typeof Image === 'undefined') return 0;
+    const mime = entry.icon_mime || 'image/jpeg';
+    const src = 'data:' + mime + ';base64,' + entry.icon;
+    const img = await new Promise((resolve) => {
+      const im = new Image();
+      const timer = setTimeout(() => { im.onload = im.onerror = null; resolve(null); },
+        ICON_LOAD_TIMEOUT_MS);
+      im.onload = () => { clearTimeout(timer); resolve(im); };
+      im.onerror = () => { clearTimeout(timer); resolve(null); };
+      im.src = src;
+    });
+    if (!img) return 0;
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = 32;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return 0;
+    ctx.drawImage(img, 0, 0, 32, 32);
+    let data;
+    try {
+      data = ctx.getImageData(0, 0, 32, 32).data;
+    } catch (e) {
+      return 0;
+    }
+    return paletteIndexFromPixels(data);
+  } catch (e) {
+    return 0;
+  }
+}
+
+// colors: optional, parallel zu entries (gleicher Index, auch fuer
+// ausgefilterte Eintraege); 1..12 haengt &color=N an.
+function buildOtpauthUris(entries, colors) {
   const uris = [];
-  for (const e of entries || []) {
+  const list = entries || [];
+  for (let idx = 0; idx < list.length; idx++) {
+    const e = list[idx];
     if (e.type !== 'totp') continue;
     const info = e.info || {};
     if ((info.algo || 'SHA1') !== 'SHA1') continue;
@@ -715,7 +785,10 @@ function buildOtpauthUris(entries) {
       period: String(info.period || 30),
     });
     if (issuer) q.set('issuer', issuer);
-    uris.push('otpauth://totp/' + path + '?' + q.toString());
+    let uri = 'otpauth://totp/' + path + '?' + q.toString();
+    const c = colors ? colors[idx] : 0;
+    if (Number.isInteger(c) && c >= 1 && c <= 12) uri += '&color=' + c;
+    uris.push(uri);
   }
   return uris;
 }
@@ -741,11 +814,14 @@ async function decryptAegisVault(vaultText, password, scryptFn, sjcl) {
     base64ToBytes(vault.db), hexToBytes(vault.header.params.tag));
 
   const content = JSON.parse(new TextDecoder().decode(contentBytes));
-  return buildOtpauthUris(content.entries);
+  const entries = content.entries || [];
+  const colors = [];
+  for (const e of entries) colors.push(await iconColorIndex(e));
+  return buildOtpauthUris(entries, colors);
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { decryptAegisVault, buildOtpauthUris };
+  module.exports = { decryptAegisVault, buildOtpauthUris, paletteIndexFromPixels, iconColorIndex };
 }
 if (typeof window !== 'undefined') {
   window.decryptAegisVault = decryptAegisVault;

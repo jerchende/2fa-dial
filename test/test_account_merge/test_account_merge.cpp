@@ -6,13 +6,14 @@ void tearDown() {}
 
 // "JBSWY3DPEHPK3PXP" dekodiert zu "Hello!\xde\xad\xbe\xef" -- gueltiges Base32.
 static Account mk(const char* issuer, const char* label, const char* secret,
-                  uint32_t period = 30, uint32_t digits = 6) {
+                  uint32_t period = 30, uint32_t digits = 6, uint8_t color = 0) {
     Account a;
     a.issuer = issuer;
     a.label = label;
     a.secret = secret;
     a.period = period;
     a.digits = digits;
+    a.color = color;
     return a;
 }
 
@@ -102,6 +103,32 @@ void test_gemischter_batch_zaehlt_korrekt() {
     TEST_ASSERT_EQUAL_INT(1, s.unchanged);
 }
 
+void test_merge_keeps_color_when_incoming_has_none() {
+    std::vector<Account> ex = {mk("GitHub", "max", "JBSWY3DPEHPK3PXP", 30, 6, 4)};
+    MergeStats s = mergeAccounts(ex, {mk("GitHub", "max", "JBSWY3DPEHPK3PXP")});
+    TEST_ASSERT_EQUAL_INT(1, s.unchanged);
+    TEST_ASSERT_EQUAL_INT(0, s.updated);
+    TEST_ASSERT_EQUAL_INT(4, ex[0].color);
+    s = mergeAccounts(ex, {mk("GitHub", "neu", "JBSWY3DPEHPK3PXP")});
+    TEST_ASSERT_EQUAL_INT(1, s.updated);
+    TEST_ASSERT_EQUAL_STRING("neu", ex[0].label.c_str());
+    TEST_ASSERT_EQUAL_INT(4, ex[0].color);
+}
+
+void test_merge_updates_color() {
+    std::vector<Account> ex = {mk("GitHub", "max", "JBSWY3DPEHPK3PXP", 30, 6, 4)};
+    MergeStats s = mergeAccounts(ex, {mk("GitHub", "max", "JBSWY3DPEHPK3PXP", 30, 6, 7)});
+    TEST_ASSERT_EQUAL_INT(1, s.updated);
+    TEST_ASSERT_EQUAL_INT(7, ex[0].color);
+}
+
+void test_new_account_carries_color() {
+    std::vector<Account> ex;
+    MergeStats s = mergeAccounts(ex, {mk("Mail", "max", "GEZDGNBVGY3TQOJQ", 30, 6, 3)});
+    TEST_ASSERT_EQUAL_INT(1, s.added);
+    TEST_ASSERT_EQUAL_INT(3, ex[0].color);
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_neues_secret_wird_angehaengt);
@@ -113,5 +140,8 @@ int main(int, char**) {
     RUN_TEST(test_duplikat_im_batch_wird_dedupliziert);
     RUN_TEST(test_bestandsduplikate_bleiben_unangetastet);
     RUN_TEST(test_gemischter_batch_zaehlt_korrekt);
+    RUN_TEST(test_merge_keeps_color_when_incoming_has_none);
+    RUN_TEST(test_merge_updates_color);
+    RUN_TEST(test_new_account_carries_color);
     return UNITY_END();
 }
