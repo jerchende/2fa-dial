@@ -9,6 +9,8 @@
 #include "press_tracker.h"
 #include "key_binding.h"
 #include "keypad_hw.h"
+#include "key_leds.h"
+#include "keypad_leds.h"
 
 namespace {
 
@@ -47,6 +49,22 @@ int gridIdx[9];                      // aufgeloeste Accounts, beim Oeffnen des R
 bool toastActive = false;
 std::string toastL1, toastL2;
 uint32_t toastUntilMs = 0;
+
+// --- Tasten-LEDs und Farbring ------------------------------------------
+constexpr uint32_t LED_PULSE_FRAME_MS = 30;       // Sendetakt waehrend Pulse
+constexpr uint32_t COLOR_RING_TIMEOUT_MS = 5000;  // ohne Eingabe: speichern + schliessen
+constexpr int COLOR_RING_POSITIONS = kColorCount + 1;  // Auto, Weiss, 12 Farbtoene
+uint8_t keyColor[9];                 // je Taste: 0..12 Palette oder kColorAuto
+int keyAcct[9];                      // aufgeloeste Accounts (-1 = frei), nur per Cache
+bool keyAcctDirty = true;            // Cache neu fuellen (Binding/Keypad/Accountliste)
+size_t keyAcctCount = 0;             // Accountzahl beim letzten Fuellen
+Mode ledPrevMode = Mode::Carousel;
+bool ledSentValid = false;           // ledSent enthaelt den zuletzt gesendeten Frame
+Rgb ledSent[9];
+uint32_t ledLastMs = 0;
+int colorRingKey = 0;                // 0 = Farbring zu
+int colorRingPos = 0;                // 0 = Auto, 1 = Weiss, 2..13 = Farbton 1..12
+uint32_t colorRingInputMs = 0;
 
 uint32_t grey() { return canvas.color888(0x9a, 0x9a, 0x9a); }
 
@@ -144,7 +162,12 @@ void keypadSample(uint32_t now) {
         if (now - lastProbeMs < KEYPAD_PROBE_MS) return;
         lastProbeMs = now;
         keypadPresent = keypadHwBegin();
-        if (keypadPresent) { keyDeb = KeyDebouncer(); keyTracker.reset(); }
+        if (keypadPresent) {
+            keyDeb = KeyDebouncer();
+            keyTracker.reset();
+            keyAcctDirty = true;   // Cache neu, naechster LED-Frame wird gesendet
+            ledSentValid = false;
+        }
         return;
     }
     uint16_t mask = 0;
@@ -155,6 +178,7 @@ void keypadSample(uint32_t now) {
         keyTracker.reset();
         pendingKeys.clear();
         overlayKey = 0;
+        ledSentValid = false;      // ohne Keypad keine LED-Daten
         return;
     }
     KeyEvent ev = keyTracker.update(keyDeb.update(mask, now), now);
@@ -244,18 +268,68 @@ void openKeyGrid(int key, const std::vector<Account>& accounts) {
     lastDrawn.clear();
 }
 
+uint8_t ringSetting(int pos) { return pos == 0 ? kColorAuto : (uint8_t)(pos - 1); }
+int ringPos(uint8_t setting) { return setting < kColorCount ? setting + 1 : 0; }
+
+// Speichert die Einstellung der Ring-Taste und schliesst den Farbring.
+void closeColorRing() {
+    if (colorRingKey == 0) return;
+    uiPrefs.putUChar(("kcol" + std::to_string(colorRingKey)).c_str(),
+                     keyColor[colorRingKey - 1]);
+    colorRingKey = 0;
+    lastDrawn.clear();
+}
+
+// Ring: 14 Segmente (Auto grau, Weiss, 12 Farbtoene), gewaehltes Segment
+// breiter; in der Mitte Taste, Issuer, Farbfeld und bei Auto der Zusatz "auto".
+void drawColorRing(const Account& a) {
+    char key[24];
+    snprintf(key, sizeof(key), "r:%d:%d", colorRingKey, colorRingPos);
+    if (lastDrawn == key) return;
+    lastDrawn = key;
+    canvas.fillSprite(TFT_BLACK);
+    constexpr int SEG = 360 / COLOR_RING_POSITIONS;  // 25 Grad, Rest bleibt Luecke
+    for (int p = 0; p < COLOR_RING_POSITIONS; p++) {
+        uint32_t col = p == 0 ? canvas.color888(0x55, 0x55, 0x55)
+                              : [&] { Rgb c = paletteColor((uint8_t)(p - 1));
+                                      return canvas.color888(c.r, c.g, c.b); }();
+        int a0 = (270 + p * 360 / COLOR_RING_POSITIONS) % 360;
+        int a1 = (270 + p * 360 / COLOR_RING_POSITIONS + SEG - 3) % 360;
+        canvas.fillArc(120, 120, 119, p == colorRingPos ? 100 : 110, a0, a1, col);
+    }
+    Rgb eff = paletteColor(effectiveColor(keyColor[colorRingKey - 1], a));
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString(("Taste " + std::to_string(colorRingKey)).c_str(), 120, 70);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.setTextColor(grey());
+    canvas.drawString((a.issuer.empty() ? a.label : a.issuer).substr(0, 18).c_str(), 120, 98);
+    canvas.fillRoundRect(90, 116, 60, 44, 10, canvas.color888(eff.r, eff.g, eff.b));
+    if (colorRingPos == 0) canvas.drawString("auto", 120, 178);
+    canvas.pushSprite(0, 0);
+}
+
 void assignKey(int key, const std::vector<Account>& accounts, uint32_t now) {
     const Account& a = accounts[accountIndex];
-    bindings[key - 1] = makeBinding(a);
+    // Farbe behalten nur, wenn die Taste vorher denselben Account hatte.
+    int before = bindings[key - 1].empty() ? -1 : resolveBinding(bindings[key - 1], accounts);
+    KeyBinding nb = makeBinding(a);
+    int after = resolveBinding(nb, accounts);
+    bindings[key - 1] = nb;
     uiPrefs.putString(("key" + std::to_string(key)).c_str(),
                       serializeBinding(bindings[key - 1]).c_str());
+    if (before < 0 || before != after) keyColor[key - 1] = kColorAuto;
+    keyAcctDirty = true;
     // Bestaetigung unabhaengig von buzzerOn
     M5Dial.Speaker.tone(3000, 40);
     delay(100);
     M5Dial.Speaker.tone(3000, 40);
     overlayKey = 0;
-    showToast("Taste " + std::to_string(key),
-              a.issuer.empty() ? a.label : a.issuer, now);
+    toastActive = false;
+    colorRingKey = key;               // Farbring ersetzt die Meldung "Taste n"
+    colorRingPos = ringPos(keyColor[key - 1]);
+    colorRingInputMs = now;
     lastDrawn.clear();
 }
 
@@ -263,6 +337,7 @@ void assignKey(int key, const std::vector<Account>& accounts, uint32_t now) {
 // und Accounts; sonst werden sie verworfen und ein offenes Raster geschlossen.
 void keypadProcess(const std::vector<Account>& accounts, bool timeValid, uint32_t now) {
     if (mode != Mode::Carousel || !timeValid || accounts.empty()) {
+        closeColorRing();
         if (overlayKey != 0) lastDrawn.clear();
         overlayKey = 0;
         toastActive = false;
@@ -273,6 +348,8 @@ void keypadProcess(const std::vector<Account>& accounts, bool timeValid, uint32_
     std::vector<KeyEvent> events;
     events.swap(pendingKeys);
     for (const KeyEvent& ev : events) {
+        // Tastenereignis bei offenem Farbring: speichern, schliessen, normal weiter.
+        if (colorRingKey != 0 && ev.type != KeyEventType::None) closeColorRing();
         switch (ev.type) {
             case KeyEventType::Tap: {
                 overlayKey = 0;
@@ -301,6 +378,10 @@ void keypadProcess(const std::vector<Account>& accounts, bool timeValid, uint32_
 }
 
 UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
+    if (colorRingKey != 0 && M5Dial.BtnA.wasPressed()) {  // Klick: speichern, zurueck
+        closeColorRing();
+        return UiAction::None;
+    }
     if (M5Dial.BtnA.wasPressed()) {
         mode = Mode::Menu; menuIndex = 0; lastDrawn.clear();
         overlayKey = 0; toastActive = false;
@@ -316,6 +397,17 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     }
     int d = encoderDelta();
     if (overlayKey != 0) d = 0;  // Drehen waehrend Halten: Account soll stabil bleiben
+    if (colorRingKey != 0) {     // Drehen waehlt die Farbe, scrollt keine Accounts
+        uint32_t ringNow = millis();
+        if (d != 0) {
+            colorRingPos = ((colorRingPos + d) % COLOR_RING_POSITIONS + COLOR_RING_POSITIONS)
+                           % COLOR_RING_POSITIONS;
+            keyColor[colorRingKey - 1] = ringSetting(colorRingPos);
+            colorRingInputMs = ringNow;
+        }
+        d = 0;
+        if (ringNow - colorRingInputMs >= COLOR_RING_TIMEOUT_MS) closeColorRing();
+    }
     if (d != 0) {
         toastActive = false;
         int n = (int)accounts.size();
@@ -336,6 +428,10 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     lastCounter = counter;
     lastBuzzIdx = accountIndex;
     uint32_t nowMs = millis();
+    if (colorRingKey != 0) {
+        drawColorRing(a);
+        return UiAction::None;
+    }
     if (toastActive && (int32_t)(nowMs - toastUntilMs) >= 0) {
         toastActive = false;
         lastDrawn.clear();
@@ -357,6 +453,68 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
         canvas.pushSprite(0, 0);
     }
     return UiAction::None;
+}
+
+// Fuellt den Cache der neun aufgeloesten Accounts (resolveBinding dekodiert und
+// hasht jeden Account, daher nie pro Frame).
+void refreshKeyCache(const std::vector<Account>& accounts) {
+    for (int i = 0; i < 9; i++)
+        keyAcct[i] = bindings[i].empty() ? -1 : resolveBinding(bindings[i], accounts);
+    keyAcctCount = accounts.size();
+    keyAcctDirty = false;
+}
+
+// Berechnet und sendet die Tasten-LEDs (nur bei Aenderung bzw. alle 30 ms bei
+// Pulse). Ohne Keypad werden nie Daten gesendet.
+void updateKeyLeds(const std::vector<Account>& accounts, bool timeValid, uint32_t now) {
+    if (!keypadPresent) { ledSentValid = false; return; }
+    // Accountliste kann sich nur im Setup aendern: beim Zurueck ins Karussell neu.
+    if (mode == Mode::Carousel && ledPrevMode != Mode::Carousel) keyAcctDirty = true;
+    ledPrevMode = mode;
+    bool active = mode == Mode::Carousel && timeValid && !accounts.empty() &&
+                  shownDim != DimState::Off;
+    Rgb colors[9] = {};
+    bool pulsing = false;
+    if (active) {
+        if (keyAcctDirty || keyAcctCount != accounts.size()) refreshKeyCache(accounts);
+        const int cur = accountIndex < (int)accounts.size() ? accountIndex : 0;
+        pulsing = overlayKey != 0 && colorRingKey == 0;
+        if (pulsing && ledSentValid && now - ledLastMs < LED_PULSE_FRAME_MS) return;
+        for (int k = 0; k < 9; k++) {
+            int idx = keyAcct[k];
+            bool held = overlayKey == k + 1;
+            const Account* acc = idx >= 0 && idx < (int)accounts.size() ? &accounts[idx] : nullptr;
+            Rgb base;
+            LedState st;
+            if (colorRingKey == k + 1 && acc) {
+                st = LedState::Bright;           // Farbring: wirksame Farbe hell
+                base = paletteColor(effectiveColor(keyColor[k], *acc));
+            } else if (held) {
+                st = LedState::Pulse;            // freie Taste: Farbe des gezeigten Accounts
+                base = acc ? paletteColor(effectiveColor(keyColor[k], *acc))
+                           : paletteColor(effectiveColor(kColorAuto, accounts[cur]));
+            } else if (!acc) {
+                st = LedState::Off;
+                base = {0, 0, 0};
+            } else {
+                st = idx == cur ? LedState::Bright : LedState::Dim;
+                base = paletteColor(effectiveColor(keyColor[k], *acc));
+            }
+            colors[k] = ledColor(st, base, now);
+            if (shownDim == DimState::Dim) {     // gedimmtes Display: Werte halbiert
+                colors[k].r /= 2; colors[k].g /= 2; colors[k].b /= 2;
+            }
+        }
+    }
+    bool changed = !ledSentValid;
+    for (int k = 0; k < 9 && !changed; k++)
+        changed = colors[k].r != ledSent[k].r || colors[k].g != ledSent[k].g ||
+                  colors[k].b != ledSent[k].b;
+    if (!changed) return;
+    keypadLedsShow(colors);
+    for (int k = 0; k < 9; k++) ledSent[k] = colors[k];
+    ledSentValid = true;
+    ledLastMs = now;
 }
 
 constexpr uint32_t DIM_PRESETS[] = {15, 30, 60, 300, 0};    // Sekunden, 0 = nie
@@ -480,12 +638,16 @@ void uiInit() {
         else
             bindings[i] = KeyBinding();
     }
+    for (int i = 0; i < 9; i++)
+        keyColor[i] = uiPrefs.getUChar(("kcol" + std::to_string(i + 1)).c_str(), kColorAuto);
     lastProbeMs = millis();
     keypadPresent = keypadHwBegin();
     dimmer.onActivity(millis());
 }
 
-UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
+namespace {
+
+UiAction uiTickInner(const std::vector<Account>& accounts, bool timeValid) {
     uint32_t now = millis();
     if (mode == Mode::Setup) dimmer.onActivity(now);  // QR-Screen bleibt an
 
@@ -525,6 +687,14 @@ UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
         case Mode::Setup:    return setupTick();
     }
     return UiAction::None;
+}
+
+}  // namespace
+
+UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
+    UiAction act = uiTickInner(accounts, timeValid);
+    updateKeyLeds(accounts, timeValid, millis());   // auch bei Display aus (dann alles dunkel)
+    return act;
 }
 
 void uiShowSetupScreen(const char* ssid, const char* pass, const char* ip) {
