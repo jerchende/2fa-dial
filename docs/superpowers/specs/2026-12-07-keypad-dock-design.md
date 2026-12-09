@@ -329,8 +329,11 @@ dem Aegis-Icon, sonst aus dem Namen**; der Farbring ueberschreibt sie.
   aufs Display uebernimmt, 5 s ohne Eingabe uebernimmt ebenfalls. Der
   Ring startet bei der bisherigen Einstellung der Taste; wird die Taste
   mit einem anderen Account belegt als zuvor, startet er bei „Auto".
-  Farbe spaeter aendern: Taste erneut lang druecken (belegt denselben
-  Account neu und oeffnet den Farbring). *(„Auto" als Ringposition:
+  Farbe spaeter aendern: Taste zuerst antippen (ihr Account wird
+  angezeigt), dann 1 s lang halten; Belegung und Farbe bleiben, der
+  Farbring oeffnet sich. (Lang halten, waehrend ein anderer Account
+  angezeigt wird, verschiebt die Belegung dorthin und setzt die Farbe auf
+  "Auto".) *(„Auto" als Ringposition:
   Entscheidung Claude, damit man von einer eigenen Farbe zurueckkommt.)*
 - **Speichern:** Einstellung pro Taste in `Preferences` (Keys
   `kcol1`…`kcol9`): 255 = Auto (Vorgabe), 0…12 = fest gewaehlt.
@@ -363,6 +366,54 @@ dem Aegis-Icon, sonst aus dem Namen**; der Farbring ueberschreibt sie.
   plausibel, Import ohne Icons funktioniert unveraendert.
 - Am Dial: Hot-Plug, Tipp waehrend Slide-Animation, Wecken per Taste,
   LEDs (richtige Taste, Farbe, Dimmen mit dem Display).
+
+### Geraetetest-Checkliste (nach Lieferung der Platine)
+
+Nach Risiko geordnet.
+
+1. Hot-Plug-Robustheit: bei gesetzten Belegungen Kabel A und B 10-20 Mal
+   langsam und mit Wackeln neu stecken. Danach: Tasten 1-9 funktionieren,
+   kein Raster/Ring erscheint von selbst, Belegung von Taste 1 unveraendert,
+   das Display schaltet weiter per Timeout ab.
+2. Tastenzuordnung: auf frischem Geraet jede Taste antippen, "Taste n frei"
+   zeigt das richtige n (GPA0-6 = 1-7, GPB0-1 = 8-9). Zwei Tasten
+   gleichzeitig: nur die erste zaehlt.
+3. LEDs Grundfunktion: Daten auf GPIO 1 funktionieren (sonst Konstante auf 2
+   aendern). Tasten 1-9 mit Accounts verschiedener Farbe belegen, Reihenfolge
+   pruefen (Kette 1, 2, 3, 6, 5, 4, 7, 8, 9 loest die Firmware auf). Reines
+   Rot zeigt Rot (GRB). Strom im unguenstigsten Fall messen (Weiss auf allen
+   Tasten, eine hell angezeigt): maximal 120 mA.
+4. LED-Zustand folgt der UI: freie Taste aus, belegte gedimmt, angezeigte
+   hell, gehaltene pulsiert weich. Mit dem Display gedimmt bzw. aus; aus in
+   Menue, Info und Setup. Nur Kabel A ziehen: LEDs werden dunkel.
+5. Tipp-Zuverlaessigkeit: sehr kurze Tipper (~50 ms) waehrend der
+   Slide-Animation und genau beim Sekunden-Neuzeichnen springen alle.
+   Maximalen Abstand zwischen `keypadSample`-Aufrufen temporaer loggen:
+   maximal 25 ms.
+6. Ohne Keypad: Boot, Karussell, Slide, Menue und Dimmen/Aus fuehlen sich
+   an wie auf main, Slide ist fluessig, kein Serial-Log-Spam,
+   `keypadHwBegin`-NACK-Zeit maximal ~1,5 ms.
+7. Abziehen waehrend des Haltens (Kabel A): keine Belegung, Raster schliesst,
+   Keypad nach dem Wiedereinstecken innerhalb von 2 s wieder da.
+8. Wecken: bei ausgeschaltetem Display weckt ein Tipp und springt; ebenso
+   gedimmt. Dreh- und Klick-Wecken werden weiter verschluckt.
+9. Halten und Farbring: Loslassen bei ~500 ms springt. 1 s halten: Doppelpiep
+   (auch bei ausgeschaltetem Buzzer), dann der Ring. Drehen bewegt Ring und
+   LED live. Klick speichert und oeffnet nicht das Menue. 5-s-Timeout
+   speichert. Andere Taste schliesst den Ring und springt. "Auto" kehrt zur
+   Account-Farbe zurueck. Die Farbe ueberlebt einen Neustart. Neu belegen
+   mit anderem Account startet den Ring bei "Auto". Der Encoder scrollt
+   keine Accounts, solange Raster oder Ring offen sind. "lang druecken zum
+   Belegen" passt auf das runde Display.
+10. Import: Aegis-Export mit Icons in Chrome und Firefox (PNG- und
+    SVG-Icons) erneut importieren. Belegungen treffen nach Umsortieren oder
+    Umbenennen dieselben Accounts. Geloeschter Account macht seine Taste
+    frei (LED aus). Icon-Farben plausibel, Export ohne Icons importiert wie
+    zuvor.
+11. Dauertest: etwa eine Stunde mit wiederholtem Halten/Pulsieren (und
+    einmal aktivem Setup-AP): Heap stabil, keine RMT-Fehler, Dauer von
+    `keypadLedsShow` gemessen, Perioden-Piep weiter in Ordnung neben
+    LED-Sendungen.
 
 ## Offen fuer den Umsetzer
 
