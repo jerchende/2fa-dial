@@ -480,31 +480,8 @@ void updateKeyLeds(const std::vector<Account>& accounts, bool timeValid, uint32_
         const int cur = accountIndex < (int)accounts.size() ? accountIndex : 0;
         pulsing = overlayKey != 0 && colorRingKey == 0;
         if (pulsing && ledSentValid && now - ledLastMs < LED_PULSE_FRAME_MS) return;
-        for (int k = 0; k < 9; k++) {
-            int idx = keyAcct[k];
-            bool held = overlayKey == k + 1;
-            const Account* acc = idx >= 0 && idx < (int)accounts.size() ? &accounts[idx] : nullptr;
-            Rgb base;
-            LedState st;
-            if (colorRingKey == k + 1 && acc) {
-                st = LedState::Bright;           // Farbring: wirksame Farbe hell
-                base = paletteColor(effectiveColor(keyColor[k], *acc));
-            } else if (held) {
-                st = LedState::Pulse;            // freie Taste: Farbe des gezeigten Accounts
-                base = acc ? paletteColor(effectiveColor(keyColor[k], *acc))
-                           : paletteColor(effectiveColor(kColorAuto, accounts[cur]));
-            } else if (!acc) {
-                st = LedState::Off;
-                base = {0, 0, 0};
-            } else {
-                st = idx == cur ? LedState::Bright : LedState::Dim;
-                base = paletteColor(effectiveColor(keyColor[k], *acc));
-            }
-            colors[k] = ledColor(st, base, now);
-            if (shownDim == DimState::Dim) {     // gedimmtes Display: Werte halbiert
-                colors[k].r /= 2; colors[k].g /= 2; colors[k].b /= 2;
-            }
-        }
+        keyLedFrame(keyAcct, accounts, cur, overlayKey, colorRingKey, keyColor,
+                    shownDim == DimState::Dim, now, colors);
     }
     bool changed = !ledSentValid;
     for (int k = 0; k < 9 && !changed; k++)

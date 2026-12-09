@@ -1,4 +1,5 @@
 #include <unity.h>
+#include <vector>
 #include "key_leds.h"
 
 void setUp() {}
@@ -36,11 +37,16 @@ void test_pulse_range_and_period() {
     }
     TEST_ASSERT_EQUAL_INT(51, mn);    // 20 %
     TEST_ASSERT_EQUAL_INT(255, mx);   // 100 %
-    // across the millis() wrap
-    for (uint32_t t = 0xFFFFFF00u; t < 0xFFFFFF00u + 700u; t += 7) {
+    // across the millis() wrap (counter loop: 0xFFFFFF00u + 700u would wrap)
+    for (uint32_t i = 0; i < 700; i += 7) {
+        uint32_t t = 0xFFFFFF00u + i;
         assertRgb(ledColor(LedState::Pulse, base, t),
                   ledColor(LedState::Pulse, base, t + 600u));
     }
+    // continuity at the wrap: neighbouring milliseconds differ by one step
+    int a = ledColor(LedState::Pulse, base, 0xFFFFFFFFu).r;
+    int b = ledColor(LedState::Pulse, base, 0u).r;
+    TEST_ASSERT_TRUE(a - b <= 4 && b - a <= 4);  // percent steps floor to <= 3
 }
 
 void test_limit_scales_only_when_needed() {
@@ -97,6 +103,93 @@ void test_effective_color() {
     TEST_ASSERT_EQUAL_UINT8(colorFromName("GitHub", ""), effectiveColor(kColorAuto, a));
 }
 
+static Account acct(const char* issuer, uint8_t color) {
+    Account a;
+    a.issuer = issuer;
+    a.color = color;
+    return a;
+}
+
+struct Frame {
+    std::vector<Account> accts;
+    int keyAcct[9];
+    uint8_t keyColor[9];
+    Rgb out[9];
+    Frame() {
+        accts = {acct("A", 1), acct("B", 5), acct("C", 9)};  // red, green, blue
+        for (int i = 0; i < 9; i++) { keyAcct[i] = -1; keyColor[i] = kColorAuto; }
+    }
+    void run(int cur, int held, int ring, bool dimmed, uint32_t now = 0) {
+        keyLedFrame(keyAcct, accts, cur, held, ring, keyColor, dimmed, now, out);
+    }
+};
+
+void test_frame_free_dim_bright() {
+    Frame f;
+    f.keyAcct[0] = 0;  // key 1 -> A (shown)
+    f.keyAcct[1] = 1;  // key 2 -> B
+    f.run(0, 0, 0, false);
+    assertRgb({255, 0, 0}, f.out[0]);   // bright
+    assertRgb({0, 63, 0}, f.out[1]);    // dim: 25 % of green
+    assertRgb({0, 0, 0}, f.out[2]);     // free
+}
+
+void test_frame_key_setting_overrides_account_colour() {
+    Frame f;
+    f.keyAcct[1] = 1;
+    f.keyColor[1] = 9;  // blue
+    f.run(1, 0, 0, false);
+    assertRgb({0, 0, 255}, f.out[1]);
+}
+
+void test_frame_held_pulses() {
+    Frame f;
+    f.keyAcct[1] = 1;
+    f.run(0, 2, 0, false, 0);
+    // pulse value is the ledColor pulse of the key's own colour
+    assertRgb(ledColor(LedState::Pulse, {0, 255, 0}, 0), f.out[1]);
+    // free held key pulses in the colour of the shown account
+    Frame g;
+    g.run(2, 4, 0, false, 150);
+    assertRgb(ledColor(LedState::Pulse, {0, 0, 255}, 150), g.out[3]);
+}
+
+void test_frame_ring_key_bright_in_effective_colour() {
+    Frame f;
+    f.keyAcct[4] = 1;
+    f.keyColor[4] = 1;  // red overrides account green
+    f.run(0, 0, 5, false);
+    assertRgb({255, 0, 0}, f.out[4]);
+    f.keyColor[4] = kColorAuto;
+    f.run(0, 0, 5, false);
+    assertRgb({0, 255, 0}, f.out[4]);
+}
+
+void test_frame_dimmed_halves() {
+    Frame f;
+    f.keyAcct[0] = 0;
+    f.keyAcct[1] = 1;
+    f.run(0, 0, 0, true);
+    assertRgb({127, 0, 0}, f.out[0]);
+    assertRgb({0, 31, 0}, f.out[1]);
+}
+
+void test_frame_out_of_range_index_is_free() {
+    Frame f;
+    f.keyAcct[0] = 7;    // account deleted meanwhile
+    f.keyAcct[1] = -3;
+    f.run(99, 0, 0, false);  // cur out of range too
+    assertRgb({0, 0, 0}, f.out[0]);
+    assertRgb({0, 0, 0}, f.out[1]);
+    f.run(0, 1, 1, false, 0);  // held / ring on a key without account
+    assertRgb(ledColor(LedState::Pulse, {255, 0, 0}, 0), f.out[0]);
+    Frame e;
+    e.accts.clear();
+    e.keyAcct[0] = 0;
+    e.run(0, 1, 0, false);
+    for (int i = 0; i < 9; i++) assertRgb({0, 0, 0}, e.out[i]);
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_palette_white_and_wrap);
@@ -106,5 +199,11 @@ int main() {
     RUN_TEST(test_chain_order);
     RUN_TEST(test_color_from_name);
     RUN_TEST(test_effective_color);
+    RUN_TEST(test_frame_free_dim_bright);
+    RUN_TEST(test_frame_key_setting_overrides_account_colour);
+    RUN_TEST(test_frame_held_pulses);
+    RUN_TEST(test_frame_ring_key_bright_in_effective_colour);
+    RUN_TEST(test_frame_dimmed_halves);
+    RUN_TEST(test_frame_out_of_range_index_is_free);
     return UNITY_END();
 }

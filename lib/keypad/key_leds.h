@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <string>
+#include <vector>
 #include "account.h"
 
 // Pure logic for the keypad LEDs (colours, brightness states, current limit,
@@ -44,3 +45,15 @@ uint8_t colorFromName(const std::string& issuer, const std::string& label);
 // keySetting < kColorCount -> keySetting; otherwise a.color 1..12 -> a.color;
 // otherwise colorFromName.
 uint8_t effectiveColor(uint8_t keySetting, const Account& a);
+
+// The nine LED colours in key order (out[k] = key k+1), before limitCurrent.
+// keyAcct[k] = resolved account index of key k+1 (-1 or out of range = free).
+// cur = shown account, heldKey / ringKey = 1..9 or 0 for none. Priority per
+// key: colour ring key (bright, effective colour) > held (pulse; a free key
+// pulses in the colour of the shown account) > free (off) > shown account
+// (bright) > bound (dim, 25 %). dimmed halves all values. The all-off cases
+// (no keypad, display off, not in carousel, invalid clock, no accounts) are
+// decided by the caller; with an empty account list this returns all off.
+void keyLedFrame(const int keyAcct[9], const std::vector<Account>& accounts,
+                 int cur, int heldKey, int ringKey, const uint8_t keyColor[9],
+                 bool dimmed, uint32_t nowMs, Rgb out[9]);

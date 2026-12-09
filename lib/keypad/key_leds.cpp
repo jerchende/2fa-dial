@@ -89,3 +89,35 @@ uint8_t effectiveColor(uint8_t keySetting, const Account& a) {
     if (a.color >= 1 && a.color <= 12) return a.color;
     return colorFromName(a.issuer, a.label);
 }
+
+void keyLedFrame(const int keyAcct[9], const std::vector<Account>& accounts,
+                 int cur, int heldKey, int ringKey, const uint8_t keyColor[9],
+                 bool dimmed, uint32_t nowMs, Rgb out[9]) {
+    const int n = static_cast<int>(accounts.size());
+    if (cur < 0 || cur >= n) cur = 0;
+    for (int k = 0; k < 9; k++) {
+        out[k] = {0, 0, 0};
+        if (n == 0) continue;
+        int idx = keyAcct[k];
+        const Account* acc = idx >= 0 && idx < n ? &accounts[idx] : nullptr;
+        Rgb base{0, 0, 0};
+        LedState st = LedState::Off;
+        if (ringKey == k + 1 && acc) {
+            st = LedState::Bright;
+            base = paletteColor(effectiveColor(keyColor[k], *acc));
+        } else if (heldKey == k + 1) {
+            st = LedState::Pulse;
+            base = acc ? paletteColor(effectiveColor(keyColor[k], *acc))
+                       : paletteColor(effectiveColor(kColorAuto, accounts[cur]));
+        } else if (acc) {
+            st = idx == cur ? LedState::Bright : LedState::Dim;
+            base = paletteColor(effectiveColor(keyColor[k], *acc));
+        }
+        out[k] = ledColor(st, base, nowMs);
+        if (dimmed) {
+            out[k].r /= 2;
+            out[k].g /= 2;
+            out[k].b /= 2;
+        }
+    }
+}
