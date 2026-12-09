@@ -5,6 +5,10 @@
 #include "totp.h"
 #include "idle_dimmer.h"
 #include "easing.h"
+#include "key_debouncer.h"
+#include "press_tracker.h"
+#include "key_binding.h"
+#include "keypad_hw.h"
 
 namespace {
 
@@ -29,6 +33,21 @@ bool wakeGrace = false;      // Weckgeste laeuft noch: Eingaben verschlucken
 uint32_t wakeAtMs = 0;
 constexpr uint32_t WAKE_GRACE_MS = 400;
 
+// --- Keypad -----------------------------------------------------------
+constexpr uint32_t KEYPAD_PROBE_MS = 2000;   // Suchintervall ohne Keypad
+constexpr uint32_t TOAST_MS = 1500;
+bool keypadPresent = false;
+uint32_t lastProbeMs = 0;
+KeyDebouncer keyDeb;
+PressTracker keyTracker;
+KeyBinding bindings[9];
+std::vector<KeyEvent> pendingKeys;   // Puffer zwischen Abtastung und Verarbeitung
+int overlayKey = 0;                  // 0 = kein Raster
+int gridIdx[9];                      // aufgeloeste Accounts, beim Oeffnen des Rasters gefuellt
+bool toastActive = false;
+std::string toastL1, toastL2;
+uint32_t toastUntilMs = 0;
+
 uint32_t grey() { return canvas.color888(0x9a, 0x9a, 0x9a); }
 
 void drawMessage(const char* line1, const char* line2) {
@@ -43,6 +62,41 @@ void drawMessage(const char* line1, const char* line2) {
     canvas.setFont(&fonts::FreeSans9pt7b);
     canvas.setTextColor(grey());
     canvas.drawString(line2, 120, 140);
+    canvas.pushSprite(0, 0);
+}
+
+// Raster 3x3 mit Kuerzeln der belegten Accounts und Fortschrittsbogen zum
+// Belegen (ab 300 ms Halten sichtbar, voll bei 1 s).
+void drawKeyGrid(const std::vector<Account>& accounts, uint32_t heldMs) {
+    int sweep = heldMs <= PressTracker::kHoldStartMs ? 0
+        : (int)(360L * (long)(heldMs - PressTracker::kHoldStartMs) /
+                (long)(PressTracker::kAssignMs - PressTracker::kHoldStartMs));
+    if (sweep > 360) sweep = 360;
+    sweep = sweep / 10 * 10;  // 10-Grad-Schritte: sichtbare Bewegung, wenig Neuzeichnen
+    char key[24];
+    snprintf(key, sizeof(key), "g:%d:%d", overlayKey, sweep);
+    if (lastDrawn == key) return;
+    lastDrawn = key;
+    canvas.fillSprite(TFT_BLACK);
+    uint32_t orange = canvas.color888(0xf3, 0x9c, 0x12);
+    if (sweep >= 360) canvas.fillArc(120, 120, 119, 112, 0, 360, orange);
+    else if (sweep > 0) canvas.fillArc(120, 120, 119, 112, 270, (270 + sweep) % 360, orange);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    constexpr int PITCH = 56;
+    for (int k = 1; k <= 9; k++) {
+        int cx = 120 + ((k - 1) % 3 - 1) * PITCH;
+        int cy = 120 + ((k - 1) / 3 - 1) * PITCH;
+        int idx = gridIdx[k - 1];
+        std::string txt = idx >= 0 && idx < (int)accounts.size()
+                              ? gridLabel(accounts[idx]) : "-";
+        bool held = k == overlayKey;
+        if (held)
+            canvas.fillRoundRect(cx - 26, cy - 14, 52, 28, 14,
+                                 canvas.color888(0x2a, 0x2a, 0x2a));
+        canvas.setTextColor(held ? orange : grey());
+        canvas.drawString(txt.c_str(), cx, cy);
+    }
     canvas.pushSprite(0, 0);
 }
 
@@ -75,6 +129,38 @@ void drawAccountScreen(const Account& a, const std::string& code, int secondsLef
     canvas.drawString(posStr, cx, 180);
 }
 
+void showToast(const std::string& l1, const std::string& l2, uint32_t now) {
+    toastL1 = l1;
+    toastL2 = l2;
+    toastUntilMs = now + TOAST_MS;
+    toastActive = true;
+}
+
+// Liest das Keypad und legt Ereignisse in pendingKeys ab. Ohne Keypad wird
+// alle KEYPAD_PROBE_MS nach einem gesucht (keypadHwBegin konfiguriert den
+// Expander neu, ein wieder eingestecktes Keypad ist also gleich nutzbar).
+void keypadSample(uint32_t now) {
+    if (!keypadPresent) {
+        if (now - lastProbeMs < KEYPAD_PROBE_MS) return;
+        lastProbeMs = now;
+        keypadPresent = keypadHwBegin();
+        if (keypadPresent) { keyDeb = KeyDebouncer(); keyTracker.reset(); }
+        return;
+    }
+    uint16_t mask = 0;
+    if (!keypadHwRead(mask)) {
+        keypadPresent = false;
+        lastProbeMs = now;
+        keyDeb = KeyDebouncer();   // sonst bliebe eine gedrueckte Taste "aktiv"
+        keyTracker.reset();
+        pendingKeys.clear();
+        overlayKey = 0;
+        return;
+    }
+    KeyEvent ev = keyTracker.update(keyDeb.update(mask, now), now);
+    if (ev.type != KeyEventType::None) pendingKeys.push_back(ev);
+}
+
 void slideTo(const std::vector<Account>& accounts, int from, int to, int dir) {
     time_t now = time(nullptr);
     auto rf = totpGenerate(accounts[from].secret, (uint64_t)now,
@@ -103,6 +189,7 @@ void slideTo(const std::vector<Account>& accounts, int from, int to, int dir) {
         // Ohne Abtastung geht eine Rastung im Slide-Fenster komplett
         // verloren -- ein voller Quadratur-Zyklus sieht danach identisch aus.
         M5Dial.Encoder.read();
+        keypadSample(millis());  // Tipp im Slide-Fenster nicht verlieren
     }
     lastDrawn.clear();
 }
@@ -148,9 +235,73 @@ void applyDimState(DimState target) {
     shownDim = target;
 }
 
+void openKeyGrid(int key, const std::vector<Account>& accounts) {
+    for (int i = 0; i < 9; i++)
+        gridIdx[i] = bindings[i].empty() ? -1 : resolveBinding(bindings[i], accounts);
+    overlayKey = key;
+    lastDrawn.clear();
+}
+
+void assignKey(int key, const std::vector<Account>& accounts, uint32_t now) {
+    const Account& a = accounts[accountIndex];
+    bindings[key - 1] = makeBinding(a);
+    uiPrefs.putString(("key" + std::to_string(key)).c_str(),
+                      serializeBinding(bindings[key - 1]).c_str());
+    // Bestaetigung unabhaengig von buzzerOn
+    M5Dial.Speaker.tone(3000, 40);
+    delay(100);
+    M5Dial.Speaker.tone(3000, 40);
+    overlayKey = 0;
+    showToast("Taste " + std::to_string(key),
+              a.issuer.empty() ? a.label : a.issuer, now);
+    lastDrawn.clear();
+}
+
+// Verarbeitet gepufferte Keypad-Ereignisse. Nur im Karussell mit gueltiger Uhr
+// und Accounts; sonst werden sie verworfen und ein offenes Raster geschlossen.
+void keypadProcess(const std::vector<Account>& accounts, bool timeValid, uint32_t now) {
+    if (mode != Mode::Carousel || !timeValid || accounts.empty()) {
+        if (overlayKey != 0) lastDrawn.clear();
+        overlayKey = 0;
+        toastActive = false;
+        pendingKeys.clear();
+        return;
+    }
+    if (accountIndex >= (int)accounts.size()) accountIndex = 0;
+    std::vector<KeyEvent> events;
+    events.swap(pendingKeys);
+    for (const KeyEvent& ev : events) {
+        switch (ev.type) {
+            case KeyEventType::Tap: {
+                overlayKey = 0;
+                int idx = bindings[ev.key - 1].empty()
+                              ? -1 : resolveBinding(bindings[ev.key - 1], accounts);
+                if (idx >= 0) {
+                    accountIndex = idx;   // direkt, ohne Slide
+                    toastActive = false;
+                } else {
+                    showToast("Taste " + std::to_string(ev.key) + " frei",
+                              "lang druecken zum Belegen", now);
+                }
+                lastDrawn.clear();
+                break;
+            }
+            case KeyEventType::HoldStart:
+                openKeyGrid(ev.key, accounts);
+                break;
+            case KeyEventType::Assign:
+                assignKey(ev.key, accounts, now);
+                break;
+            case KeyEventType::None:
+                break;
+        }
+    }
+}
+
 UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     if (M5Dial.BtnA.wasPressed()) {
         mode = Mode::Menu; menuIndex = 0; lastDrawn.clear();
+        overlayKey = 0; toastActive = false;
         return UiAction::None;
     }
     if (!timeValid) {
@@ -162,7 +313,9 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
         return UiAction::None;
     }
     int d = encoderDelta();
+    if (overlayKey != 0) d = 0;  // Drehen waehrend Halten: Account soll stabil bleiben
     if (d != 0) {
+        toastActive = false;
         int n = (int)accounts.size();
         int next = ((accountIndex + d) % n + n) % n;
         if (next != accountIndex) slideTo(accounts, accountIndex, next, d > 0 ? -1 : 1);
@@ -180,6 +333,19 @@ UiAction carouselTick(const std::vector<Account>& accounts, bool timeValid) {
     }
     lastCounter = counter;
     lastBuzzIdx = accountIndex;
+    uint32_t nowMs = millis();
+    if (toastActive && (int32_t)(nowMs - toastUntilMs) >= 0) {
+        toastActive = false;
+        lastDrawn.clear();
+    }
+    if (toastActive) {
+        drawMessage(toastL1.c_str(), toastL2.c_str());
+        return UiAction::None;
+    }
+    if (overlayKey != 0) {
+        drawKeyGrid(accounts, keyTracker.heldMs(nowMs));
+        return UiAction::None;
+    }
     char key[80];
     snprintf(key, sizeof(key), "c:%d:%s:%d", accountIndex, code.c_str(), secs);
     if (lastDrawn != key) {
@@ -305,6 +471,15 @@ void uiInit() {
     if (normalBrightness == 0) normalBrightness = 127;  // Sicherheitsnetz
     lastEncoderRaw = M5Dial.Encoder.read();
     lastEncoder = lastEncoderRaw;
+    for (int i = 0; i < 9; i++) {
+        KeyBinding b;
+        if (parseBinding(uiPrefs.getString(("key" + std::to_string(i + 1)).c_str(), "").c_str(), b))
+            bindings[i] = b;
+        else
+            bindings[i] = KeyBinding();
+    }
+    lastProbeMs = millis();
+    keypadPresent = keypadHwBegin();
     dimmer.onActivity(millis());
 }
 
@@ -312,9 +487,12 @@ UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
     uint32_t now = millis();
     if (mode == Mode::Setup) dimmer.onActivity(now);  // QR-Screen bleibt an
 
+    keypadSample(now);
     long encRaw = M5Dial.Encoder.read();
-    bool activity = encRaw != lastEncoderRaw || M5Dial.BtnA.wasPressed() ||
-                    M5Dial.Touch.getCount() > 0;
+    bool inputActivity = encRaw != lastEncoderRaw || M5Dial.BtnA.wasPressed() ||
+                         M5Dial.Touch.getCount() > 0;
+    bool keyActivity = keyDeb.stable() != 0 || !pendingKeys.empty();
+    bool activity = inputActivity || keyActivity;
     lastEncoderRaw = encRaw;
 
     bool wasOff = shownDim == DimState::Off;
@@ -322,7 +500,9 @@ UiAction uiTick(const std::vector<Account>& accounts, bool timeValid) {
     applyDimState(dimmer.state(now));
 
     if (shownDim == DimState::Off) return UiAction::None;  // dunkel: nichts tun
-    if (wasOff && activity) {
+    // Tastenereignisse nie vom Wake-Grace verschlucken: Druck weckt UND springt.
+    keypadProcess(accounts, timeValid, now);
+    if (wasOff && inputActivity) {
         lastEncoder = encRaw;      // weckende Drehung verschlucken
         wakeGrace = true;          // Rest der Weckgeste ebenfalls verschlucken
         wakeAtMs = now;
