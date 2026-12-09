@@ -10,13 +10,16 @@ Rgb scaled(Rgb c, uint32_t percent) {
     return {scale(c.r, percent), scale(c.g, percent), scale(c.b, percent)};
 }
 
-// Pulse phase 0..599. 2^32 is not a multiple of 600 (2^32 mod 600 = 496), so
-// a plain nowMs % 600 jumps at the millis() wrap. The upper half of the range
-// uses the plain remainder, the lower half is shifted by 496: the phase is then
+// 2^32 is not a multiple of the pulse period (2^32 mod 600 = 496).
+constexpr uint32_t kWrapOffset = static_cast<uint32_t>((1ull << 32) % kPulsePeriodMs);
+
+// Pulse phase 0..kPulsePeriodMs-1. A plain nowMs % period jumps at the
+// millis() wrap. The upper half of the range uses the plain remainder, the
+// lower half is shifted by kWrapOffset: the phase is then
 // continuous across the wrap and the only jump sits at 2^31 (one pulse step
 // every 24 days).
 uint32_t pulsePhase(uint32_t nowMs) {
-    if (nowMs < 0x80000000u) return (nowMs + 496u) % kPulsePeriodMs;
+    if (nowMs < 0x80000000u) return (nowMs + kWrapOffset) % kPulsePeriodMs;
     return nowMs % kPulsePeriodMs;
 }
 

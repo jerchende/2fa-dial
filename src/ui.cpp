@@ -345,11 +345,19 @@ void assignKey(int key, const std::vector<Account>& accounts, uint32_t now) {
     bindings[key - 1] = nb;
     uiPrefs.putString(("key" + std::to_string(key)).c_str(),
                       serializeBinding(bindings[key - 1]).c_str());
-    if (before < 0 || before != after) keyColor[key - 1] = kColorAuto;
+    if (before < 0 || before != after) {
+        keyColor[key - 1] = kColorAuto;
+        uiPrefs.putUChar(("kcol" + std::to_string(key)).c_str(), kColorAuto);
+    }
     keyAcctDirty = true;
     // Bestaetigung unabhaengig von buzzerOn
     M5Dial.Speaker.tone(3000, 40);
-    delay(100);
+    // Pause ohne delay(): Encoder weiter abtasten (zaehlt nur beim read()),
+    // Tasten weiter abtasten wie in slideTo.
+    for (uint32_t t0 = millis(); millis() - t0 < 100;) {
+        M5Dial.Encoder.read();
+        keypadSample(millis());
+    }
     M5Dial.Speaker.tone(3000, 40);
     overlayKey = 0;
     toastActive = false;
