@@ -98,16 +98,20 @@ verschraubt.
     war bei der Bestellung am 2026-12-09 nicht lagernd. Die -16 hat in
     der JLCPCB-Bibliothek dieselbe Geometrie (Loetflaechen-Mitten
     ±6,725/±1,27 mm, Zapfen 3,0 mm bei ±3,175/±1,27 mm, gleicher
-    Bezugspunkt), `cpl.csv` bleibt unveraendert (`gen_production.py`
-    bestaetigt). Was die Endung beim Hersteller bedeutet, ist nicht
-    geklaert.
+    Bezugspunkt). Was die Endung beim Hersteller bedeutet, ist nicht
+    geklaert. Einbaulage: Loetflaechen und Zapfen sind um 180°
+    drehsymmetrisch, der Koerper nicht — die Aussparung muss zum
+    4-mm-Mittelloch zeigen, sonst stoesst der Mittelzapfen des Switches
+    an den Sockel. In `cpl.csv` ist das Drehwinkel 180.
   - LED SK6812MINI-E: C5149201 (Extended, nur „Standard"-PCBA; Bestand
     nicht ermittelbar). Pegelwandler SN74AHCT1G125DBVR, SOT-23-5: C7484
     (Extended). 10 µF 0805: C15850 (Basic).
   - Alle Bestellnummern und Footprints sind gegen die JLCPCB-Bibliothek
     abgeglichen (`fetch_jlc_parts.py`, `gen_production.py`): jede
     Loetflaeche der Platine trifft die des JLCPCB-Footprints, die
-    Spiegelung fuer die Unterseite stimmt. Lage und Drehwinkel in
+    Spiegelung fuer die Unterseite stimmt. Bei den Sockeln entscheidet
+    der Koerperumriss aus der Bibliothek ueber den Drehwinkel: er darf
+    kein fremdes Loch verdecken. Lage und Drehwinkel in
     `cpl.csv` sind daraus abgeleitet; die Umrechnung der Drehwinkel fuer
     die Unterseite ist nicht aus einer JLCPCB-Quelle belegt und wird in
     der Platzierungsvorschau geprueft.
@@ -187,8 +191,17 @@ Die LEDs (MSL 5) werden vor dem Loeten getrocknet („Baking", geschaetzt
 7,94 $, wird nach der Pruefung abgerechnet). Option „Teileplatzierung
 bestaetigen" gewaehlt; die Platzierungsvorschau wurde vor der Bestellung
 gegen die Platinendaten geprueft (Pin 1 von U1/U2/U3, GND-Ecke der LEDs,
-Grove-Buchsen, Sockel) — die Drehwinkel in `cpl.csv` stimmen. Erwartetes
+Grove-Buchsen) — diese Drehwinkel in `cpl.csv` stimmen. Erwartetes
 Versanddatum laut Warenkorb: 2026-12-16.
+
+**Korrektur (2026-12-17):** Die Sockel SW1–SW9 waren mit Drehwinkel 0
+bestellt, richtig ist 180; bei der Pruefung vor der Bestellung war das
+nicht aufgefallen. JLCPCB fragte vor der Bestueckung nach, das
+Platzierungsbild zeigte die Sockelkoerper ueber den Mittelloechern. Die
+Platine selbst ist nicht betroffen. `gen_production.py` und `cpl.csv`
+sind korrigiert. Offen: JLCPCB muss die Drehung fuer die laufende
+Bestellung uebernehmen und ein neues Platzierungsbild schicken; darin
+muessen alle neun Mittelloecher frei sein.
 
 Der Nutzer wollte urspruenglich G Pro 2.0 Yellow; das verlinkte Angebot
 ist die Version 3.0 (gleiche MX-Bauform, 3-polig: sitzt nur in der
