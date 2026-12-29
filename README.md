@@ -203,6 +203,7 @@ web/        source of the setup page (generates src/portal_html.h)
 test/       native unit tests (pio test -e native)
 hardware/
   keypad-pcb/   KiCad project and fabrication files of the keypad dock
+scripts/    text of the GitHub releases
 docs/       design specs and implementation plans (in German)
 ```
 
@@ -230,6 +231,13 @@ your own risk. What it does and doesn't protect against:
 - [ ] Encrypted secret storage (ESP32 flash encryption)
 - [ ] Boot PIN and/or RFID unlock using the built-in reader
 - [ ] English on-device UI
+
+## Releases
+
+Pushing a tag `v1.2.3` creates a GitHub release (`.github/workflows/release.yml`).
+Its text comes from the commits since the last release
+(`scripts/release-text.sh`): `feat` as "New", `fix` as "Fixed". No firmware
+file is attached.
 
 ## License
 
